@@ -6,6 +6,10 @@ V nákupním seznamu zaškrtni recepty, zvol počet dávek a případně variant
 
 V kartě receptu můžeš doplnit výtěžnost na jednu dávku, například „30 kousků“ nebo „asi 2 plechy“. Údaj se uloží pro tento prohlížeč a zobrazí se také při tisku a kopírování. Chceš-li jej přenést i do dalších kopií receptáře, doplň do příslušného YAML volitelný řádek `yield: "30 kousků"` a sestav HTML.
 
+## Publikování na GitHub Pages
+
+V [nastavení Pages](https://github.com/misch2/recepty/settings/pages) vyber v části **Build and deployment → Source** možnost **GitHub Actions**. Po každém pushi do `master` workflow znovu sestaví receptář a publikuje ho i se zdrojovými fotkami. Průběh najdeš na kartě **Actions**. Po úspěšném nasazení otevři [online receptář](https://misch2.github.io/recepty/).
+
 ## Úpravy receptů
 
 - `recipes/*.yaml` obsahují přepis, suroviny, kroky a poznámky. Ve `steps` odkazují `inputs` na suroviny nebo na výsledky předchozích kroků. `short` je krátká podoba kroku pro TRN. Pojmenovaný `result` na konci části lze použít jako vstup následující části.

@@ -19,7 +19,7 @@ sections:
       - id: moucna_smes
         inputs: ["hladka", "cukr"]
         text: "Prosej mouku a smíchej s cukrem."
-        short: "Mouku smíchat s cukrem."
+        short: "Promíchat."
       - id: utrit
         inputs: ["moucna_smes", "maslo", "cokolada"]
         text: "Utři máslo s cukrem a velmi měkkou čokoládou."
