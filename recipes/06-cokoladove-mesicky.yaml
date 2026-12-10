@@ -20,8 +20,12 @@ sections:
         inputs: ["hladka", "cukr"]
         text: "Prosej mouku a smíchej s cukrem."
         short: "Smíchat."
+      - id: mekka_cokolada
+        inputs: ["cokolada"]
+        text: "Nech změknout čokoládu."
+        short: "Nechat změknout."
       - id: utrit
-        inputs: ["moucna_smes", "maslo", "cokolada"]
+        inputs: ["moucna_smes", "maslo", "mekka_cokolada"]
         text: "Utři máslo s cukrem a velmi měkkou čokoládou."
         short: "Utřít dohromady."
       - id: utrit2

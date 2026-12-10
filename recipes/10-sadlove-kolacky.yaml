@@ -19,7 +19,7 @@ sections:
       - id: mekka_cokolada
         inputs: ["coko"]
         text: "Rozpusť čokoládu."
-        short: "Rozpustit čokoládu."
+        short: "Rozpustit."
       - id: testo
         inputs: ["sypka_smes", "mekka_cokolada", "sadlo"]
         text: "Zpracuj těsto a nech ho v chladu ztuhnout.."
