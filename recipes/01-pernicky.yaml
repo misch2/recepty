@@ -1,0 +1,122 @@
+id: pernicky
+title: Perníčky s polevou
+source: src/PXL_20261206_133503601.MP.jpg
+ingredients:
+  maslo: {name: máslo, amount: 15, unit: dkg}
+  krupice: {name: cukr krupice, amount: 25, unit: dkg}
+  vejce: {name: vejce, amount: 3, unit: ks}
+  hrebicek: {name: hřebíček, amount: 6, unit: ks}
+  anyz: {name: anýz, measure: trochu}
+  skorice: {name: skořice, measure: na špičku nože}
+  polohruba: {name: polohrubá mouka, amount: 40, unit: dkg}
+  soda: {name: jedlá soda, amount: 1, unit: káv. lžička}
+  med: {name: med, amount: 3, unit: lžíce}
+  bilek: {name: bílek, amount: 1, unit: ks}
+  moucka: {name: moučkový cukr, amount: [14, 17], unit: dkg}
+  citron: {name: citronová šťáva, amount: 1, unit: lžička}
+  potreni: {name: vejce na potření, measure: množství neuvedeno}
+sections:
+  - title: Těsto
+    ingredients: [maslo, krupice, vejce, hrebicek, anyz, skorice, polohruba, soda, med]
+    steps:
+      - id: pena
+        inputs: [maslo, krupice]
+        text: Máslo s cukrem utři do pěny.
+        short: Utřít do pěny
+      - id: pena_s_vejci
+        inputs: [pena, vejce]
+        text: Postupně přidej 3 celá vejce.
+        short: Postupně přidat vejce
+      - id: koreni
+        inputs: [hrebicek, anyz, skorice]
+        text: Hřebíček, anýz a skořici rozdrť na mlýnku.
+        short: Rozdrtit na mlýnku
+      - id: zaklad
+        inputs: [pena_s_vejci, koreni]
+        text: Koření přisyp k máslové směsi a promíchej.
+        short: Vmíchat koření
+      - id: moucna_smes
+        inputs: [polohruba, soda]
+        text: Do mouky prosej jedlou sodu.
+        short: Prosít sodu do mouky
+      - id: testo_bez_medu
+        inputs: [zaklad, moucna_smes]
+        text: Mouku se sodou přidávej postupně. Pokud se těsto příliš lepí, přidej mouku.
+        short: Postupně vmíchat mouku, při lepení přisypat
+      - id: testo
+        inputs: [testo_bez_medu, med]
+        text: Přimíchej teplý med, těsto dobře zpracuj a nech odpočívat v lednici alespoň 2 hodiny.
+        short: Vmíchat teplý med, zpracovat, chladit ≥ 2 h
+        result: Odleželé těsto
+  - title: Poleva
+    ingredients: [bilek, moucka, citron]
+    steps:
+      - id: prosaty_cukr
+        inputs: [moucka]
+        text: Moučkový cukr prosej.
+        short: Prosít
+      - id: poleva
+        inputs: [bilek, prosaty_cukr, citron]
+        text: Umíchej vše dohladka, nejlépe metličkami ručního mixéru. Pokud je poleva příliš řídká, přidej ještě cukr.
+        short: Umíchat dohladka, při řídké polevě přidat cukr
+        result: Poleva
+  - title: Pečení a zdobení
+    ingredients: [potreni]
+    steps:
+      - id: tvary
+        inputs: [testo]
+        text: Vyválej těsto na 4 mm a vykroj tvary.
+        short: Vyválet na 4 mm a vykrojit
+      - id: upecene
+        inputs: [tvary]
+        text: Peč v předehřáté troubě. Podle červené poznámky použij horkovzduch 160 °C na 10–12 minut.
+        short: Horkovzduch 160 °C · 10–12 min
+      - id: potrene
+        inputs: [upecene, potreni]
+        text: Podle šipky v ruční poznámce potři vajíčkem hned po upečení.
+        short: Vajíčkem hned po upečení
+      - id: zdobene
+        inputs: [potrene, poleva]
+        text: Ozdob polevou.
+        short: Ozdobit
+        result: Perníčky s polevou
+notes:
+  - V tištěném postupu je potření před pečením a přibližně 180 °C. Ruční poznámka doporučuje potírat až hned po upečení.
+  - Modrá poznámka uvádí přibližně 160–180 °C a zřejmě 15–20 minut. V postupu je použitá samostatná červená poznámka pro horkovzduch.
+  - Přípis u horního okraje je hůř čitelný. Pravděpodobně zní „vyválet raději tlustší než tenčí“.
+  - Při lepení těsta nebo řídké polevě může být potřeba víc polohrubé mouky nebo moučkového cukru.
+transcript: |
+  PERNÍČKY
+
+  15 dkg másla
+  25 dkg cukru [dopsáno: krupice]
+  40 dkg mouky [dopsáno: polohrubé]
+  3 ks vejce
+  6 ks hřebíčku
+       anýz (trochu)
+       skořice (na špičku nože)
+  3 lžíce medu
+  1 káv. lžíce zažívací sody
+
+  Máslo s cukrem umíchat do pěny. Postupně přidat 3 celá vajíčka.
+  Rozdrtit koření na mlýnku, přisypat a smíchat dohromady.
+  Do mouky prosít lžičku sody a postupně přidávat do těsta.
+  Pokud se těsto příliš lepí je možné přidat mouky i více. Nakonec
+  přimíchat 3 lžíce teplého medu. Vše dobře zpracovat a nechat
+  odpočinout v ledničce aspoň 2 hod. Po vykrájení potřít vajíčkem
+  a péct v předehřáté troubě (asi 180 °C).
+
+  POLEVA NA ZDOBENÍ
+
+  1 bílek
+  14-17 dkg moučkového cukru (prosát)
+  1 lžička citronové šťávy
+
+  Vše umíchat do hladka, nejlépe metličkami ručního mixeru.
+  Pokud je příliš řídká, přidat ještě cukr.
+
+  [Červeně: Vyválet na 4 mm. Horkovzduch 160 °C / 10–12 min.]
+  [Modře: ale POMALU (ať jsou upečené i uvnitř). Cca 160–180 °C.
+  Čas v opravě pravděpodobně cca 15–20 min. Šipka od „Po vykrájení“:
+  raději až IHNED po upečení. Další text je přeškrtnutý.]
+  [Černě, nejisté čtení: vyválet raději tlustší než tenčí.]

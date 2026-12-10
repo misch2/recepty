@@ -1,0 +1,34 @@
+id: vosi-hnizda-orechova
+title: "Vosí hnízda ořechová"
+source: src/PXL_20261206_133534222.MP.jpg
+ingredients:
+  orechy: {"name":"ořechy (druh neuveden)","amount":20,"unit":"dkg"}
+  cukr: {"name":"cukr (druh neuveden)","amount":20,"unit":"dkg"}
+  skorice: {"name":"skořice","measure":"množství neuvedeno"}
+  vejce: {"name":"vejce","amount":1,"unit":"ks"}
+  citron: {"name":"citronová šťáva","measure":"množství neuvedeno"}
+  kolecka: {"name":"linecká kolečka","measure":"spodky podle počtu hnízd"}
+sections:
+  - title: "Těsto"
+    ingredients: ["orechy","cukr","skorice","vejce","citron"]
+    steps:
+      - id: testo
+        inputs: ["orechy","cukr","skorice","vejce","citron"]
+        text: "Zpracuj suroviny s mletými ořechy a vytvaruj hnízda."
+        short: "Zpracovat a vytvarovat hnízda"
+        inferred: true
+        result: "Vytvarovaná hnízda"
+  - title: "Dokončení"
+    ingredients: ["kolecka"]
+    steps:
+      - id: hotovo
+        inputs: ["testo","kolecka"]
+        text: "Předloha uvádí spodky z lineckého těsta."
+        short: "Předloha uvádí spodky z lineckého těsta."
+        result: "Vosí hnízda ořechová"
+notes:
+  - "Předloha nepopisuje postup ani náplň."
+transcript: |
+  Vosí hnízda ořechová
+
+  20 dkg mletých ořechů, 20 dkg cukru, skořice, 1 celé vejce, citr. šťáva. Spodky z lineckého těsta.

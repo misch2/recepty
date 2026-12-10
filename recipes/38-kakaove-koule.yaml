@@ -1,0 +1,37 @@
+id: kakaove-koule
+title: "Kakaové koule"
+source: src/PXL_20261206_133559612.MP.jpg
+ingredients:
+  orechy: {"name":"ořechy (druh neuveden)","amount":30,"unit":"dkg"}
+  cukr: {"name":"cukr (druh neuveden)","amount":30,"unit":"dkg"}
+  maslo: {"name":"máslo","amount":8,"unit":"dkg"}
+  rum: {"name":"rum","amount":2,"unit":"lžíce"}
+  citron: {"name":"citronová šťáva","amount":1,"unit":"lžíce"}
+  kakao: {"name":"kakao","measure":"na obalení"}
+sections:
+  - title: "Hmota"
+    ingredients: ["orechy","cukr","maslo","rum","citron"]
+    steps:
+      - id: zaklad
+        inputs: ["cukr","maslo"]
+        text: "Utři cukr s máslem."
+        short: "Utři cukr s máslem."
+      - id: koule
+        inputs: ["zaklad","orechy","citron","rum"]
+        text: "Přidej mleté oříšky, citronovou šťávu a rum. Vytvaruj kuličky."
+        short: "Přidej mleté oříšky, citronovou šťávu a rum. Vytvaruj kuličky."
+        result: "Kuličky"
+  - title: "Obalení"
+    ingredients: ["kakao"]
+    steps:
+      - id: hotovo
+        inputs: ["koule","kakao"]
+        text: "Obal v kakau a podle poznámky nech ztuhnout v mrazáku."
+        short: "Obal v kakau a podle poznámky nech ztuhnout v mrazáku."
+        result: "Kakaové koule"
+notes:
+  - "Množství ořechů, cukru a rumu jsou podle posledních ručních oprav (30 dkg, 30 dkg a 2 lžíce)."
+transcript: |
+  Kakaové koule
+
+  [Poslední ruční opravy] 30 dkg mletých oříšků, 30 dkg cukru, 8 dkg másla, 2 lžíce rumu, 1 lžíce citronové šťávy, kakao na obalení. Třeme cukr s máslem, přidáme ořechy, citron a rum, kuličky balíme v kakaovém prášku. [Ručně: následně nechat ztuhnout v mrazáku.]

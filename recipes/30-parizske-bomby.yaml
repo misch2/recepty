@@ -1,0 +1,48 @@
+id: parizske-bomby
+title: "Pařížské bomby"
+source: src/PXL_20261206_133548391.MP.jpg
+ingredients:
+  tuk: {"name":"bílý tuk (Iva)","amount":25,"unit":"dkg"}
+  cukr: {"name":"cukr (druh neuveden)","amount":10,"unit":"dkg"}
+  vejce: {"name":"vejce (menší)","amount":3,"unit":"ks"}
+  cokolada: {"name":"čokoláda (druh neuveden)","amount":3.5,"unit":"žebírka"}
+  rum: {"name":"rum","measure":"trocha"}
+  pomeranc: {"name":"pomerančová kůra","measure":"množství neuvedeno"}
+  orechy: {"name":"ořechy (druh neuveden)","measure":"sekané, množství neuvedeno"}
+  cukr2: {"name":"cukr (druh neuveden)","measure":"na obalení"}
+  poleva_coko: {"name":"čokoládová poleva","measure":"na obalení"}
+  mandle: {"name":"mandle","measure":"pražené, na posypání"}
+sections:
+  - title: "Hmota"
+    ingredients: ["tuk","cukr","vejce","cokolada","rum","pomeranc","orechy"]
+    steps:
+      - id: zlehka
+        inputs: ["tuk","cukr","vejce"]
+        text: "Zašlehej vejce do změklého tuku s cukrem."
+        short: "Zašlehej vejce do změklého tuku s cukrem."
+      - id: kulicky
+        inputs: ["zlehka","cokolada","rum","pomeranc","orechy"]
+        text: "Přidej čokoládu, rum, pomerančovou kůru a sekané ořechy. Tvaruj kuličky."
+        short: "Přidej čokoládu, rum, pomerančovou kůru a sekané ořechy. Tvaruj kuličky."
+        result: "Kuličky"
+  - title: "Obalení a zdobení"
+    ingredients: ["cukr2","poleva_coko","mandle"]
+    steps:
+      - id: ztuhnout
+        inputs: ["kulicky","cukr2"]
+        text: "Obal v cukru a nech ztuhnout."
+        short: "Obal v cukru a nech ztuhnout."
+      - id: hotovo
+        inputs: ["ztuhnout","poleva_coko","mandle"]
+        text: "Obal v čokoládě a posyp praženými mandlemi nastrouhanými nahrubo."
+        short: "Obal v čokoládě a posyp praženými mandlemi nastrouhanými nahrubo."
+        result: "Pařížské bomby"
+notes:
+  - "Při tvarování se hmota podle zápisu lepí. Gramáž žebírka v předloze není."
+  - "Ruční poznámka doporučuje koupenou polevu. Dvě přeškrtnuté domácí polevy jsou uchované jako samostatné zápisy."
+transcript: |
+  Pařížské bomby
+
+  25 dkg bíl. tuku (Iva) změklé, 10 dkg cukru, 3 menší vejce zašlehat a přidat: 3,5 žebírka čokolády, trocha rumu, pomeranč. kůru, sekané ořechy. Děláme kuličky (paple se to!), obalovat v cukru a nechat ztuhnout, potom obalovat v čokoládě a posypat praženými mandlemi nastrouhanými na hrubém struhadle.
+
+  [Ručně: nejlepší je polevu koupit. Doma udělaná není tak hladká a lesklá jako v obchodě.]

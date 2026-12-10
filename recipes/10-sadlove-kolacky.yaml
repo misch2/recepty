@@ -1,0 +1,33 @@
+id: sadlove-kolacky
+title: "Sádlové koláčky"
+source: src/PXL_20261206_133526302.MP.jpg
+ingredients:
+  hladka: {"name":"hladká mouka","amount":18,"unit":"dkg"}
+  coko_nebo_kakao: {"options":[{"name":"čokoláda na vaření","amount":2,"unit":"tabulky","label":"2 tabulky čokolády"},{"name":"kakao","measure":"množství neuvedeno","label":"kakao (množství neuvedeno)"}]}
+  orechy: {"name":"ořechy (druh neuveden)","amount":5,"unit":"dkg"}
+  cukr: {"name":"cukr (druh neuveden)","amount":18,"unit":"dkg"}
+  sadlo: {"name":"sádlo","amount":15,"unit":"dkg"}
+  marmelada: {"name":"marmeláda","measure":"na naplnění důlků"}
+sections:
+  - title: "Těsto"
+    ingredients: ["hladka","coko_nebo_kakao","orechy","cukr","sadlo"]
+    steps:
+      - id: kolacky
+        inputs: ["hladka","coko_nebo_kakao","orechy","cukr","sadlo"]
+        text: "Zpracuj těsto a nech ho v chladu ztuhnout. Tvaruj kuličky s důlky a spíše suš, než peč."
+        short: "Zpracuj těsto a nech ho v chladu ztuhnout. Tvaruj kuličky s důlky a spíše suš, než peč."
+        result: "Vychladlé koláčky"
+  - title: "Plnění"
+    ingredients: ["marmelada"]
+    steps:
+      - id: hotovo
+        inputs: ["kolacky","marmelada"]
+        text: "Po vychladnutí naplň důlky marmeládou."
+        short: "Po vychladnutí naplň důlky marmeládou."
+        result: "Sádlové koláčky"
+notes:
+  - "U čokolády je ruční poznámka „200 g?“. Gramáž tabulek ani množství kakaa jsem z ní nepřebíral."
+transcript: |
+  Sádlové koláčky
+
+  18 dkg hl. mouky, 2 tab. čoko. nebo kakaa [ručně: 200 g?], 5 dkg mletých oříšků, 18 dkg cukru, 15 dkg sádla. Zpracujeme těsto a dáme do chladu ztuhnout, děláme kuličky s důlky, více sušíme, než pečeme. Po vychladnutí plníme důlek marmeládou.

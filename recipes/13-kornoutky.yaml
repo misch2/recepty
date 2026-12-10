@@ -1,0 +1,41 @@
+id: kornoutky
+title: "Kornoutky"
+source: src/PXL_20261206_133531088.MP.jpg
+ingredients:
+  vejce: {"name":"vejce","amount":2,"unit":"ks"}
+  cukr: {"name":"cukr (druh neuveden)","amount":120,"unit":"g"}
+  hladka: {"name":"hladká mouka","amount":60,"unit":"g"}
+  maslo: {"name":"máslo","measure":"na potření papíru"}
+  krem: {"name":"krém","measure":"druh a množství neuvedeny"}
+sections:
+  - title: "Těsto"
+    ingredients: ["vejce","cukr","hladka"]
+    steps:
+      - id: testo
+        inputs: ["vejce","cukr","hladka"]
+        text: "Tři suroviny asi 10 minut."
+        short: "Tři suroviny asi 10 minut."
+        result: "Těsto"
+  - title: "Pečení a plnění"
+    ingredients: ["maslo","krem"]
+    steps:
+      - id: placicky
+        inputs: ["testo","maslo"]
+        text: "Plech vylož pečicím papírem a potři máslem. Rozetři malé hromádky těsta na placičky a upeč v horké troubě."
+        short: "Plech vylož pečicím papírem a potři máslem. Rozetři malé hromádky těsta na placičky a upeč v horké troubě."
+      - id: stocit
+        inputs: ["placicky"]
+        text: "Ještě horké placičky stoč, nejlépe na plechu ponechaném ve vypnuté teplé troubě."
+        short: "Ještě horké placičky stoč, nejlépe na plechu ponechaném ve vypnuté teplé troubě."
+      - id: hotovo
+        inputs: ["stocit","krem"]
+        text: "Kornoutky naplň krémem."
+        short: "Kornoutky naplň krémem."
+        result: "Kornoutky"
+notes:
+  - "Cukru má být hmotnost dvou vajec, mouky jednoho. Na součet jsem použil ruční příklad 120 g a 60 g. Na okraji je dopsáno zřejmě 180 °C, další údaj je neúplný."
+  - "Na stejné fotce je samostatný čokoládový krém ke kornoutkům."
+transcript: |
+  Kornoutky
+
+  Co váží 2 vejce, tolik cukru, o 1 vejce méně hl. mouky. Třeme asi 10 min. Na plech dáme malé hromádky, rozetřeme na placičky, pečeme v horké troubě. Upečené a ještě horké stáčíme do kornoutků, nejlépe ještě na plechu, který necháme v horké vyp. troubě. Plníme krémem. [Ručně: 2 vejce, 120 g cukru, 60 g mouky. Plech vyložit papírem na pečení a potřít máslem. Pak jdou placičky skvěle odlepovat.]

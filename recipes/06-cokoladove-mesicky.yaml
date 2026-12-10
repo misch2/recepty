@@ -1,0 +1,52 @@
+id: cokoladove-mesicky
+title: "Čokoládové měsíčky"
+source: src/PXL_20261206_133521265.MP.jpg
+yield: "1 plech"
+ingredients:
+  maslo: {"name":"máslo","amount":14,"unit":"dkg"}
+  cukr: {"name":"cukr moučka","amount":14,"unit":"dkg"}
+  cokolada: {"name":"čokoláda na vaření","amount":14,"unit":"dkg"}
+  zloutek: {"name":"žloutek","amount":4,"unit":"ks"}
+  hladka: {"name":"hladká mouka","amount":14,"unit":"dkg"}
+  bilek: {"name":"bílek","amount":1,"unit":"ks"}
+  cukr2: {"name":"cukr moučka","amount":14,"unit":"dkg"}
+  citron: {"name":"citronová šťáva","amount":1,"unit":"lžíce"}
+  marmelada: {"name":"marmeláda","measure":"na potření"}
+sections:
+  - title: "Těsto a pečení"
+    ingredients: ["maslo","cukr","cokolada","zloutek","hladka"]
+    steps:
+      - id: utrit
+        inputs: ["maslo","cukr","cokolada","zloutek"]
+        text: "Tři suroviny s velmi měkkou čokoládou a žloutky přidávej postupně po jednom."
+        short: "Tři suroviny s velmi měkkou čokoládou a žloutky přidávej postupně po jednom."
+      - id: plat
+        inputs: ["utrit","hladka"]
+        text: "Přidej mouku. Peč na nevymazaném a nevysypaném plechu 8 minut při 200 °C. Nech vychladnout."
+        short: "Přidej mouku. Peč na nevymazaném a nevysypaném plechu 8 minut při 200 °C. Nech vychladnout."
+        result: "Upečený plát"
+  - title: "Poleva"
+    ingredients: ["bilek","cukr2","citron"]
+    steps:
+      - id: poleva
+        inputs: ["bilek","cukr2","citron"]
+        text: "Cukr prosej a smíchej s bílkem a citronovou šťávou."
+        short: "Umíchat polevu"
+        inferred: true
+        result: "Poleva"
+  - title: "Dokončení"
+    ingredients: ["marmelada"]
+    steps:
+      - id: hotovo
+        inputs: ["plat","marmelada","poleva"]
+        text: "Vychladlý plát potři marmeládou, polij polevou, nech částečně ztuhnout a vykrajuj měsíčky."
+        short: "Vychladlý plát potři marmeládou, polij polevou, nech částečně ztuhnout a vykrajuj měsíčky."
+        result: "Čokoládové měsíčky"
+notes:
+  - "Poleva podle předlohy ztuhne asi za 2–3 hodiny. Typ prosátého cukru v polevě není uvedený."
+transcript: |
+  Čokoládové měsíčky
+
+  14 dkg másla, 14 dkg cukru, 14 dkg velmi měkké čokolády, 4 žloutky, 14 dkg hl. mouky. Žloutky přidávat po jednom mezi třením, plech se nevymazává ani nevysypává, trouba 200, 8 min. Vychladlé potřeme marmeládou a polijeme polevou, necháme ztuhnout, ale ne úplně, vykrajujeme měsíčky.
+
+  Poleva: 1 bílek, 14 dkg cukru přesátého, 1 lžíce citronové šťávy. Poleva ztuhne asi za 2–3 hod. [Ručně: 1 plech.]

@@ -1,0 +1,53 @@
+id: linecke
+title: Linecké ✅
+source: src/PXL_20261206_133515172.MP.jpg
+ingredients:
+  hladka: { name: hladká mouka, amount: 30, unit: dkg }
+  maslo: { name: máslo, amount: 20, unit: dkg }
+  cukr: { name: cukr krupice, amount: 10, unit: dkg }
+  vanilka: { name: vanilkový cukr, amount: 1, unit: sáček }
+  vejce:
+    options:
+      - { name: vejce, amount: 2, unit: ks, label: 2 celá vejce }
+      - { name: žloutek, amount: 4, unit: ks, label: 4 žloutky (původní recept) }
+  kakao: { name: kakao, measure: pár lžiček dle chuti, optional: true }
+sections:
+  - title: Těsto a pečení
+    ingredients: [hladka, maslo, cukr, vanilka, vejce, kakao]
+    steps:
+      - id: moucna_smes
+        inputs: [hladka, cukr, vanilka]
+        text: Do mouky prosej jedlou sodu a promíchej s cukrem a vanilkou.
+        short: Promíchat sypké ingredience
+      - id: moucna_smes2
+        inputs: [moucna_smes, kakao]
+        text: Podle chuti můžeš přidat kakao.
+        short: Volitelně přidat kakao 
+      - id: testo
+        inputs: [moucna_smes2, maslo, vejce]
+        text: Zpracuj suroviny na těsto.
+        short: Přidat máslo a vejce
+      - id: tvary
+        inputs: [testo]
+        text: Vyválej na 3 mm a vykroj tvary.
+        short: Vyválet na 3 mm a vykrojit
+      - id: upecene
+        inputs: [tvary]
+        text: Podle ruční poznámky peč na horkovzduch při 180 °C asi 7 minut (původně 200 °C a 5 minut).
+        short: Horkovzduch 180 °C, 7 min
+        result: Linecké
+notes:
+  - V tisku jsou 4 žloutky přeškrtnuté a vedle je dopsáno „nebo 2 celá vejce“.
+transcript: |
+  Linecké
+
+  30 dkg hl. mouky
+  20 dkg másla
+  10 dkg cukru
+  4 žloutky [přeškrtnuto, dopsáno: (nebo 2 celá vejce)]
+  1 vanilkový cukr
+
+  trouba 200, 5 min
+  možno přidat kakao
+
+  [Červeně: Vyválet na 3 mm. Horkovzduch 180 °C / 7 min.]

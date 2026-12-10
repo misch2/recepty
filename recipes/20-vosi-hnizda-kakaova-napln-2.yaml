@@ -1,0 +1,58 @@
+id: vosi-hnizda-kakaova-napln-2
+title: "Vosí hnízda kakaová · náplň č. 2"
+source: src/PXL_20261206_133534222.MP.jpg
+ingredients:
+  piskoty: {"name":"dětské piškoty","amount":25,"unit":"dkg"}
+  maslo: {"name":"máslo","amount":14,"unit":"dkg"}
+  cukr: {"name":"cukr (druh neuveden)","amount":24,"unit":"dkg"}
+  kakao: {"name":"kakao","amount":3,"unit":"dkg"}
+  salko: {"name":"slazené kondenzované mléko","amount":4,"unit":"lžíce"}
+  rum: {"name":"rum","amount":2,"unit":"lžíce"}
+  ocukr: {"name":"cukr (druh neuveden)","measure":"na obalení"}
+  maslo2: {"name":"máslo","amount":6,"unit":"dkg"}
+  cukr2: {"name":"cukr (druh neuveden)","amount":5,"unit":"dkg"}
+  zloutek: {"name":"žloutek","amount":1,"unit":"ks"}
+  rum2: {"name":"rum","amount":1,"unit":"lžíce"}
+  kolecka: {"name":"linecká kolečka","measure":"podle počtu hnízd"}
+sections:
+  - title: "Těsto a tvarování"
+    ingredients: ["piskoty","maslo","cukr","kakao","salko","rum","ocukr"]
+    steps:
+      - id: trene
+        inputs: ["maslo","cukr"]
+        text: "Utři máslo s cukrem."
+        short: "Utři máslo s cukrem."
+      - id: hmota
+        inputs: ["trene","kakao","salko","rum","piskoty"]
+        text: "Přidej ostatní, mleté piškoty nakonec. Vytvoř kuličky."
+        short: "Přidej ostatní, mleté piškoty nakonec. Vytvoř kuličky."
+      - id: hnizda
+        inputs: ["hmota","ocukr"]
+        text: "Obal v cukru, vtlač do formičky a vařečkou udělej důlky."
+        short: "Obal v cukru, vtlač do formičky a vařečkou udělej důlky."
+        result: "Vytvarovaná hnízda"
+  - title: "Náplň č. 2"
+    ingredients: ["maslo2","cukr2","zloutek","rum2"]
+    steps:
+      - id: napln
+        inputs: ["maslo2","cukr2","zloutek","rum2"]
+        text: "Utři ingredience do krému."
+        short: "Utřít krém"
+        inferred: true
+        result: "Náplň č. 2"
+  - title: "Dokončení"
+    ingredients: ["kolecka"]
+    steps:
+      - id: hotovo
+        inputs: ["hnizda","napln","kolecka"]
+        text: "Naplň a přiklop lineckým kolečkem."
+        short: "Naplň a přiklop lineckým kolečkem."
+        result: "Vosí hnízda"
+notes:
+  - "Ručně dopsaná náplň č. 2 je odškrtnutá. Tištěná náplň č. 1 je v druhé kartě téhož receptu."
+transcript: |
+  Vosí hnízda kakaová · náplň č. 2
+
+  25 dkg dětských piškotů, 14 dkg másla, 24 dkg cukru, 3 dkg kakaa, 4 lžíce slaz. kondenz. mléka, 2 lžíce rumu. Máslo utřeme s cukrem, přidáme ostatní, nakonec mleté piškoty. Tvoříme kuličky, obalujeme v cukru a vtlačíme do formičky, vařečkou děláme důlky, plníme náplní, přiklopíme lineckým kolečkem.
+
+  [Ručně: Náplň č. 2: 6 dkg másla, 5 dkg cukru, 1 žloutek + 1 lžíce rumu.]

@@ -1,0 +1,33 @@
+id: kavova-nadivka
+title: "Kávová nádivka"
+source: src/PXL_20261206_133531088.MP.jpg
+ingredients:
+  zloutek: {"name":"žloutek","amount":4,"unit":"ks"}
+  cukr: {"name":"cukr (druh neuveden)","amount":12,"unit":"dkg"}
+  hladka: {"name":"hladká mouka","amount":1,"unit":"káv. lžička"}
+  kava: {"name":"černá káva","amount":0.125,"unit":"l"}
+  maslo: {"name":"máslo","amount":15,"unit":"dkg"}
+sections:
+  - title: "Kávový základ"
+    ingredients: ["zloutek","cukr","hladka","kava"]
+    steps:
+      - id: kase
+        inputs: ["zloutek","cukr","hladka","kava"]
+        text: "Na plotně míchej do zhoustnutí a nech vychladnout."
+        short: "Na plotně míchej do zhoustnutí a nech vychladnout."
+        result: "Vychladlý kávový základ"
+  - title: "Dokončení"
+    ingredients: ["maslo"]
+    steps:
+      - id: hotovo
+        inputs: ["kase","maslo"]
+        text: "Přidej máslo."
+        short: "Přidej máslo."
+        result: "Kávová nádivka"
+notes:
+  - "Předloha uvádí, že je vhodná k Mocca."
+  - "U mouky je uvedená jen „káv. lž.“. V seznamu počítám jednu."
+transcript: |
+  Kávová nádivka
+
+  Vhodné k Mocca. 4 žloutky, 12 dkg cukru, káv. lž. hl. mouky, 1/8 l černé kávy. Míchá se na plotně do zhoustnutí, nechat vychladnout a přidat 15 dkg másla.

@@ -1,0 +1,37 @@
+id: nastavba-1
+title: "Nástavba do nádivek 1"
+source: src/PXL_20261206_133548391.MP.jpg
+ingredients:
+  mleko: {"name":"mléko","amount":0.25,"unit":"l"}
+  hladka: {"name":"hladká mouka","amount":3,"unit":"dkg"}
+  zloutek: {"name":"žloutek","amount":1,"unit":"ks"}
+  coko_nebo_kakao: {"options":[{"name":"čokoláda (druh neuveden)","amount":5,"unit":"dkg","label":"5 dkg čokolády"},{"name":"kakao","amount":3,"unit":"dkg","label":"3 dkg kakaa"}]}
+  cukr: {"name":"cukr (druh neuveden)","amount":5,"unit":"dkg"}
+  maslo: {"name":"máslo","amount":20,"unit":"dkg"}
+  cukr2: {"name":"cukr (druh neuveden)","amount":10,"unit":"dkg"}
+sections:
+  - title: "Vařený základ"
+    ingredients: ["mleko","hladka","zloutek","coko_nebo_kakao","cukr"]
+    steps:
+      - id: kase
+        inputs: ["mleko","hladka","zloutek","coko_nebo_kakao","cukr"]
+        text: "V páře míchej do zhoustnutí a nech vychladnout."
+        short: "V páře míchej do zhoustnutí a nech vychladnout."
+        result: "Vychladlá kaše"
+  - title: "Dokončení"
+    ingredients: ["maslo","cukr2"]
+    steps:
+      - id: zaklad
+        inputs: ["maslo","cukr2"]
+        text: "Utři máslo s cukrem."
+        short: "Utři máslo s cukrem."
+      - id: hotovo
+        inputs: ["zaklad","kase"]
+        text: "Přidávej vychladlou kaši."
+        short: "Přidávej vychladlou kaši."
+        result: "Nástavba 1"
+notes: []
+transcript: |
+  Nástavba do nádivek 1
+
+  1/4 l mléka, 3 dkg hl. mouky, 1 žloutek, 5 dkg čokolády nebo 3 dkg kakaa, 5 dkg cukru. Míchat v páře do zhoustnutí. 20 dkg másla, 10 dkg cukru utřít a přidávat vychladlou kaši.

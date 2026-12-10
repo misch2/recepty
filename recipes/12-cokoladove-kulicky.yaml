@@ -1,0 +1,46 @@
+id: cokoladove-kulicky
+title: "Čokoládové kuličky"
+source: src/PXL_20261206_133531088.MP.jpg
+ingredients:
+  tuk: {"name":"bílý tuk (Iva)","amount":0.5,"unit":"kg"}
+  cukr: {"name":"cukr (druh neuveden)","amount":30,"unit":"dkg"}
+  cokolada_nebo_kakao: {"options":[{"name":"čokoláda (druh neuveden)","amount":16,"unit":"dkg","label":"16 dkg strouhané čokolády"},{"name":"kakao","amount":16,"unit":"dkg","label":"16 dkg kakaa"}]}
+  skrob: {"name":"bramborový škrob","amount":2,"unit":"lžíce"}
+  vejce: {"name":"vejce","amount":6,"unit":"ks"}
+  kokos: {"name":"kokos","measure":"trochu"}
+  obal: {"options":[{"name":"kokos","measure":"na obalení","label":"kokos na obalení"},{"name":"kakao","measure":"na obalení","label":"kakao na obalení"}]}
+sections:
+  - title: "Hmota"
+    ingredients: ["tuk","cukr","cokolada_nebo_kakao","skrob","vejce","kokos"]
+    steps:
+      - id: rozpustit
+        inputs: ["tuk","cukr"]
+        text: "Rozpusť tuk s cukrem na mírném ohni."
+        short: "Rozpusť tuk s cukrem na mírném ohni."
+      - id: zaklad
+        inputs: ["rozpustit","cokolada_nebo_kakao","skrob"]
+        text: "Přidej čokoládu nebo kakao a bramborový škrob."
+        short: "Přidej čokoládu nebo kakao a bramborový škrob."
+      - id: slehat
+        inputs: ["vejce"]
+        text: "V jiném hrnci ušlehej celá vejce v páře a nech je vychladnout."
+        short: "V jiném hrnci ušlehej celá vejce v páře a nech je vychladnout."
+      - id: kulicky
+        inputs: ["zaklad","slehat","kokos"]
+        text: "Dej vše dohromady, přidej trochu kokosu a vytvaruj kuličky."
+        short: "Dej vše dohromady, přidej trochu kokosu a vytvaruj kuličky."
+        result: "Kuličky"
+  - title: "Obalení"
+    ingredients: ["obal"]
+    steps:
+      - id: hotovo
+        inputs: ["kulicky","obal"]
+        text: "Obal v kokosu nebo kakau."
+        short: "Obal v kokosu nebo kakau."
+        result: "Čokoládové kuličky"
+notes:
+  - "U čokolády nebo kakaa je v předloze společný údaj 16 dkg."
+transcript: |
+  Čokoládové kuličky
+
+  1/2 kg bílého tuku (Iva) a 30 dkg cukru rozpustí se na mírném ohni. Přidá se 16 dkg strouhané čokolády nebo kakaa a 2 lžíce bramborové moučky. 6 celých vajec v jiném hrnci ušlehat v páře a nechat vychladnout. Všechno dát dohromady a přidat trochu kokosu. Dělají se kuličky, ty se obalují v kokosu či kakau.

@@ -1,0 +1,48 @@
+id: kokosova-rolada
+title: "Kokosová roláda"
+source: src/PXL_20261206_133526302.MP.jpg
+ingredients:
+  piskoty: {"name":"dětské piškoty","amount":0.5,"unit":"kg"}
+  cukr: {"name":"cukr moučka","amount":20,"unit":"dkg"}
+  kakao: {"name":"kakao","amount":2,"unit":"lžíce"}
+  rum: {"name":"rum","measure":"množství neuvedeno"}
+  mleko: {"name":"mléko","measure":"asi do ¼ l"}
+  maslo: {"name":"máslo","amount":20,"unit":"dkg"}
+  cukr2: {"name":"cukr moučka","amount":20,"unit":"dkg"}
+  kokos: {"name":"kokos","amount":15,"unit":"dkg"}
+sections:
+  - title: "Těsto"
+    ingredients: ["piskoty","cukr","kakao","rum","mleko"]
+    steps:
+      - id: mlete
+        inputs: ["piskoty"]
+        text: "Piškoty pomel."
+        short: "Piškoty pomel."
+      - id: placky
+        inputs: ["mlete","cukr","kakao","rum","mleko"]
+        text: "Zadělej vláčné těsto, až se leskne, a vyválej 2 placky."
+        short: "Zadělej vláčné těsto, až se leskne, a vyválej 2 placky."
+        result: "Dvě placky"
+  - title: "Nádivka"
+    ingredients: ["maslo","cukr2","kokos"]
+    steps:
+      - id: napln
+        inputs: ["maslo","cukr2","kokos"]
+        text: "Zpracuj máslo, cukr a kokos na nádivku."
+        short: "Smíchat nádivku"
+        inferred: true
+        result: "Kokosová nádivka"
+  - title: "Dokončení"
+    ingredients: []
+    steps:
+      - id: hotovo
+        inputs: ["placky","napln"]
+        text: "Potři nádivkou, stoč, zabal do alobalu a dej do lednice."
+        short: "Potři nádivkou, stoč, zabal do alobalu a dej do lednice."
+        result: "Kokosová roláda"
+notes:
+  - "Předloha uvádí dvě vyválené placky. Počet hotových kousků není uvedený."
+transcript: |
+  Kokosová roláda
+
+  1/2 kg dět. piškotů – pomlet, 20 dkg cukru, 2 lžíce kakaa, rum, mléko (asi do 1/4 l). Zadělat vláčné těsto (až se leskne), vyválet 2 placky, potřít nádivkou. Nádivka: 20 dkg másla, 20 dkg cukru, 15 dkg kokosu. Těsto s nádivkou stočíme do rolády a dáme do lednice, zabalit do alobalu.

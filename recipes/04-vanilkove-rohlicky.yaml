@@ -1,0 +1,40 @@
+id: vanilkove-rohlicky
+title: "Vanilkové rohlíčky"
+source: src/PXL_20261206_133515172.MP.jpg
+yield: "4 plechy"
+ingredients:
+  hladka: {"name":"hladká mouka","amount":21,"unit":"dkg"}
+  maslo: {"name":"máslo","amount":20,"unit":"dkg"}
+  orechy: {"name":"ořechy vlašské","amount":10,"unit":"dkg"}
+  cukr: {"name":"cukr moučka","amount":7,"unit":"dkg"}
+  zloutek: {"name":"žloutek","amount":1,"unit":"ks"}
+  van_cukr: {"name":"vanilkový cukr","amount":1,"unit":"sáček"}
+  ovan: {"name":"vanilkový cukr","measure":"na obalení"}
+sections:
+  - title: "Těsto a pečení"
+    ingredients: ["hladka","maslo","orechy","cukr","zloutek","van_cukr"]
+    steps:
+      - id: zaklad
+        inputs: ["hladka","maslo","orechy","cukr","zloutek","van_cukr"]
+        text: "Zpracuj suroviny a vytvaruj rohlíčky."
+        short: "Zpracovat těsto a vytvarovat rohlíčky"
+        inferred: true
+      - id: upeceno
+        inputs: ["zaklad"]
+        text: "Peč v horké troubě při 200 °C asi 6 minut."
+        short: "Peč v horké troubě při 200 °C asi 6 minut."
+        result: "Upečené rohlíčky"
+  - title: "Obalení"
+    ingredients: ["ovan"]
+    steps:
+      - id: hotovo
+        inputs: ["upeceno","ovan"]
+        text: "Po částečném vychladnutí obal ve vanilkovém cukru."
+        short: "Po částečném vychladnutí obal ve vanilkovém cukru."
+        result: "Vanilkové rohlíčky"
+notes:
+  - "V zápisu je „1 vanilkový cukr“ u surovin a vanilkový cukr i na obalení. Množství na obalení není zvlášť uvedeno. Teplota 200 °C je dopsaná."
+transcript: |
+  Vanilkové rohlíčky
+
+  21 dkg hl. mouky, 20 dkg másla, 10 dkg ořechů, 7 dkg cukru, 1 žloutek, 1 vanilkový cukr. Péct v horké troubě asi 6 min [dopsáno: 200 °C]. Po částečném vychladnutí obalujeme ve vanilkovém cukru. (4 plechy).

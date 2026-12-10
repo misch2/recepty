@@ -1,0 +1,32 @@
+id: poleva-dle-tety
+title: "Poleva dle tety"
+source: src/PXL_20261206_133548391.MP.jpg
+ingredients:
+  tuk: {"name":"100% tuk","amount":8,"unit":"dkg"}
+  mleko: {"name":"mléko","amount":3,"unit":"lžíce"}
+  kakao: {"name":"kakao","amount":3,"unit":"lžíce"}
+  skrob: {"name":"bramborový škrob","amount":1,"unit":"lžíce"}
+  cukr: {"name":"cukr (druh neuveden)","amount":10,"unit":"dkg"}
+sections:
+  - title: "Poleva"
+    ingredients: ["tuk","mleko","kakao","skrob","cukr"]
+    steps:
+      - id: roztavit
+        inputs: ["tuk"]
+        text: "Rozpusť tuk."
+        short: "Rozpusť tuk."
+      - id: smichat
+        inputs: ["roztavit","mleko","kakao","cukr"]
+        text: "Přidej mléko, kakao a cukr."
+        short: "Přidej mléko, kakao a cukr."
+      - id: poleva
+        inputs: ["smichat","skrob"]
+        text: "Bramborový škrob přidej nakonec."
+        short: "Bramborový škrob přidej nakonec."
+        result: "Poleva dle tety"
+notes:
+  - "Domácí poleva je v předloze přeškrtnutá. Vedle ní je doporučená koupená poleva."
+transcript: |
+  Poleva dle tety
+
+  [Přeškrtnuto] 8 dkg 100% tuku, 3 pol. lžíce mléka, 3 pol. lžíce kakaa, 1 lžíce bramborové moučky, 10 dkg cukru. Rozpustit tuk, přidat ostatní, bram. moučku nakonec.

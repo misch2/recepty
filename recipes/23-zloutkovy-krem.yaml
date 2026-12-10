@@ -1,0 +1,36 @@
+id: zloutkovy-krem
+title: "Žloutkový krém"
+source: src/PXL_20261206_133544841.MP.jpg
+ingredients:
+  mleko: {"name":"mléko","amount":0.25,"unit":"l"}
+  hruba: {"name":"hrubá mouka","amount":4,"unit":"dkg"}
+  maslo: {"name":"máslo","amount":15,"unit":"dkg"}
+  zloutek: {"name":"žloutek","amount":1,"unit":"ks"}
+  cukr: {"name":"cukr (druh neuveden)","amount":10,"unit":"dkg"}
+  rum: {"name":"rum","measure":"množství neuvedeno"}
+sections:
+  - title: "Vařený základ"
+    ingredients: ["mleko","hruba"]
+    steps:
+      - id: kase
+        inputs: ["mleko","hruba"]
+        text: "Svař za stálého míchání na hustou kaši a nech vychladnout."
+        short: "Svař za stálého míchání na hustou kaši a nech vychladnout."
+        result: "Studená kaše"
+  - title: "Dokončení"
+    ingredients: ["maslo","zloutek","cukr","rum"]
+    steps:
+      - id: pena
+        inputs: ["maslo","zloutek","cukr"]
+        text: "Utři do pěny."
+        short: "Utři do pěny."
+      - id: krem
+        inputs: ["pena","kase","rum"]
+        text: "Přidávej po lžících do studené kaše a přidej rum."
+        short: "Přidávej po lžících do studené kaše a přidej rum."
+        result: "Žloutkový krém"
+notes: []
+transcript: |
+  Žloutkový krém
+
+  1/4 l mléka, 4 dkg hrubé mouky svaříme za stálého míchání v hustou kaši. 15 dkg másla, 1 žloutek, 10 dkg cukru utřeme do pěny a přidáme po lžících do studené kaše. Přidáme rum.

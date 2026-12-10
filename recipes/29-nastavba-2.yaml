@@ -1,0 +1,25 @@
+id: nastavba-2
+title: "Nástavba do nádivek 2"
+source: src/PXL_20261206_133548391.MP.jpg
+ingredients:
+  maslo: {"name":"máslo","amount":3,"unit":"dkg"}
+  hladka: {"name":"hladká mouka","amount":5,"unit":"dkg"}
+  mleko: {"name":"mléko","amount":200,"unit":"ml"}
+sections:
+  - title: "Vařený základ"
+    ingredients: ["maslo","hladka","mleko"]
+    steps:
+      - id: pena
+        inputs: ["maslo","hladka"]
+        text: "Máslo s moukou nech zpěnit."
+        short: "Máslo s moukou nech zpěnit."
+      - id: kase
+        inputs: ["pena","mleko"]
+        text: "Zalij 2 dl mléka a nech vychladnout."
+        short: "Zalij 2 dl mléka a nech vychladnout."
+        result: "Nástavba 2"
+notes: []
+transcript: |
+  Nástavba do nádivek 2
+
+  3 dkg másla, 5 dkg hl. mouky. Nechat zpěnit a zalít 2 dc mléka. Nechat vychladnout.

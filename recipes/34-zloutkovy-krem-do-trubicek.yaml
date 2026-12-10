@@ -1,0 +1,36 @@
+id: zloutkovy-krem-do-trubicek
+title: "Žloutkový krém do černých trubiček"
+source: src/PXL_20261206_133556748.MP.jpg
+ingredients:
+  cukr: {"name":"cukr (druh neuveden)","amount":20,"unit":"dkg"}
+  vejce: {"name":"vejce","amount":3,"unit":"ks"}
+  maslo: {"name":"máslo","amount":0.25,"unit":"kg"}
+  van_cukr: {"name":"vanilkový cukr","measure":"množství neuvedeno"}
+  rum: {"name":"rum","measure":"množství neuvedeno"}
+sections:
+  - title: "Šlehaný základ"
+    ingredients: ["cukr","vejce"]
+    steps:
+      - id: zaklad
+        inputs: ["cukr","vejce"]
+        text: "Šlehej cukr s celými vejci v páře asi 25 minut a nech vychladnout."
+        short: "Šlehej cukr s celými vejci v páře asi 25 minut a nech vychladnout."
+        result: "Vychladlý šlehaný základ"
+  - title: "Dokončení"
+    ingredients: ["maslo","van_cukr","rum"]
+    steps:
+      - id: pena
+        inputs: ["maslo","van_cukr","rum"]
+        text: "Utři máslo s vanilkovým cukrem a rumem."
+        short: "Utři máslo s vanilkovým cukrem a rumem."
+      - id: hotovo
+        inputs: ["pena","zaklad"]
+        text: "Přidej do vychladlé vaječné směsi."
+        short: "Přidej do vychladlé vaječné směsi."
+        result: "Krém do trubiček"
+notes:
+  - "Ručně dopsáno „nepovedl se“. Přestože se v názvu píše žloutkový, v seznamu jsou tři celá vejce."
+transcript: |
+  Žloutkový krém do černých trubiček
+
+  20 dkg cukru, 3 celá vejce šlehat v páře asi 25 min. 1/4 kg másla, vanilkový cukr, rum utřeme a přidáme do vychladlého ušlehaného cukru. [Ručně: nepovedl se.]

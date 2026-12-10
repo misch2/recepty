@@ -1,0 +1,61 @@
+id: den-a-noc
+title: "Den a noc"
+source: src/PXL_20261206_133559612.MP.jpg
+ingredients:
+  maslo: {"name":"máslo","amount":20,"unit":"dkg"}
+  cukr: {"name":"cukr (druh neuveden)","amount":20,"unit":"dkg"}
+  zloutek: {"name":"žloutek","amount":8,"unit":"ks"}
+  hladka: {"name":"hladká mouka","amount":20,"unit":"dkg"}
+  prasek: {"name":"prášek do pečiva","measure":"špetka"}
+  vymazani: {"name":"tuk na vymazání plechu","measure":"množství neuvedeno"}
+  vysypani: {"name":"na vysypání plechu","measure":"druh a množství neuvedeny"}
+  bilek: {"name":"bílek","amount":8,"unit":"ks"}
+  cukr2: {"name":"cukr (druh neuveden)","amount":30,"unit":"dkg"}
+  orechy: {"name":"ořechy (druh neuveden)","amount":30,"unit":"dkg"}
+  cokolada: {"name":"čokoláda (druh neuveden)","measure":"na přelití"}
+sections:
+  - title: "Žluté těsto"
+    ingredients: ["maslo","cukr","zloutek","hladka","prasek","vymazani","vysypani"]
+    steps:
+      - id: treni
+        inputs: ["maslo","cukr","zloutek"]
+        text: "Utři máslo s cukrem, zamíchej žloutky a míchej půl hodiny."
+        short: "Utři máslo s cukrem, zamíchej žloutky a míchej půl hodiny."
+      - id: testo
+        inputs: ["treni","hladka","prasek","vymazani","vysypani"]
+        text: "Přidej mouku a prášek do pečiva. Zamíchej a rozetři na vymazaný a vysypaný plech."
+        short: "Přidej mouku a prášek do pečiva. Zamíchej a rozetři na vymazaný a vysypaný plech."
+        result: "Žluté těsto"
+  - title: "Ořechová vrstva"
+    ingredients: ["bilek","cukr2","orechy"]
+    steps:
+      - id: snih
+        inputs: ["bilek"]
+        text: "Ušlehej tuhý sníh."
+        short: "Ušlehej tuhý sníh."
+      - id: vrstva
+        inputs: ["snih","cukr2","orechy"]
+        text: "Zašlehej cukr a vmíchej ořechy."
+        short: "Zašlehej cukr a vmíchej ořechy."
+        result: "Ořechová hmota"
+  - title: "Pečení a zdobení"
+    ingredients: ["cokolada"]
+    steps:
+      - id: upeceno
+        inputs: ["testo","vrstva"]
+        text: "Ořechovou hmotu nalij na žluté těsto a zvolna peč."
+        short: "Ořechovou hmotu nalij na žluté těsto a zvolna peč."
+      - id: hotovo
+        inputs: ["upeceno","cokolada"]
+        text: "Vychladlý moučník polij čokoládou."
+        short: "Vychladlý moučník polij čokoládou."
+        result: "Den a noc"
+notes:
+  - "Předloha říká „vychladlé polejeme čokoládou na žluté těsto“. Konkrétní manipulaci s upečeným plátem nepopisuje."
+  - "Žloutky a bílky lze získat ze stejných osmi vajec. V součtu se zobrazují samostatně podle zápisu."
+transcript: |
+  Den a noc
+
+  20 dkg másla, 20 dkg cukru, 8 žloutků, 20 dkg hl. mouky, špetka prášku do pečiva. Utřít cukr s máslem a potom zamíchat žloutky, míchat 1/2 hod. Potom přidat ostatní, zamíchat a rozetřít na vymazaný a vysypaný plech.
+
+  8 bílků, 30 dkg cukru, 30 dkg ořechů. Z bílků ušlehat tuhý sníh, zašlehat cukr a zamíchat ořechy. Tuto hmotu nalejeme na žluté těsto a zvolna pečeme. Vychladlé polejeme čokoládou na žluté těsto.

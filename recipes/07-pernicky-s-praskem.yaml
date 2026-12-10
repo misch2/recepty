@@ -1,0 +1,63 @@
+id: pernicky-s-praskem
+title: "Perníčky s práškem do perníku"
+source: src/PXL_20261206_133521265.MP.jpg
+ingredients:
+  hladka: {"name":"hladká mouka","amount":56,"unit":"dkg"}
+  cukr: {"name":"cukr (druh neuveden)","amount":28,"unit":"dkg"}
+  vejce: {"name":"vejce","amount":4,"unit":"ks"}
+  med: {"name":"med","amount":4,"unit":"lžíce"}
+  maslo: {"name":"máslo","amount":10,"unit":"dkg"}
+  koreni: {"name":"anýz, fenykl, hřebíček a skořice","measure":"špetka"}
+  kura: {"name":"citronová kůra","measure":"množství neuvedeno"}
+  prasek_pernik: {"name":"prášek do perníku","amount":1,"unit":"sáček"}
+  kakao: {"name":"kakao","measure":"trocha"}
+  bilek: {"name":"bílek","amount":1,"unit":"ks"}
+  cukr2: {"name":"cukr (druh neuveden)","measure":"množství neuvedeno"}
+  citron: {"name":"citronová šťáva","measure":"množství neuvedeno"}
+  potreni: {"name":"vejce na potření","measure":"množství neuvedeno"}
+sections:
+  - title: "Těsto"
+    ingredients: ["hladka","cukr","vejce","med","maslo","koreni","kura","prasek_pernik","kakao"]
+    steps:
+      - id: mouka
+        inputs: ["hladka","prasek_pernik"]
+        text: "Prášek do perníku zamíchej do mouky."
+        short: "Prášek do perníku zamíchej do mouky."
+      - id: testo
+        inputs: ["mouka","cukr","vejce","med","maslo","koreni","kura","kakao"]
+        text: "Zadělej těsto s nahřátým medem a nech odpočinout v chladu."
+        short: "Zadělej těsto s nahřátým medem a nech odpočinout v chladu."
+        result: "Odleželé těsto"
+  - title: "Poleva"
+    ingredients: ["bilek","cukr2","citron"]
+    steps:
+      - id: poleva
+        inputs: ["bilek","cukr2","citron"]
+        text: "Cukr dvakrát prosej a umíchej s bílkem a citronovou šťávou."
+        short: "Prosetý cukr umíchat s bílkem a citronem"
+        inferred: true
+        result: "Cukrová poleva"
+  - title: "Pečení a zdobení"
+    ingredients: ["potreni"]
+    steps:
+      - id: upeceno
+        inputs: ["testo"]
+        text: "Vyválej asi na 4 mm, vykroj figurky a upeč v horké troubě."
+        short: "Vyválej asi na 4 mm, vykroj figurky a upeč v horké troubě."
+      - id: potreno
+        inputs: ["upeceno","potreni"]
+        text: "Ještě horké potřete vejcem. Po vychladnutí opraš od mouky."
+        short: "Ještě horké potřete vejcem. Po vychladnutí opraš od mouky."
+      - id: hotovo
+        inputs: ["potreno","poleva"]
+        text: "Ozdob polevou."
+        short: "Ozdob polevou."
+        result: "Perníčky"
+notes:
+  - "Na fotce je název „Perníčky“. V receptáři je upřesněný podle kypřidla. Dopisek mění okamžik potření na hned po upečení. Málo cukru v polevě podle předlohy prodlužuje schnutí."
+transcript: |
+  Perníčky s práškem do perníku
+
+  56 dkg hl. mouky, 28 dkg cukru, 4 celá vejce, 4 lžíce nahřátého medu, 10 dkg másla, špetka anýzu, fenyklu, hřebíčku, skořice, citron. kůra, 1 prášek do perníku, trocha kakaa. Zaděláme těsto ([ručně: prášek do perníku zamícháme do mouky]), necháme odpočinout v chladu. Vyválíme asi 4 mm silné placky, vykrájíme figurky, pečeme v horké troubě, po vychladnutí oprášíme od mouky a zdobíme polevou. [Ručně: Vejcem potíráme hned po upečení – ještě horké.]
+
+  Poleva: 1 bílek, cukr, citr. šťáva. Když se dá málo cukru, dlouho schne. [Ručně: Cukr dvakrát prosít, aby v něm nebyly hrudky.]

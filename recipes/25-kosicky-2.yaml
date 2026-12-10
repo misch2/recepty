@@ -1,0 +1,24 @@
+id: kosicky-2
+title: "Košíčky 2"
+source: src/PXL_20261206_133544841.MP.jpg
+ingredients:
+  maslo: {"name":"máslo","amount":20,"unit":"dkg"}
+  hladka: {"name":"hladká mouka","amount":20,"unit":"dkg"}
+  vejce: {"name":"vejce","amount":1,"unit":"ks"}
+  cukr: {"name":"cukr (druh neuveden)","amount":7,"unit":"dkg"}
+  orechy: {"name":"ořechy (druh neuveden)","measure":"hrst mletých"}
+sections:
+  - title: "Těsto"
+    ingredients: ["maslo","hladka","vejce","cukr","orechy"]
+    steps:
+      - id: testo
+        inputs: ["maslo","hladka","vejce","cukr","orechy"]
+        text: "Předloha uvádí suroviny na košíčky. Postup a teplota chybí."
+        short: "Suroviny na těsto · postup neuveden"
+        result: "Suroviny na košíčky"
+notes:
+  - "Mouky může být podle předlohy potřeba víc."
+transcript: |
+  Košíčky 2
+
+  20 dkg másla, 20 dkg hl. mouky (i více), 1 vejce, 7 dkg cukru, hrst mletých ořechů.

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vánoční receptář</title>
+  <style>
+<!-- STYLE -->
+  </style>
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="topbar">
+      <a href="#recepty" class="wordmark">Vánoční receptář</a>
+      <nav aria-label="Hlavní navigace">
+        <button type="button" data-screen="recipes" aria-pressed="true">Recepty</button>
+        <button type="button" data-screen="shop" aria-pressed="false">Nákupní seznam<span id="selected-count" hidden></span></button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="recipe-layout" id="recipes-screen">
+      <aside class="recipe-picker no-print" aria-label="Výběr receptu">
+        <h2>Recepty</h2>
+        <input type="search" id="recipe-search" placeholder="Hledat recept" aria-label="Hledat recept" autocomplete="off">
+        <div class="recipe-list">
+          <!-- PICKER -->
+        </div>
+        <p id="no-recipe-match" hidden>Žádný recept neodpovídá hledání.</p>
+      </aside>
+      <div class="recipe-articles">
+        <!-- RECIPES -->
+      </div>
+    </div>
+    <section class="shopping-layout" id="shop-screen" hidden>
+      <header class="shop-heading"><h1>Nákupní seznam</h1></header>
+      <div class="shop-columns">
+        <section class="shop-panel no-print" aria-labelledby="plan-heading">
+          <h2 id="plan-heading">Co budeš péct?</h2>
+          <fieldset id="planner">
+            <legend class="sr-only">Recepty a počet dávek</legend>
+            <!-- PLANNER -->
+          </fieldset>
+        </section>
+        <section class="shop-panel" aria-labelledby="total-heading">
+          <div class="total-heading">
+            <h2 id="total-heading">Suroviny celkem</h2>
+            <div class="shop-actions no-print">
+              <button type="button" class="button secondary" id="copy-shop" disabled>Kopírovat</button>
+              <button type="button" class="button primary" id="print-shop" disabled>Vytisknout</button>
+            </div>
+          </div>
+          <div id="shopping-results" aria-live="polite">
+            <p class="empty-state">Zaškrtni recepty, které chceš péct.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <p id="status" class="status no-print" role="status" hidden></p>
+  <dialog id="copy-dialog">
+    <label for="copy-text">Zkopíruj vybraný obsah</label>
+    <textarea id="copy-text" readonly rows="10"></textarea>
+    <form method="dialog"><button class="button primary">Zavřít</button></form>
+  </dialog>
+  <dialog id="yield-dialog">
+    <form id="yield-form">
+      <label for="yield-text">Výtěžnost na jednu dávku</label>
+      <input id="yield-text" type="text" maxlength="120" placeholder="Např. 30 kousků nebo 2 plechy">
+      <p>Uloží se v tomto prohlížeči. Prázdné pole obnoví údaj z receptáře.</p>
+      <div class="dialog-actions">
+        <button type="button" class="button secondary" id="cancel-yield">Zrušit</button>
+        <button class="button primary">Uložit</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="application/json" id="recipe-data"><!-- DATA --></script>
+  <script>
+<!-- SCRIPT -->
+  </script>
+</body>
+</html>

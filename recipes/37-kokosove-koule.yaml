@@ -1,0 +1,32 @@
+id: kokosove-koule
+title: "Kokosové koule"
+source: src/PXL_20261206_133559612.MP.jpg
+ingredients:
+  cukr: {"name":"cukr (druh neuveden)","amount":0.25,"unit":"kg"}
+  maslo: {"name":"máslo","amount":12,"unit":"dkg"}
+  kokos: {"name":"kokos","amount":12,"unit":"dkg"}
+  kakao: {"name":"kakao","amount":2,"unit":"lžíce"}
+  kokos2: {"name":"kokos","measure":"na obalení"}
+sections:
+  - title: "Hmota"
+    ingredients: ["cukr","maslo","kokos","kakao"]
+    steps:
+      - id: koule
+        inputs: ["cukr","maslo","kokos","kakao"]
+        text: "Spoj suroviny a vytvaruj koule."
+        short: "Spoj suroviny a vytvaruj koule."
+        result: "Koule"
+  - title: "Obalení"
+    ingredients: ["kokos2"]
+    steps:
+      - id: hotovo
+        inputs: ["koule","kokos2"]
+        text: "Obal v kokosu."
+        short: "Obal v kokosu."
+        result: "Kokosové koule"
+notes:
+  - "Kokos na obalení je dopsaný i v ruční poznámce. Jeho množství není uvedené."
+transcript: |
+  Kokosové koule
+
+  1/4 kg cukru, 12 dkg másla, 12 dkg kokosu, 2 lžíce kakaa. Vše se spojí, udělají koule, obaluje v kokosu. [Ručně: + kokos na obalení.]

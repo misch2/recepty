@@ -1,0 +1,27 @@
+id: vosi-hnizda-kokosova
+title: "Vosí hnízda kokosová"
+source: src/PXL_20261206_133534222.MP.jpg
+ingredients:
+  cukr: {"name":"cukr (druh neuveden)","amount":0.5,"unit":"kg"}
+  kokos: {"name":"kokos","amount":15,"unit":"dkg"}
+  bilek: {"name":"bílek","amount":1,"unit":"ks"}
+  rum: {"name":"rum","amount":3,"unit":"lžíce"}
+  van_cukr: {"name":"vanilkový cukr","measure":"množství neuvedeno"}
+  maslo: {"name":"máslo","amount":7,"unit":"dkg"}
+  susene: {"name":"sušené mléko","measure":"množství neuvedeno"}
+sections:
+  - title: "Těsto"
+    ingredients: ["cukr","kokos","bilek","rum","van_cukr","maslo","susene"]
+    steps:
+      - id: testo
+        inputs: ["cukr","kokos","bilek","rum","van_cukr","maslo","susene"]
+        text: "Zpracuj suroviny a vytvaruj hnízda."
+        short: "Zpracovat a vytvarovat hnízda"
+        inferred: true
+        result: "Vosí hnízda kokosová"
+notes:
+  - "Předloha má jen suroviny a ilustrační fotku. Náplň a spodky nepopisuje."
+transcript: |
+  Vosí hnízda kokosová
+
+  1/2 kg cukru, 15 dkg kokosu, 1 bílek, 3 lžíce rumu, vanilkový cukr, 7 dkg másla, sušené mléko.

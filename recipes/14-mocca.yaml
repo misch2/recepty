@@ -1,0 +1,24 @@
+id: mocca
+title: "Mocca"
+source: src/PXL_20261206_133531088.MP.jpg
+ingredients:
+  hladka: {"name":"hladká mouka","amount":30,"unit":"dkg"}
+  cukr: {"name":"cukr (druh neuveden)","amount":10,"unit":"dkg"}
+  tuk_neurceny: {"name":"tuk (druh neuveden)","amount":20,"unit":"dkg"}
+  zloutek: {"name":"žloutek","amount":2,"unit":"ks"}
+  zrnka: {"name":"zrnková káva","measure":"trocha"}
+sections:
+  - title: "Těsto"
+    ingredients: ["hladka","cukr","tuk_neurceny","zloutek","zrnka"]
+    steps:
+      - id: suroviny
+        inputs: ["hladka","cukr","tuk_neurceny","zloutek","zrnka"]
+        text: "Předloha uvádí seznam surovin. Postup k těstu zde chybí."
+        short: "Suroviny na těsto · postup neuveden"
+        result: "Suroviny na Mocca"
+notes:
+  - "Ke sladkosti je na stejné fotce kávová nádivka."
+transcript: |
+  Mocca
+
+  30 dkg hl. mouky, 10 dkg cukru, 20 dkg tuku, 2 žloutky, trocha zrnkové kávy.

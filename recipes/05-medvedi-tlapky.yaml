@@ -1,0 +1,43 @@
+id: medvedi-tlapky
+title: "Medvědí tlapky"
+source: src/PXL_20261206_133521265.MP.jpg
+ingredients:
+  hladka: {"name":"hladká mouka","amount":14,"unit":"dkg"}
+  cukr: {"name":"cukr moučka","amount":12,"unit":"dkg"}
+  orechy: {"name":"ořechy vlašské","amount":8,"unit":"dkg"}
+  maslo: {"name":"máslo","amount":15,"unit":"dkg"}
+  vejce: {"name":"vejce","amount":1,"unit":"ks"}
+  skorice: {"name":"skořice","measure":"množství neuvedeno"}
+  hrebicek: {"name":"hřebíček","measure":"množství neuvedeno"}
+  kura: {"name":"citronová kůra","measure":"množství neuvedeno"}
+  kakao: {"name":"kakao","measure":"množství neuvedeno"}
+  olej: {"name":"olej ve spreji","measure":"na vystříkání formiček"}
+sections:
+  - title: "Těsto"
+    ingredients: ["hladka","cukr","orechy","maslo","vejce","skorice","hrebicek","kura","kakao"]
+    steps:
+      - id: testo
+        inputs: ["hladka","cukr","orechy","maslo","vejce","skorice","hrebicek","kura","kakao"]
+        text: "Zpracuj suroviny na těsto."
+        short: "Zpracovat těsto"
+        inferred: true
+        result: "Těsto"
+  - title: "Formičky a pečení"
+    ingredients: ["olej"]
+    steps:
+      - id: plnit
+        inputs: ["testo","olej"]
+        text: "Formičky vystříkej olejem ve spreji a naplň těstem."
+        short: "Vystříkat formičky a naplnit"
+        inferred: true
+      - id: peceni
+        inputs: ["plnit"]
+        text: "Peč 10 minut při 200 °C."
+        short: "Peč 10 minut při 200 °C."
+        result: "Medvědí tlapky"
+notes:
+  - "Olej ve spreji je ruční doplnění."
+transcript: |
+  Medvědí tlapky
+
+  14 dkg hl. mouky, 12 dkg cukru, 8 dkg ořechů, 15 dkg másla, 1 vejce, skořice, hřebíček, citr. kůra, kakao. Trouba 200, 10 min. [Ručně: Formičky vystříkat olejem ve spreji!]

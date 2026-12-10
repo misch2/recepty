@@ -1,0 +1,24 @@
+id: vanilkovy-krem
+title: "Vanilkový krém"
+source: src/PXL_20261206_133544841.MP.jpg
+ingredients:
+  maslo: {"name":"máslo","amount":25,"unit":"dkg"}
+  cukr: {"name":"cukr (druh neuveden)","amount":10,"unit":"dkg"}
+  zloutek: {"name":"žloutek","amount":2,"unit":"ks"}
+  van_cukr: {"name":"vanilkový cukr","amount":[1,2],"unit":"sáček"}
+  pudink: {"name":"vanilkový pudink (uvařený)","measure":"množství neuvedeno"}
+sections:
+  - title: "Krém"
+    ingredients: ["maslo","cukr","zloutek","van_cukr","pudink"]
+    steps:
+      - id: krem
+        inputs: ["maslo","cukr","zloutek","van_cukr","pudink"]
+        text: "Předloha uvádí suroviny a uvařený vychladlý pudink. Způsob smíchání není popsaný."
+        short: "Suroviny na krém · pudink uvařený a vychladlý"
+        result: "Suroviny na vanilkový krém"
+notes:
+  - "Ručně zapsaný recept. U vanilkového cukru je dopsáno „1 nebo 2“, v seznamu vyloženo jako sáčky."
+transcript: |
+  Vanilkový krém
+
+  25 dkg másla, 10 dkg cukru, 2 žloutky, vanilkový cukr (1 nebo 2) + uvařený a vychladlý vanilkový pudink.

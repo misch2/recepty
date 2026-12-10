@@ -1,0 +1,27 @@
+id: cokoladovy-krem-ke-kornoutkum
+title: "Čokoládový krém ke kornoutkům"
+source: src/PXL_20261206_133531088.MP.jpg
+ingredients:
+  maslo: {"name":"máslo","amount":125,"unit":"g"}
+  moucka: {"name":"moučkový cukr","amount":35,"unit":"g"}
+  vejce: {"name":"vejce (velké)","amount":1,"unit":"ks"}
+  cokolada: {"name":"čokoláda (druh neuveden)","amount":150,"unit":"g"}
+sections:
+  - title: "Krém"
+    ingredients: ["maslo","moucka","vejce","cokolada"]
+    steps:
+      - id: slehat
+        inputs: ["maslo","moucka"]
+        text: "Našlehej měkké máslo s moučkovým cukrem."
+        short: "Našlehej měkké máslo s moučkovým cukrem."
+      - id: krem
+        inputs: ["slehat","vejce","cokolada"]
+        text: "Přidej vejce a rozpuštěnou vychladlou čokoládu. Vše prošlehej a plň ještě zatepla."
+        short: "Přidej vejce a rozpuštěnou vychladlou čokoládu. Vše prošlehej a plň ještě zatepla."
+        result: "Čokoládový krém"
+notes:
+  - "Ručně dopsaná náplň u kornoutků. Na okraji je upozornění nenechat náplň moc ztuhnout."
+transcript: |
+  Čokoládový krém ke kornoutkům
+
+  Výborná náplň ke kornoutkům: 125 g měkkého másla, našlehat, 35 g moučkového cukru, 1 velké vejce, 150 g rozpuštěné a vychladlé čokolády. Vše prošlehat a naplnit kornoutky ještě zatepla. Nenechat náplň moc ztuhnout.

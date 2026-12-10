@@ -1,0 +1,45 @@
+id: hrozinkove-cukrovi
+title: "Hrozinkové cukroví"
+source: src/PXL_20261206_133544841.MP.jpg
+yield: "asi 36 kousků"
+ingredients:
+  hladka: {"name":"hladká mouka","amount":4,"unit":"dkg"}
+  cukr: {"name":"cukr (druh neuveden)","amount":14,"unit":"dkg"}
+  kura: {"name":"citronová kůra","measure":"množství neuvedeno"}
+  hrebicek: {"name":"hřebíček","measure":"počet v poznámce je nejasný"}
+  skorice: {"name":"skořice","measure":"trocha"}
+  mandle: {"name":"mandle","amount":14,"unit":"dkg"}
+  rozinky: {"name":"rozinky","amount":7,"unit":"dkg"}
+  zloutek: {"name":"žloutek","amount":2,"unit":"ks"}
+  vejce: {"name":"vejce","amount":1,"unit":"ks","optional":true}
+  poleva_citron: {"name":"citronová poleva","measure":"na potření"}
+sections:
+  - title: "Těsto a pečení"
+    ingredients: ["hladka","cukr","kura","hrebicek","skorice","mandle","rozinky","zloutek","vejce"]
+    steps:
+      - id: testo
+        inputs: ["hladka","cukr","kura","hrebicek","skorice","mandle","rozinky","zloutek","vejce"]
+        text: "Zpracuj těsto s nasekanými mandlemi a rozinkami. Ruční poznámka připouští vejce navíc."
+        short: "Zpracuj těsto s nasekanými mandlemi a rozinkami. Ruční poznámka připouští vejce navíc."
+      - id: upecene
+        inputs: ["testo"]
+        text: "Tvaruj velmi malé kousky, protože se rozlijí. Ruční údaj se čte asi 180 °C a 10–15 minut."
+        short: "Tvaruj velmi malé kousky, protože se rozlijí. Ruční údaj se čte asi 180 °C a 10–15 minut."
+        result: "Upečené cukroví"
+  - title: "Poleva"
+    ingredients: ["poleva_citron"]
+    steps:
+      - id: hotovo
+        inputs: ["upecene","poleva_citron"]
+        text: "Upečené cukroví potři citronovou polevou."
+        short: "Upečené cukroví potři citronovou polevou."
+        result: "Hrozinkové cukroví"
+notes:
+  - "Ruční poznámka doporučuje dvojnásobnou dávku a opravdu malé placaté hromádky. Podmínka u vejce navíc je hůř čitelná."
+  - "Číslo před hřebíčkem je přepsané a nelze je spolehlivě přečíst. Čas a teplota jsou ruční a částečně neostré."
+transcript: |
+  Hrozinkové cukroví
+
+  4 dkg hl. mouky, 14 dkg cukru, citr. kůra, [přepsaný počet] roztlučeného hřebíčku, trocha skořice, 14 dkg sekaných mandlí, 7 dkg sekaných rozinek, 2 žloutky. Vypracujeme těsto, vykrajujeme různé tvary, pečeme v mírné troubě, upečené potíráme citronovou polevou.
+
+  [Ručně: cca 36 kousků. Doporučuji 2× tolik. Dělat malé kousky, rozlijí se. +1 vejce, podmínka hůř čitelná. Pečeme zřejmě na 180 °C cca 10–15 min.]

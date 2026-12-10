@@ -1,0 +1,78 @@
+id: mravenecnik
+title: "Mravenečník"
+source: src/PXL_20261206_133515172.MP.jpg
+ingredients:
+  vejce: {"name":"vejce","amount":5,"unit":"ks"}
+  cukr1: {"name":"pískový cukr","amount":15,"unit":"dkg"}
+  polohruba: {"name":"polohrubá mouka","amount":15,"unit":"dkg"}
+  vymazani: {"name":"tuk na vymazání plechu","measure":"množství neuvedeno"}
+  vysypani: {"name":"na vysypání plechu","measure":"druh a množství neuvedeny"}
+  mleko: {"name":"mléko","amount":0.5,"unit":"l"}
+  maslo: {"name":"máslo","amount":12,"unit":"dkg"}
+  tuk: {"name":"bílý tuk (Iva)","amount":25,"unit":"dkg"}
+  cukr: {"name":"cukr (druh neuveden)","amount":5,"unit":"dkg"}
+  van_cukr: {"name":"vanilkový cukr","amount":1,"unit":"sáček"}
+  zloutek: {"name":"žloutek","amount":1,"unit":"ks"}
+  rum: {"name":"rum","measure":"na pokapání","optional":true}
+  rybiz: {"name":"rybízová marmeláda","measure":"množství neuvedeno"}
+  ovoce: {"name":"ovoce","measure":"množství neuvedeno","optional":true}
+  cokolada: {"name":"čokoláda (druh neuveden)","measure":"na nastrouhání"}
+sections:
+  - title: "Piškot"
+    ingredients: ["vejce","cukr1","polohruba","vymazani","vysypani"]
+    steps:
+      - id: snih
+        inputs: ["vejce"]
+        text: "Odděl bílky a ušlehej z nich sníh. Žloutky si ponech."
+        short: "Odděl bílky a ušlehej z nich sníh. Žloutky si ponech."
+      - id: hmota
+        inputs: ["snih","cukr1"]
+        text: "Zašlehej cukr, potom odložené žloutky."
+        short: "Zašlehej cukr, potom odložené žloutky."
+      - id: piskot
+        inputs: ["hmota","polohruba","vymazani","vysypani"]
+        text: "Přimíchej mouku a upeč na vymazaném a vysypaném plechu."
+        short: "Přimíchej mouku a upeč na vymazaném a vysypaném plechu."
+      - id: platy
+        inputs: ["piskot"]
+        text: "Rozkrájej na 4 postupně se zmenšující pláty."
+        short: "Rozkrájej na 4 postupně se zmenšující pláty."
+        result: "Čtyři piškotové pláty"
+  - title: "Nádivka"
+    ingredients: ["mleko","maslo","tuk","cukr","van_cukr","zloutek"]
+    steps:
+      - id: teple
+        inputs: ["mleko"]
+        text: "Nahřej mléko, bez varu."
+        short: "Nahřej mléko, bez varu."
+      - id: smichat
+        inputs: ["teple","maslo","tuk","cukr","van_cukr"]
+        text: "Přidej máslo, tuk a cukry. V mixéru šlehej 4 minuty."
+        short: "Přidej máslo, tuk a cukry. V mixéru šlehej 4 minuty."
+      - id: napln
+        inputs: ["smichat","zloutek"]
+        text: "Přidej žloutek, nech aspoň 5 hodin v lednici a potom vyšlehej dotuha."
+        short: "Přidej žloutek, nech aspoň 5 hodin v lednici a potom vyšlehej dotuha."
+        result: "Vyšlehaná nádivka"
+  - title: "Dokončení"
+    ingredients: ["rum","rybiz","ovoce","cokolada"]
+    steps:
+      - id: spojit
+        inputs: ["platy","rum","rybiz","napln","ovoce"]
+        text: "Pláty můžeš pokapat rumem. Potři marmeládou a nádivkou, případně přidej ovoce a spoj."
+        short: "Pláty můžeš pokapat rumem. Potři marmeládou a nádivkou, případně přidej ovoce a spoj."
+      - id: hotovo
+        inputs: ["spojit","cokolada"]
+        text: "Pomaž zbylou nádivkou, zdrsni vidličkou a posyp strouhanou čokoládou."
+        short: "Pomaž zbylou nádivkou, zdrsni vidličkou a posyp strouhanou čokoládou."
+        result: "Mravenečník"
+notes:
+  - "Teplota a doba pečení piškotu nejsou uvedené. Jednotku u vanilkového cukru vykládám jako sáček."
+transcript: |
+  Mravenečník
+
+  5 vajec, 15 dkg pískového cukru, 15 dkg polohr. mouky. Ušlehat bílky na sníh, zašlehat cukr, potom žloutky a mouku, péct na vymaz. a vysyp. plechu. Piškot rozkrájet na 4 pláty, které se postupně zmenšují a slepují se nádivkou.
+
+  Nádivka: 1/2 l mléka, 12 dkg másla, 25 dkg tuku Iva, 5 dkg cukru, 1 vanilkový cukr, 1 žloutek. Mléko nahřát, ale nevařit, přidat ostatní suroviny a v mixéru šlehat 4 min, pak přidat žloutek. Umixovanou směs dáme do lednice nejméně na 5 hod, potom vyšleháme do tuha.
+
+  Rozkrájené pláty můžeme pokapat rumem, potřeme rybízovou marmeládou a nádivkou, do které můžeme klást ovoce. Nádivkou pomažeme celý moučník, vidličkou zdrsníme a posypeme strouhanou čokoládou.

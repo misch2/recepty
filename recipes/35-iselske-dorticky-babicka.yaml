@@ -1,0 +1,61 @@
+id: iselske-dorticky-babicka
+title: "Išelské dortíčky · nádivka dle babičky"
+source: src/PXL_20261206_133556748.MP.jpg
+ingredients:
+  hladka: {"name":"hladká mouka","amount":21,"unit":"dkg"}
+  kakao: {"name":"kakao","amount":2,"unit":"dkg"}
+  cukr: {"name":"cukr (druh neuveden)","amount":7,"unit":"dkg"}
+  vanilka: {"name":"vanilka","measure":"množství neuvedeno"}
+  kura: {"name":"citronová kůra","measure":"množství neuvedeno"}
+  orechy: {"name":"ořechy (druh neuveden)","amount":4,"unit":"dkg"}
+  skorice: {"name":"skořice","measure":"množství neuvedeno"}
+  maslo: {"name":"máslo","amount":14,"unit":"dkg"}
+  vejce: {"name":"vejce","amount":1,"unit":"ks"}
+  mleko: {"name":"mléko","amount":0.0625,"unit":"l"}
+  cukr2: {"name":"cukr (druh neuveden)","amount":10,"unit":"dkg"}
+  maslo2: {"name":"máslo","amount":20,"unit":"dkg"}
+  kakao2: {"name":"kakao","measure":"množství neuvedeno"}
+  rum: {"name":"rum","measure":"množství neuvedeno"}
+  poleva_coko: {"name":"čokoládová poleva","measure":"množství neuvedeno"}
+  orechy3: {"name":"ořechy (druh neuveden)","measure":"na ozdobu"}
+sections:
+  - title: "Těsto a pečení"
+    ingredients: ["hladka","kakao","cukr","vanilka","kura","orechy","skorice","maslo","vejce"]
+    steps:
+      - id: testo
+        inputs: ["hladka","kakao","cukr","vanilka","kura","orechy","skorice","maslo","vejce"]
+        text: "Zpracuj těsto s mletými oříšky a nech půl hodiny odpočinout."
+        short: "Zpracuj těsto s mletými oříšky a nech půl hodiny odpočinout."
+      - id: kolecka
+        inputs: ["testo"]
+        text: "Vykrajuj kolečka a upeč v horké troubě."
+        short: "Vykrajuj kolečka a upeč v horké troubě."
+        result: "Upečená kolečka"
+  - title: "Nádivka dle babičky"
+    ingredients: ["mleko","cukr2","maslo2","kakao2","rum"]
+    steps:
+      - id: sirup
+        inputs: ["mleko","cukr2"]
+        text: "Svař mléko s cukrem do počátku houstnutí a nech vychladnout."
+        short: "Svař mléko s cukrem do počátku houstnutí a nech vychladnout."
+      - id: napln
+        inputs: ["sirup","maslo2","kakao2","rum"]
+        text: "Smíchej s máslem, kakaem a rumem."
+        short: "Smíchej s máslem, kakaem a rumem."
+        result: "Nádivka dle babičky"
+  - title: "Slepení a zdobení"
+    ingredients: ["poleva_coko","orechy3"]
+    steps:
+      - id: hotovo
+        inputs: ["kolecka","napln","poleva_coko","orechy3"]
+        text: "Kolečka slep náplní, polij čokoládovou polevou a ozdob ořechem."
+        short: "Kolečka slep náplní, polij čokoládovou polevou a ozdob ořechem."
+        result: "Išelské dortíčky"
+notes:
+  - "Tato nádivka je ručně dopsaná se šipkou „lepší“. Mléko jsem přepsal jako 1/16 litru. V zápisu u těsta je „cukru“ u 14 dkg přeškrtnuto a opraveno na „másla“."
+transcript: |
+  Išelské dortíčky · nádivka dle babičky
+
+  21 dkg hl. mouky, 2 dkg kakaa, 7 dkg cukru, vanilka, citr. kůra, 4 dkg ml. oříšků, skořice, 14 dkg [přeškrtnuto: cukru, dopsáno: másla], [dopsáno: 1 vejce]. Zpracujeme a necháme 1/2 hod odpočinout, vykrajovat kolečka, péct v horké troubě.
+
+  [Ručně: Nádivka dle babičky (lepší): 1/16 mléka, 10 dkg cukru svaříme do začátku houstnutí. Necháme vychladnout a smícháme s ostatním: 20 dkg másla, kakao, rum.]

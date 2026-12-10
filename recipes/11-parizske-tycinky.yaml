@@ -1,0 +1,53 @@
+id: parizske-tycinky
+title: "Pařížské tyčinky ořechové"
+source: src/PXL_20261206_133526302.MP.jpg
+ingredients:
+  orechy_nebo_mandle: {"options":[{"name":"ořechy (druh neuveden)","amount":20,"unit":"dkg","label":"20 dkg mletých ořechů"},{"name":"mandle","amount":20,"unit":"dkg","label":"20 dkg mletých mandlí"}]}
+  cukr: {"name":"cukr krupice","amount":20,"unit":"dkg"}
+  zloutek: {"name":"žloutek","amount":2,"unit":"ks"}
+  hladka: {"name":"hladká mouka","amount":10,"unit":"dkg"}
+  maslo: {"name":"máslo","amount":10,"unit":"dkg"}
+  voda: {"name":"voda","amount":2,"unit":"lžička"}
+  bilek: {"name":"bílek","amount":2,"unit":"ks"}
+  cukr2: {"name":"cukr moučka","amount":15,"unit":"dkg"}
+  citron: {"name":"citronová šťáva","measure":"množství neuvedeno"}
+  rum: {"name":"rum","measure":"do alternativní polevy s vanilkovým cukrem","optional":true}
+  van_cukr: {"name":"vanilkový cukr","measure":"do alternativní polevy s rumem","optional":true}
+sections:
+  - title: "Těsto"
+    ingredients: ["orechy_nebo_mandle","cukr","zloutek","hladka","maslo","voda"]
+    steps:
+      - id: utrit
+        inputs: ["maslo","cukr","zloutek"]
+        text: "Tři máslo s cukrem a po jednom přidávej žloutky."
+        short: "Tři máslo s cukrem a po jednom přidávej žloutky."
+      - id: upecene
+        inputs: ["utrit","orechy_nebo_mandle","hladka","voda"]
+        text: "Přidej zbytek surovin, rozválej placku, nakrájej tenké tyčinky a zvolna peč."
+        short: "Přidej zbytek surovin, rozválej placku, nakrájej tenké tyčinky a zvolna peč."
+        result: "Upečené tyčinky"
+  - title: "Poleva"
+    ingredients: ["bilek","cukr2","citron","rum","van_cukr"]
+    steps:
+      - id: poleva
+        inputs: ["bilek","cukr2","citron","rum","van_cukr"]
+        text: "Tři bílky s cukrem, pak přidej citronovou šťávu. Ruční varianta uvádí místo ní rum s vanilkovým cukrem."
+        short: "Utřít bílky s cukrem, dochutit citronem nebo rumem a vanilkovým cukrem"
+        inferred: true
+        result: "Poleva"
+  - title: "Zdobení"
+    ingredients: []
+    steps:
+      - id: hotovo
+        inputs: ["upecene","poleva"]
+        text: "Polevou potři až po upečení."
+        short: "Polevou potři až po upečení."
+        result: "Pařížské tyčinky"
+notes:
+  - "U 10 hladké mouky a 10 másla je jednotka vyložená jako dkg podle okolních zápisů. U polevy je „15 dkg (i více)“. Pravý okraj poznámky je částečně mimo záběr."
+transcript: |
+  Pařížské tyčinky ořechové
+
+  20 dkg mletých ořechů [nebo mandlí], [oprava: 20] dkg cukru, 2 žloutky. [Dopsáno: 10 hl. mouky, 10 másla, 2 lžičky vody.] Rozválíme placku a nakrájíme tyčinky. [Ručně: zvolna pečeme, polevou potíráme až po upečení.]
+
+  Poleva: [oprava: 2] bílky, 15 dkg cukru (i více), citr. šťáva. [Ručně: druhá možnost rum + vanilkový cukr. Třeme bílky s cukrem, potom ostatní.]

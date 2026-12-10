@@ -1,0 +1,28 @@
+id: poleva-dle-babicky
+title: "Poleva dle babičky"
+source: src/PXL_20261206_133548391.MP.jpg
+ingredients:
+  tuk_neurceny: {"name":"tuk (druh neuveden)","amount":5,"unit":"dkg"}
+  cukr: {"name":"cukr (druh neuveden)","amount":5,"unit":"dkg"}
+  kakao: {"name":"kakao","amount":1,"unit":"lžíce"}
+  mleko: {"name":"mléko","amount":1,"unit":"lžíce"}
+  skrob: {"name":"bramborový škrob","amount":1,"unit":"lžíce"}
+sections:
+  - title: "Poleva"
+    ingredients: ["tuk_neurceny","cukr","kakao","mleko","skrob"]
+    steps:
+      - id: tuk_s_cukrem
+        inputs: ["tuk_neurceny","cukr"]
+        text: "Míchej tuk s cukrem, až se spojí."
+        short: "Míchej tuk s cukrem, až se spojí."
+      - id: poleva
+        inputs: ["tuk_s_cukrem","kakao","mleko","skrob"]
+        text: "Smíchej s ostatním a nech přejít varem."
+        short: "Smíchej s ostatním a nech přejít varem."
+        result: "Poleva dle babičky"
+notes:
+  - "Ručně zapsaná a přeškrtnutá varianta polevy. Závěr postupu je hůř čitelný."
+transcript: |
+  Poleva dle babičky
+
+  [Přeškrtnuto] 5 dkg tuku, 5 dkg cukru, 1 lžíce kakaa, 1 lžíce mléka, 1 lžíce brambor. moučky. Míchat až se spojí, smíchat kašičku, nechat přejít varem [nejisté čtení].

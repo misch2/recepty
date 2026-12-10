@@ -1,0 +1,37 @@
+id: placicky-z-bilku
+title: "Placičky z bílků"
+source: src/PXL_20261206_133526302.MP.jpg
+ingredients:
+  bilek: {"name":"bílek","amount":5,"unit":"ks"}
+  cukr: {"name":"cukr (druh neuveden)","amount":17,"unit":"dkg"}
+  hruba: {"name":"hrubá mouka","amount":5,"unit":"dkg"}
+  maslo: {"name":"máslo","amount":3.5,"unit":"dkg"}
+  orechy: {"name":"ořechy (druh neuveden)","amount":10,"unit":"dkg"}
+  napln: {"name":"nádivka","measure":"druh a množství neuvedeny"}
+sections:
+  - title: "Placičky"
+    ingredients: ["bilek","cukr","hruba","maslo","orechy"]
+    steps:
+      - id: snih
+        inputs: ["bilek"]
+        text: "Ušlehej tuhý sníh."
+        short: "Ušlehej tuhý sníh."
+      - id: placicky
+        inputs: ["snih","maslo","cukr","hruba","orechy"]
+        text: "Přidej rozpuštěné máslo a ostatní suroviny včetně mletých ořechů. Zamíchej, vytvoř malé placičky a na plechu spíš suš."
+        short: "Přidej rozpuštěné máslo a ostatní suroviny včetně mletých ořechů. Zamíchej, vytvoř malé placičky a na plechu spíš suš."
+        result: "Sušené placičky"
+  - title: "Slepení"
+    ingredients: ["napln"]
+    steps:
+      - id: hotovo
+        inputs: ["placicky","napln"]
+        text: "Slep nádivkou."
+        short: "Slep nádivkou."
+        result: "Placičky z bílků"
+notes:
+  - "Předloha neuvádí složení nádivky ani čas nebo teplotu sušení."
+transcript: |
+  Placičky z bílků
+
+  5 bílků, 17 dkg cukru, 5 dkg hrubé mouky, 3,5 dkg rozpuštěného másla, 10 dkg mletých ořechů. Z bílků ušlehat tuhý sníh, přidat rozpuštěné máslo a vše ostatní, zamíchat a dělat malé placičky na plech. Spíše sušíme, potom slepovat nádivkou.

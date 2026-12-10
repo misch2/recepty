@@ -1,0 +1,42 @@
+id: cokoladove-trojhranky
+title: "Čokoládové trojhránky"
+source: src/PXL_20261206_133534222.MP.jpg
+ingredients:
+  hladka: {"name":"hladká mouka","amount":30,"unit":"dkg"}
+  prasek: {"name":"prášek do pečiva","measure":"špetka"}
+  cukr: {"name":"cukr (druh neuveden)","amount":15,"unit":"dkg"}
+  maslo: {"name":"máslo","amount":15,"unit":"dkg"}
+  zloutek: {"name":"žloutek","amount":3,"unit":"ks"}
+  cokolada: {"name":"čokoláda (druh neuveden)","amount":12,"unit":"dkg"}
+  kura: {"name":"citronová kůra","measure":"množství neuvedeno"}
+  skorice: {"name":"skořice","measure":"množství neuvedeno"}
+  cokolada2: {"name":"čokoláda (druh neuveden)","measure":"na zdobení"}
+  mandle: {"name":"mandle","measure":"na zdobení"}
+sections:
+  - title: "Těsto"
+    ingredients: ["hladka","prasek","cukr","maslo","zloutek","cokolada","kura","skorice"]
+    steps:
+      - id: trojhranky
+        inputs: ["hladka","prasek","cukr","maslo","zloutek","cokolada","kura","skorice"]
+        text: "Vypracuj těsto se strouhanou čokoládou, nech půl hodiny odpočinout a vykrajuj trojhránky."
+        short: "Vypracuj těsto se strouhanou čokoládou, nech půl hodiny odpočinout a vykrajuj trojhránky."
+      - id: upecene
+        inputs: ["trojhranky"]
+        text: "Upeč trojhránky. Čas a teplota nejsou v předloze."
+        short: "Upéct · čas a teplota neuvedeny"
+        inferred: true
+        result: "Trojhránky"
+  - title: "Zdobení"
+    ingredients: ["cokolada2","mandle"]
+    steps:
+      - id: hotovo
+        inputs: ["upecene","cokolada2","mandle"]
+        text: "Ozdob čokoládou a oloupanou mandlí."
+        short: "Ozdob čokoládou a oloupanou mandlí."
+        result: "Čokoládové trojhránky"
+notes:
+  - "Ruční poznámka v horním rohu je příliš nevýrazná pro spolehlivý přepis."
+transcript: |
+  Čokoládové trojhránky
+
+  30 dkg hl. mouky, špetka prášku do pečiva, 15 dkg cukru, 15 dkg másla, 3 žloutky, 12 dkg strouhané čokolády, citr. kůra, skořice. Vypracovat těsto, nechat 1/2 h odpočinout, vykrajovat trojhránky, zdobíme čokoládou a oloupanou mandlí.
