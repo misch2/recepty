@@ -15,7 +15,7 @@ sections:
       - id: kase
         inputs: ["zloutek","cukr","hladka","kava"]
         text: "Na plotně míchej do zhoustnutí a nech vychladnout."
-        short: "Na plotně míchej do zhoustnutí a nech vychladnout."
+        short: "Na plotně míchat do zhoustnutí a nechat vychladnout."
         result: "Vychladlý kávový základ"
   - title: "Dokončení"
     ingredients: ["maslo"]
@@ -23,7 +23,7 @@ sections:
       - id: hotovo
         inputs: ["kase","maslo"]
         text: "Přidej máslo."
-        short: "Přidej máslo."
+        short: "Přidat máslo."
         result: "Kávová nádivka"
 notes:
   - "Předloha uvádí, že je vhodná k Mocca."

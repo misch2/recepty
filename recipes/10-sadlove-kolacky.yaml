@@ -1,33 +1,43 @@
 id: sadlove-kolacky
 title: "Sádlové koláčky"
-needs_review: true
 source: src/PXL_20261206_133526302.MP.jpg
 ingredients:
-  hladka: {"ingredient":"hladka_mouka","amount":18,"unit":"dkg"}
-  coko_nebo_kakao: {"options":[{"ingredient":"cokolada_na_vareni","amount":2,"unit":"tabulka","label":"2 tabulky čokolády"},{"ingredient":"kakao","measure":"množství neuvedeno","label":"kakao (množství neuvedeno)"}]}
-  orechy: {"ingredient":"orechy","amount":5,"unit":"dkg"}
-  cukr: {"ingredient":"cukr","amount":18,"unit":"dkg"}
-  sadlo: {"name":"sádlo","amount":15,"unit":"dkg"}
-  marmelada: {"ingredient":"marmelada","measure":"na naplnění důlků"}
+  hladka: { "ingredient": "hladka_mouka", "amount": 18, "unit": "dkg" }
+  coko: { "ingredient": "cokolada_na_vareni", "amount": 200, "unit": "g" }
+  orechy: { "ingredient": "orechy_vlasske", "amount": 5, "unit": "dkg" }
+  cukr: { "ingredient": "cukr_moucka", "amount": 18, "unit": "dkg" }
+  sadlo: { "name": "sádlo", "amount": 15, "unit": "dkg" }
+  marmelada: { "ingredient": "marmelada", "measure": "na naplnění důlků" }
 sections:
   - title: "Těsto"
-    ingredients: ["hladka","coko_nebo_kakao","orechy","cukr","sadlo"]
+    ingredients: ["hladka", "coko", "orechy", "cukr", "sadlo"]
     steps:
+      - id: sypka_smes
+        inputs: ["hladka", "orechy", "cukr"]
+        text: "Smíchej suché ingredience dohromady."
+        short: "Smíchat."
+      - id: mekka_cokolada
+        inputs: ["coko"]
+        text: "Rozpusť čokoládu."
+        short: "Rozpustit čokoládu."
+      - id: testo
+        inputs: ["sypka_smes", "mekka_cokolada", "sadlo"]
+        text: "Zpracuj těsto a nech ho v chladu ztuhnout.."
+        short: "Zpracovat těsto a nechat ho v chladu ztuhnout."
       - id: kolacky
-        inputs: ["hladka","coko_nebo_kakao","orechy","cukr","sadlo"]
-        text: "Zpracuj těsto a nech ho v chladu ztuhnout. Tvaruj kuličky s důlky a spíše suš, než peč."
-        short: "Zpracuj těsto a nech ho v chladu ztuhnout. Tvaruj kuličky s důlky a spíše suš, než peč."
+        inputs: ["testo"]
+        text: " Tvaruj kuličky s důlky a upeč koláčky (spíše sušit než péct)."
+        short: " Tvarovat kuličky s důlky. Spíše sušit než péct."
         result: "Vychladlé koláčky"
   - title: "Plnění"
     ingredients: ["marmelada"]
     steps:
       - id: hotovo
-        inputs: ["kolacky","marmelada"]
+        inputs: ["kolacky", "marmelada"]
         text: "Po vychladnutí naplň důlky marmeládou."
-        short: "Po vychladnutí naplň důlky marmeládou."
+        short: "Po vychladnutí naplnit důlky marmeládou."
         result: "Sádlové koláčky"
-notes:
-  - "U čokolády je ruční poznámka „200 g?“. Gramáž tabulek ani množství kakaa jsem z ní nepřebíral."
+notes: []
 transcript: |
   Sádlové koláčky
 

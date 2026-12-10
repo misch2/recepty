@@ -15,15 +15,15 @@ sections:
       - id: roztavit
         inputs: ["tuk"]
         text: "Rozpusť tuk."
-        short: "Rozpusť tuk."
+        short: "Rozpustit tuk."
       - id: smichat
         inputs: ["roztavit","mleko","kakao","cukr"]
         text: "Přidej mléko, kakao a cukr."
-        short: "Přidej mléko, kakao a cukr."
+        short: "Přidat mléko, kakao a cukr."
       - id: poleva
         inputs: ["smichat","skrob"]
         text: "Bramborový škrob přidej nakonec."
-        short: "Bramborový škrob přidej nakonec."
+        short: "Bramborový škrob přidat nakonec."
         result: "Poleva dle tety"
 notes:
   - "Domácí poleva je v předloze přeškrtnutá. Vedle ní je doporučená koupená poleva."

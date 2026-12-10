@@ -17,19 +17,19 @@ sections:
       - id: rozpustit
         inputs: ["tuk","cukr"]
         text: "Rozpusť tuk s cukrem na mírném ohni."
-        short: "Rozpusť tuk s cukrem na mírném ohni."
+        short: "Rozpustit tuk s cukrem na mírném ohni."
       - id: zaklad
         inputs: ["rozpustit","cokolada_nebo_kakao","skrob"]
         text: "Přidej čokoládu nebo kakao a bramborový škrob."
-        short: "Přidej čokoládu nebo kakao a bramborový škrob."
+        short: "Přidat čokoládu nebo kakao a bramborový škrob."
       - id: slehat
         inputs: ["vejce"]
         text: "V jiném hrnci ušlehej celá vejce v páře a nech je vychladnout."
-        short: "V jiném hrnci ušlehej celá vejce v páře a nech je vychladnout."
+        short: "V jiném hrnci ušlehat celá vejce v páře a nechat je vychladnout."
       - id: kulicky
         inputs: ["zaklad","slehat","kokos"]
         text: "Dej vše dohromady, přidej trochu kokosu a vytvaruj kuličky."
-        short: "Dej vše dohromady, přidej trochu kokosu a vytvaruj kuličky."
+        short: "Dát vše dohromady, přidat trochu kokosu a vytvarovat kuličky."
         result: "Kuličky"
   - title: "Obalení"
     ingredients: ["obal"]
@@ -37,7 +37,7 @@ sections:
       - id: hotovo
         inputs: ["kulicky","obal"]
         text: "Obal v kokosu nebo kakau."
-        short: "Obal v kokosu nebo kakau."
+        short: "Obalit v kokosu nebo kakau."
         result: "Čokoládové kuličky"
 notes:
   - "U čokolády nebo kakaa je v předloze společný údaj 16 dkg."

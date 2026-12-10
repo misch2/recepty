@@ -17,7 +17,7 @@ sections:
       - id: kase
         inputs: ["mleko","hladka","zloutek","coko_nebo_kakao","cukr"]
         text: "V páře míchej do zhoustnutí a nech vychladnout."
-        short: "V páře míchej do zhoustnutí a nech vychladnout."
+        short: "V páře míchat do zhoustnutí a nechat vychladnout."
         result: "Vychladlá kaše"
   - title: "Dokončení"
     ingredients: ["maslo","cukr2"]
@@ -25,11 +25,11 @@ sections:
       - id: zaklad
         inputs: ["maslo","cukr2"]
         text: "Utři máslo s cukrem."
-        short: "Utři máslo s cukrem."
+        short: "Utřít máslo s cukrem."
       - id: hotovo
         inputs: ["zaklad","kase"]
         text: "Přidávej vychladlou kaši."
-        short: "Přidávej vychladlou kaši."
+        short: "Přidávat vychladlou kaši."
         result: "Nástavba 1"
 notes: []
 transcript: |

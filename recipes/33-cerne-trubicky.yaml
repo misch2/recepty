@@ -19,12 +19,12 @@ sections:
       - id: trubicky
         inputs: ["hladka","cukr","maslo","orechy","vejce","zloutek","kakao"]
         text: "Zpracuj těsto s mletými ořechy a vytvaruj trubičky."
-        short: "Zpracovat těsto a vytvarovat trubičky"
+        short: "Zpracovat těsto a vytvarovat trubičky."
         inferred: true
       - id: upect
         inputs: ["trubicky"]
         text: "Peč asi 10 minut."
-        short: "Peč asi 10 minut."
+        short: "Péct asi 10 minut."
         result: "Upečené trubičky"
   - title: "Zdobení"
     ingredients: ["bilkova"]
@@ -32,7 +32,7 @@ sections:
       - id: hotovo
         inputs: ["upect","bilkova"]
         text: "Po vychladnutí můžeš ozdobit zbylou bílkovou polevou z perníčků."
-        short: "Po vychladnutí můžeš ozdobit zbylou bílkovou polevou z perníčků."
+        short: "Po vychladnutí případně ozdobit zbylou bílkovou polevou z perníčků."
         result: "Černé trubičky"
 notes:
   - "Teplota a způsob tvarování nejsou uvedené. Žloutkový krém z téže fotky má ruční poznámku „nepovedl se“ a je uvedený samostatně."

@@ -21,11 +21,11 @@ sections:
       - id: testo
         inputs: ["hladka","cukr","kura","hrebicek","skorice","mandle","rozinky","zloutek","vejce"]
         text: "Zpracuj těsto s nasekanými mandlemi a rozinkami. Ruční poznámka připouští vejce navíc."
-        short: "Zpracuj těsto s nasekanými mandlemi a rozinkami. Ruční poznámka připouští vejce navíc."
+        short: "Zpracovat těsto s nasekanými mandlemi a rozinkami. Podle ruční poznámky případně přidat vejce navíc."
       - id: upecene
         inputs: ["testo"]
         text: "Tvaruj velmi malé kousky, protože se rozlijí. Ruční údaj se čte asi 180 °C a 10-15 minut."
-        short: "Tvaruj velmi malé kousky, protože se rozlijí. Ruční údaj se čte asi 180 °C a 10-15 minut."
+        short: "Tvarovat velmi malé kousky, protože se při pečení rozlijí. Péct asi 10–15 minut při 180 °C (hůř čitelný údaj v rukopisu)."
         result: "Upečené cukroví"
   - title: "Poleva"
     ingredients: ["poleva_citron"]
@@ -33,7 +33,7 @@ sections:
       - id: hotovo
         inputs: ["upecene","poleva_citron"]
         text: "Upečené cukroví potři citronovou polevou."
-        short: "Upečené cukroví potři citronovou polevou."
+        short: "Upečené cukroví potřít citronovou polevou."
         result: "Hrozinkové cukroví"
 notes:
   - "Ruční poznámka doporučuje dvojnásobnou dávku a opravdu malé placaté hromádky. Podmínka u vejce navíc je hůř čitelná."

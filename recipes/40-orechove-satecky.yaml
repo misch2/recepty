@@ -17,7 +17,7 @@ sections:
       - id: nadivka
         inputs: ["orechy","cukr","van_cukr","vejce","zloutek"]
         text: "Smíchej mleté ořechy, cukr, vanilkový cukr, vejce a žloutek."
-        short: "Smíchej mleté ořechy, cukr, vanilkový cukr, vejce a žloutek."
+        short: "Smíchat mleté ořechy, cukr, vanilkový cukr, vejce a žloutek."
         result: "Ořechová nádivka"
   - title: "Tvarování a pečení"
     ingredients: ["listove","bilek"]
@@ -25,15 +25,15 @@ sections:
       - id: ctverce
         inputs: ["listove"]
         text: "Rozválej těsto a nakrájej čtverečky."
-        short: "Rozválej těsto a nakrájej čtverečky."
+        short: "Rozválet těsto a nakrájet čtverečky."
       - id: satecky
         inputs: ["ctverce","nadivka"]
         text: "Naplň a spoj rohy do šátečků."
-        short: "Naplň a spoj rohy do šátečků."
+        short: "Naplnit a spojit rohy do šátečků."
       - id: hotovo
         inputs: ["satecky","bilek"]
         text: "Potři bílkem a peč na nevymazaném a nevysypaném plechu."
-        short: "Potři bílkem a peč na nevymazaném a nevysypaném plechu."
+        short: "Potřít bílkem a péct na nevymazaném a nevysypaném plechu."
         result: "Ořechové šátečky"
 notes:
   - "„1 listové těsto“ a „půlka vanilkového cukru“ jsou vyložené jako jedno balení těsta a půl sáčku cukru. Bílek na potření je uvedený v postupu."

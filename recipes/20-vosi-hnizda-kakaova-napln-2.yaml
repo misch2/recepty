@@ -22,15 +22,15 @@ sections:
       - id: trene
         inputs: ["maslo","cukr"]
         text: "Utři máslo s cukrem."
-        short: "Utři máslo s cukrem."
+        short: "Utřít máslo s cukrem."
       - id: hmota
         inputs: ["trene","kakao","salko","rum","piskoty"]
         text: "Přidej ostatní, mleté piškoty nakonec. Vytvoř kuličky."
-        short: "Přidej ostatní, mleté piškoty nakonec. Vytvoř kuličky."
+        short: "Přidat ostatní suroviny, mleté piškoty nakonec. Vytvořit kuličky."
       - id: hnizda
         inputs: ["hmota","ocukr"]
         text: "Obal v cukru, vtlač do formičky a vařečkou udělej důlky."
-        short: "Obal v cukru, vtlač do formičky a vařečkou udělej důlky."
+        short: "Obalit v cukru, vtlačit do formičky a vařečkou udělat důlky."
         result: "Vytvarovaná hnízda"
   - title: "Náplň č. 2"
     ingredients: ["maslo2","cukr2","zloutek","rum2"]
@@ -38,7 +38,7 @@ sections:
       - id: napln
         inputs: ["maslo2","cukr2","zloutek","rum2"]
         text: "Utři ingredience do krému."
-        short: "Utřít krém"
+        short: "Utřít krém."
         inferred: true
         result: "Náplň č. 2"
   - title: "Dokončení"
@@ -47,7 +47,7 @@ sections:
       - id: hotovo
         inputs: ["hnizda","napln","kolecka"]
         text: "Naplň a přiklop lineckým kolečkem."
-        short: "Naplň a přiklop lineckým kolečkem."
+        short: "Naplnit a přiklopit lineckým kolečkem."
         result: "Vosí hnízda"
 notes:
   - "Ručně dopsaná náplň č. 2 je odškrtnutá. Tištěná náplň č. 1 je v druhé kartě téhož receptu."

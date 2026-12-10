@@ -15,7 +15,7 @@ sections:
       - id: testo
         inputs: ["maslo","hladka","vejce","cukr","orechy"]
         text: "Předloha uvádí suroviny na košíčky. Postup a teplota chybí."
-        short: "Suroviny na těsto · postup neuveden"
+        short: "Připravit suroviny na těsto (postup neuveden)."
         result: "Suroviny na košíčky"
 notes:
   - "Mouky může být podle předlohy potřeba víc."

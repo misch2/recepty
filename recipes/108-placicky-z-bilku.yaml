@@ -16,11 +16,11 @@ sections:
       - id: snih
         inputs: ["bilek"]
         text: "Ušlehej tuhý sníh."
-        short: "Ušlehej tuhý sníh."
+        short: "Ušlehat tuhý sníh."
       - id: placicky
         inputs: ["snih","maslo","cukr","hruba","orechy"]
         text: "Přidej rozpuštěné máslo a ostatní suroviny včetně mletých ořechů. Zamíchej, vytvoř malé placičky a na plechu spíš suš."
-        short: "Přidej rozpuštěné máslo a ostatní suroviny včetně mletých ořechů. Zamíchej, vytvoř malé placičky a na plechu spíš suš."
+        short: "Přidat rozpuštěné máslo a ostatní suroviny včetně mletých ořechů. Zamíchat, vytvořit malé placičky a na plechu spíš sušit."
         result: "Sušené placičky"
   - title: "Slepení"
     ingredients: ["napln"]
@@ -28,7 +28,7 @@ sections:
       - id: hotovo
         inputs: ["placicky","napln"]
         text: "Slep nádivkou."
-        short: "Slep nádivkou."
+        short: "Slepit nádivkou."
         result: "Placičky z bílků"
 notes:
   - "Předloha neuvádí složení nádivky ani čas nebo teplotu sušení."

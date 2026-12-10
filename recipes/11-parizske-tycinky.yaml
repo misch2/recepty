@@ -21,11 +21,11 @@ sections:
       - id: utrit
         inputs: ["maslo","cukr","zloutek"]
         text: "Tři máslo s cukrem a po jednom přidávej žloutky."
-        short: "Tři máslo s cukrem a po jednom přidávej žloutky."
+        short: "Třít máslo s cukrem a po jednom přidávat žloutky."
       - id: upecene
         inputs: ["utrit","orechy_nebo_mandle","hladka","voda"]
         text: "Přidej zbytek surovin, rozválej placku, nakrájej tenké tyčinky a zvolna peč."
-        short: "Přidej zbytek surovin, rozválej placku, nakrájej tenké tyčinky a zvolna peč."
+        short: "Přidat zbytek surovin, rozválet placku, nakrájet tenké tyčinky a zvolna péct."
         result: "Upečené tyčinky"
   - title: "Poleva"
     ingredients: ["bilek","cukr2","citron","rum","van_cukr"]
@@ -33,7 +33,7 @@ sections:
       - id: poleva
         inputs: ["bilek","cukr2","citron","rum","van_cukr"]
         text: "Tři bílky s cukrem, pak přidej citronovou šťávu. Ruční varianta uvádí místo ní rum s vanilkovým cukrem."
-        short: "Utřít bílky s cukrem, dochutit citronem nebo rumem a vanilkovým cukrem"
+        short: "Utřít bílky s cukrem, dochutit citronem nebo rumem a vanilkovým cukrem."
         inferred: true
         result: "Poleva"
   - title: "Zdobení"
@@ -42,7 +42,7 @@ sections:
       - id: hotovo
         inputs: ["upecene","poleva"]
         text: "Polevou potři až po upečení."
-        short: "Polevou potři až po upečení."
+        short: "Polevou potřít až po upečení."
         result: "Pařížské tyčinky"
 notes:
   - "U 10 hladké mouky a 10 másla je jednotka vyložená jako dkg podle okolních zápisů. U polevy je „15 dkg (i více)“. Pravý okraj poznámky je částečně mimo záběr."

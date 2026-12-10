@@ -18,23 +18,23 @@ sections:
       - id: moucna_smes
         inputs: [hladka, cukr, vanilka]
         text: Do mouky prosej jedlou sodu a promíchej s cukrem a vanilkou.
-        short: Promíchat sypké ingredience
+        short: Promíchat sypké ingredience.
       - id: moucna_smes2
         inputs: [moucna_smes, kakao]
         text: Podle chuti můžeš přidat kakao.
-        short: Volitelně přidat kakao 
+        short: Volitelně přidat kakao.
       - id: testo
         inputs: [moucna_smes2, maslo, vejce]
         text: Zpracuj suroviny na těsto.
-        short: Přidat máslo a vejce
+        short: Přidat máslo a vejce.
       - id: tvary
         inputs: [testo]
         text: Vyválej na 3 mm a vykroj tvary.
-        short: Vyválet na 3 mm a vykrojit
+        short: Vyválet na 3 mm a vykrojit.
       - id: upecene
         inputs: [tvary]
         text: Podle ruční poznámky peč na horkovzduch při 180 °C asi 7 minut (původně 200 °C a 5 minut).
-        short: Horkovzduch 180 °C, 7 min
+        short: Péct na horkovzduch při 180 °C 7 minut.
         result: Linecké
 notes:
   - V tisku jsou 4 žloutky přeškrtnuté a vedle je dopsáno „nebo 2 celá vejce“.

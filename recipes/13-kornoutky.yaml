@@ -15,7 +15,7 @@ sections:
       - id: testo
         inputs: ["vejce","cukr","hladka"]
         text: "Tři suroviny asi 10 minut."
-        short: "Tři suroviny asi 10 minut."
+        short: "Třít suroviny asi 10 minut."
         result: "Těsto"
   - title: "Pečení a plnění"
     ingredients: ["maslo","krem"]
@@ -23,15 +23,15 @@ sections:
       - id: placicky
         inputs: ["testo","maslo"]
         text: "Plech vylož pečicím papírem a potři máslem. Rozetři malé hromádky těsta na placičky a upeč v horké troubě."
-        short: "Plech vylož pečicím papírem a potři máslem. Rozetři malé hromádky těsta na placičky a upeč v horké troubě."
+        short: "Plech vyložit pečicím papírem a potřít máslem. Rozetřít malé hromádky těsta na placičky a upéct v horké troubě."
       - id: stocit
         inputs: ["placicky"]
         text: "Ještě horké placičky stoč, nejlépe na plechu ponechaném ve vypnuté teplé troubě."
-        short: "Ještě horké placičky stoč, nejlépe na plechu ponechaném ve vypnuté teplé troubě."
+        short: "Ještě horké placičky stočit, nejlépe na plechu ponechaném ve vypnuté teplé troubě."
       - id: hotovo
         inputs: ["stocit","krem"]
         text: "Kornoutky naplň krémem."
-        short: "Kornoutky naplň krémem."
+        short: "Kornoutky naplnit krémem."
         result: "Kornoutky"
 notes:
   - "Cukru má být hmotnost dvou vajec, mouky jednoho. Na součet jsem použil ruční příklad 120 g a 60 g. Na okraji je dopsáno zřejmě 180 °C, další údaj je neúplný."

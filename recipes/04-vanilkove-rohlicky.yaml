@@ -17,19 +17,19 @@ sections:
       - id: mlete_orechy
         inputs: ["orechy"]
         text: "Ořechy rozemel na jemno."
-        short: "Pomlet ořechy"
+        short: "Pomlet ořechy."
       - id: moucna_smes
         inputs: ["mlete_orechy", "hladka", "cukr", "van_cukr"]
         text: "Mouku promíchej s cukrem a vanilkovým cukrem a mletými ořechy."
-        short: "Smíchat"
+        short: "Smíchat."
       - id: zaklad
         inputs: ["moucna_smes", "maslo", "zloutek"]
         text: "Zpracuj suroviny a vytvaruj rohlíčky."
-        short: "Zpracovat těsto a vytvarovat rohlíčky"
+        short: "Zpracovat těsto a vytvarovat rohlíčky."
       - id: upeceno
         inputs: ["zaklad"]
         text: "Peč v horké troubě při 200 °C asi 6 minut."
-        short: "Peč v horké troubě při 200 °C asi 6 minut."
+        short: "Péct v horké troubě při 200 °C asi 6 minut."
         result: "Upečené rohlíčky"
   - title: "Obalení"
     ingredients: ["ovan"]
@@ -37,7 +37,7 @@ sections:
       - id: hotovo
         inputs: ["upeceno", "ovan"]
         text: "Po částečném vychladnutí obal ve vanilkovém cukru."
-        short: "Po částečném vychladnutí obal ve vanilkovém cukru."
+        short: "Po částečném vychladnutí obalit ve vanilkovém cukru."
         result: "Vanilkové rohlíčky"
 notes:
   - "V zápisu je „1 vanilkový cukr“ u surovin a vanilkový cukr i na obalení. Množství na obalení není zvlášť uvedeno. Teplota 200 °C je dopsaná."

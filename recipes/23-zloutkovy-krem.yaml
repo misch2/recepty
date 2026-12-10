@@ -16,7 +16,7 @@ sections:
       - id: kase
         inputs: ["mleko","hruba"]
         text: "Svař za stálého míchání na hustou kaši a nech vychladnout."
-        short: "Svař za stálého míchání na hustou kaši a nech vychladnout."
+        short: "Svařit za stálého míchání na hustou kaši a nechat vychladnout."
         result: "Studená kaše"
   - title: "Dokončení"
     ingredients: ["maslo","zloutek","cukr","rum"]
@@ -24,11 +24,11 @@ sections:
       - id: pena
         inputs: ["maslo","zloutek","cukr"]
         text: "Utři do pěny."
-        short: "Utři do pěny."
+        short: "Utřít do pěny."
       - id: krem
         inputs: ["pena","kase","rum"]
         text: "Přidávej po lžících do studené kaše a přidej rum."
-        short: "Přidávej po lžících do studené kaše a přidej rum."
+        short: "Přidávat po lžících do studené kaše a přidat rum."
         result: "Žloutkový krém"
 notes: []
 transcript: |

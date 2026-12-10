@@ -14,11 +14,11 @@ sections:
       - id: slehat
         inputs: ["maslo","moucka"]
         text: "Našlehej měkké máslo s moučkovým cukrem."
-        short: "Našlehej měkké máslo s moučkovým cukrem."
+        short: "Našlehat měkké máslo s moučkovým cukrem."
       - id: krem
         inputs: ["slehat","vejce","cokolada"]
         text: "Přidej vejce a rozpuštěnou vychladlou čokoládu. Vše prošlehej a plň ještě zatepla."
-        short: "Přidej vejce a rozpuštěnou vychladlou čokoládu. Vše prošlehej a plň ještě zatepla."
+        short: "Přidat vejce a rozpuštěnou vychladlou čokoládu. Vše prošlehat a plnit ještě zatepla."
         result: "Čokoládový krém"
 notes:
   - "Ručně dopsaná náplň u kornoutků. Na okraji je upozornění nenechat náplň moc ztuhnout."

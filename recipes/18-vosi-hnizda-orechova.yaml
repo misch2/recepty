@@ -16,7 +16,7 @@ sections:
       - id: testo
         inputs: ["orechy","cukr","skorice","vejce","citron"]
         text: "Zpracuj suroviny s mletými ořechy a vytvaruj hnízda."
-        short: "Zpracovat a vytvarovat hnízda"
+        short: "Zpracovat a vytvarovat hnízda."
         inferred: true
         result: "Vytvarovaná hnízda"
   - title: "Dokončení"
@@ -25,7 +25,7 @@ sections:
       - id: hotovo
         inputs: ["testo","kolecka"]
         text: "Předloha uvádí spodky z lineckého těsta."
-        short: "Předloha uvádí spodky z lineckého těsta."
+        short: "Použít spodky z lineckého těsta."
         result: "Vosí hnízda ořechová"
 notes:
   - "Předloha nepopisuje postup ani náplň."

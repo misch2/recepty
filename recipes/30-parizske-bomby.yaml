@@ -20,11 +20,11 @@ sections:
       - id: zlehka
         inputs: ["tuk","cukr","vejce"]
         text: "Zašlehej vejce do změklého tuku s cukrem."
-        short: "Zašlehej vejce do změklého tuku s cukrem."
+        short: "Zašlehat vejce do změklého tuku s cukrem."
       - id: kulicky
         inputs: ["zlehka","cokolada","rum","pomeranc","orechy"]
         text: "Přidej čokoládu, rum, pomerančovou kůru a sekané ořechy. Tvaruj kuličky."
-        short: "Přidej čokoládu, rum, pomerančovou kůru a sekané ořechy. Tvaruj kuličky."
+        short: "Přidat čokoládu, rum, pomerančovou kůru a sekané ořechy. Tvarovat kuličky."
         result: "Kuličky"
   - title: "Obalení a zdobení"
     ingredients: ["cukr2","poleva_coko","mandle"]
@@ -32,11 +32,11 @@ sections:
       - id: ztuhnout
         inputs: ["kulicky","cukr2"]
         text: "Obal v cukru a nech ztuhnout."
-        short: "Obal v cukru a nech ztuhnout."
+        short: "Obalit v cukru a nechat ztuhnout."
       - id: hotovo
         inputs: ["ztuhnout","poleva_coko","mandle"]
         text: "Obal v čokoládě a posyp praženými mandlemi nastrouhanými nahrubo."
-        short: "Obal v čokoládě a posyp praženými mandlemi nastrouhanými nahrubo."
+        short: "Obalit v čokoládě a posypat praženými mandlemi nastrouhanými nahrubo."
         result: "Pařížské bomby"
 notes:
   - "Při tvarování se hmota podle zápisu lepí. Gramáž žebírka v předloze není."

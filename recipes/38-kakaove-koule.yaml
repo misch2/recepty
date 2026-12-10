@@ -16,11 +16,11 @@ sections:
       - id: zaklad
         inputs: ["cukr","maslo"]
         text: "Utři cukr s máslem."
-        short: "Utři cukr s máslem."
+        short: "Utřít cukr s máslem."
       - id: koule
         inputs: ["zaklad","orechy","citron","rum"]
         text: "Přidej mleté oříšky, citronovou šťávu a rum. Vytvaruj kuličky."
-        short: "Přidej mleté oříšky, citronovou šťávu a rum. Vytvaruj kuličky."
+        short: "Přidat mleté oříšky, citronovou šťávu a rum. Vytvarovat kuličky."
         result: "Kuličky"
   - title: "Obalení"
     ingredients: ["kakao"]
@@ -28,7 +28,7 @@ sections:
       - id: hotovo
         inputs: ["koule","kakao"]
         text: "Obal v kakau a podle poznámky nech ztuhnout v mrazáku."
-        short: "Obal v kakau a podle poznámky nech ztuhnout v mrazáku."
+        short: "Obalit v kakau a podle poznámky nechat ztuhnout v mrazáku."
         result: "Kakaové koule"
 notes:
   - "Množství ořechů, cukru a rumu jsou podle posledních ručních oprav (30 dkg, 30 dkg a 2 lžíce)."

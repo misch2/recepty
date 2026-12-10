@@ -27,11 +27,11 @@ sections:
       - id: testo
         inputs: ["hladka","kakao","cukr","vanilka","kura","orechy","skorice","maslo","vejce"]
         text: "Zpracuj těsto s mletými oříšky a nech půl hodiny odpočinout."
-        short: "Zpracuj těsto s mletými oříšky a nech půl hodiny odpočinout."
+        short: "Zpracovat těsto s mletými oříšky a nechat půl hodiny odpočinout."
       - id: kolecka
         inputs: ["testo"]
         text: "Vykrajuj kolečka a upeč v horké troubě."
-        short: "Vykrajuj kolečka a upeč v horké troubě."
+        short: "Vykrajovat kolečka a upéct v horké troubě."
         result: "Upečená kolečka"
   - title: "Nádivka dle tety"
     ingredients: ["cukr2","zloutek","vanilka2","rum","rybiz","orechy2"]
@@ -39,11 +39,11 @@ sections:
       - id: utrit
         inputs: ["cukr2","zloutek","vanilka2"]
         text: "Cukr, žloutky a vanilku tři 10 minut."
-        short: "Cukr, žloutky a vanilku tři 10 minut."
+        short: "Cukr, žloutky a vanilku třít 10 minut."
       - id: napln
         inputs: ["utrit","rum","rybiz","orechy2"]
         text: "Přidej rum, rybízovou marmeládu a mleté ořechy. Promíchej."
-        short: "Přidej rum, rybízovou marmeládu a mleté ořechy. Promíchej."
+        short: "Přidat rum, rybízovou marmeládu a mleté ořechy. Promíchat."
         result: "Nádivka dle tety"
   - title: "Slepení a zdobení"
     ingredients: ["poleva_coko","orechy3"]
@@ -51,7 +51,7 @@ sections:
       - id: hotovo
         inputs: ["kolecka","napln","poleva_coko","orechy3"]
         text: "Kolečka slep náplní, polij čokoládovou polevou a ozdob ořechem."
-        short: "Kolečka slep náplní, polij čokoládovou polevou a ozdob ořechem."
+        short: "Kolečka slepit náplní, polít čokoládovou polevou a ozdobit ořechem."
         result: "Išelské dortíčky"
 notes:
   - "Ručně dopsaná nádivka dle babičky je vedená v druhé kartě. U těsta je „cukru“ u 14 dkg přeškrtnuto a opraveno na „másla“."

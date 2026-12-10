@@ -15,11 +15,11 @@ sections:
       - id: tuk_s_cukrem
         inputs: ["tuk_neurceny","cukr"]
         text: "Míchej tuk s cukrem, až se spojí."
-        short: "Míchej tuk s cukrem, až se spojí."
+        short: "Míchat tuk s cukrem, až se spojí."
       - id: poleva
         inputs: ["tuk_s_cukrem","kakao","mleko","skrob"]
         text: "Smíchej s ostatním a nech přejít varem."
-        short: "Smíchej s ostatním a nech přejít varem."
+        short: "Smíchat s ostatním a nechat přejít varem."
         result: "Poleva dle babičky"
 notes:
   - "Ručně zapsaná a přeškrtnutá varianta polevy. Závěr postupu je hůř čitelný."

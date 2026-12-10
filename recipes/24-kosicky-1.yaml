@@ -16,7 +16,7 @@ sections:
       - id: testo
         inputs: ["hladka","maslo","cukr","zloutek","kura","citron"]
         text: "Předloha uvádí suroviny na košíčky. Postup a teplota chybí."
-        short: "Suroviny na těsto · postup neuveden"
+        short: "Připravit suroviny na těsto (postup neuveden)."
         result: "Suroviny na košíčky"
 notes:
   - "K receptu je na stejné fotce ručně zapsaný vanilkový krém vedený jako samostatný recept."

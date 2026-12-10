@@ -29,15 +29,15 @@ sections:
       - id: placky
         inputs: ["sypka_smes","rum_mleko"]
         text: "Zadělej vláčné těsto, až se leskne, a vyválej 2 placky."
-        short: "Zadělat těsto až se leskne. Vyválet."
-        result: "Dvě placky"
+        short: "Zadělat těsto, až se leskne. Vyválet."
+        result: "Piškotovo-kakaové placky"
   - title: "Nádivka"
     ingredients: ["maslo","cukr2","kokos"]
     steps:
       - id: napln
         inputs: ["maslo","cukr2","kokos"]
         text: "Zpracuj máslo, cukr a kokos na nádivku."
-        short: "Smíchat nádivku"
+        short: "Smíchat nádivku."
         result: "Kokosová nádivka"
   - title: "Dokončení"
     ingredients: []
@@ -45,7 +45,7 @@ sections:
       - id: hotovo
         inputs: ["placky","napln"]
         text: "Potři nádivkou, stoč, zabal do fólie a dej do lednice."
-        short: "Potři nádivkou, stoč, zabal do fólie a dej do lednice."
+        short: "Potřít nádivkou, stočit, zabalit do fólie a dát do lednice."
         result: "Kokosová roláda"
 notes:
   - "Předloha uvádí dvě vyválené placky. Počet hotových kousků není uvedený."

@@ -13,11 +13,11 @@ sections:
       - id: pena
         inputs: ["maslo","hladka"]
         text: "Máslo s moukou nech zpěnit."
-        short: "Máslo s moukou nech zpěnit."
+        short: "Máslo s moukou nechat zpěnit."
       - id: kase
         inputs: ["pena","mleko"]
         text: "Zalij 2 dl mléka a nech vychladnout."
-        short: "Zalij 2 dl mléka a nech vychladnout."
+        short: "Zalít 2 dl mléka a nechat vychladnout."
         result: "Nástavba 2"
 notes: []
 transcript: |

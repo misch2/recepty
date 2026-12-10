@@ -19,15 +19,15 @@ sections:
       - id: moucna_smes
         inputs: ["hladka", "cukr"]
         text: "Prosej mouku a smíchej s cukrem."
-        short: "Smíchat"
+        short: "Smíchat."
       - id: utrit
         inputs: ["moucna_smes", "maslo", "cokolada"]
         text: "Utři máslo s cukrem a velmi měkkou čokoládou."
-        short: "Utřít dohromady"
+        short: "Utřít dohromady."
       - id: utrit2
         inputs: ["utrit", "zloutek"]
         text: "Žloutky přidávej postupně po jednom mezi třením."
-        short: "Žloutky přidávat po jednom"
+        short: "Žloutky přidávat po jednom."
       - id: plat
         inputs: ["utrit2"]
         text: "Peč na nevymazaném a nevysypaném plechu 8 minut při 200 °C. Nech vychladnout."
@@ -39,7 +39,7 @@ sections:
       - id: poleva
         inputs: ["cukr2", "bilek", "citron"]
         text: "Cukr prosej a smíchej s bílkem a citronovou šťávou."
-        short: "Umíchat polevu"
+        short: "Umíchat polevu."
         result: "Poleva"
   - title: "Dokončení"
     ingredients: ["marmelada"]
@@ -47,7 +47,7 @@ sections:
       - id: hotovo
         inputs: ["plat", "marmelada", "poleva"]
         text: "Vychladlý plát potři marmeládou, polij polevou, nech částečně ztuhnout a vykrajuj měsíčky."
-        short: "Vychladlý plát potři marmeládou, polij polevou, nech částečně ztuhnout a vykrajuj měsíčky."
+        short: "Vychladlý plát potřít marmeládou, polít polevou, nechat částečně ztuhnout a vykrajovat měsíčky."
         result: "Čokoládové měsíčky"
 notes:
   - "Poleva podle předlohy ztuhne asi za 2-3 hodiny."

@@ -15,7 +15,7 @@ sections:
       - id: suroviny
         inputs: ["hladka","cukr","tuk_neurceny","zloutek","zrnka"]
         text: "Předloha uvádí seznam surovin. Postup k těstu zde chybí."
-        short: "Suroviny na těsto · postup neuveden"
+        short: "Připravit suroviny na těsto (postup neuveden)."
         result: "Suroviny na Mocca"
 notes:
   - "Ke sladkosti je na stejné fotce kávová nádivka."

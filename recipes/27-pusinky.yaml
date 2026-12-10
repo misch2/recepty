@@ -13,15 +13,15 @@ sections:
       - id: snih
         inputs: ["bilek","sul"]
         text: "Do bílku dej špetku soli a vyšlehej při nejvyšších otáčkách."
-        short: "Do bílku dej špetku soli a vyšlehej při nejvyšších otáčkách."
+        short: "Do bílku dát špetku soli a vyšlehat při nejvyšších otáčkách."
       - id: pusinky
         inputs: ["snih","moucka"]
         text: "Přidej polovinu cukru a znovu zašlehej dotuha. Druhou polovinu podle poznámky už jen zamíchej."
-        short: "Přidej polovinu cukru a znovu zašlehej dotuha. Druhou polovinu podle poznámky už jen zamíchej."
+        short: "Přidat polovinu cukru a znovu zašlehat dotuha. Druhou polovinu podle poznámky už jen zamíchat."
       - id: suseni
         inputs: ["pusinky"]
         text: "Zpočátku suš na minimu v rozmezí 50-100 °C podle dopisku, potom teplotu zvyš."
-        short: "Zpočátku suš na minimu v rozmezí 50-100 °C podle dopisku, potom teplotu zvyš."
+        short: "Zpočátku sušit na minimu v rozmezí 50-100 °C podle dopisku, potom teplotu zvýšit."
         result: "Pusinky"
 notes:
   - "Recept je pod okrajem obalu částečně zakrytý. Doba sušení a konečná teplota se z fotky nedají spolehlivě určit."

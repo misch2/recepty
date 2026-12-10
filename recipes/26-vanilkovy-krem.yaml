@@ -15,7 +15,7 @@ sections:
       - id: krem
         inputs: ["maslo","cukr","zloutek","van_cukr","pudink"]
         text: "Předloha uvádí suroviny a uvařený vychladlý pudink. Způsob smíchání není popsaný."
-        short: "Suroviny na krém · pudink uvařený a vychladlý"
+        short: "Připravit suroviny na krém včetně uvařeného a vychladlého pudinku."
         result: "Suroviny na vanilkový krém"
 notes:
   - "Ručně zapsaný recept. U vanilkového cukru je dopsáno „1 nebo 2“, v seznamu vyloženo jako sáčky."

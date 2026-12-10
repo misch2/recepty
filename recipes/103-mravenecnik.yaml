@@ -25,19 +25,19 @@ sections:
       - id: snih
         inputs: ["vejce"]
         text: "Odděl bílky a ušlehej z nich sníh. Žloutky si ponech."
-        short: "Odděl bílky a ušlehej z nich sníh. Žloutky si ponech."
+        short: "Oddělit bílky a ušlehat z nich sníh. Žloutky si ponechat."
       - id: hmota
         inputs: ["snih","cukr1"]
         text: "Zašlehej cukr, potom odložené žloutky."
-        short: "Zašlehej cukr, potom odložené žloutky."
+        short: "Zašlehat cukr, potom odložené žloutky."
       - id: piskot
         inputs: ["hmota","polohruba","vymazani","vysypani"]
         text: "Přimíchej mouku a upeč na vymazaném a vysypaném plechu."
-        short: "Přimíchej mouku a upeč na vymazaném a vysypaném plechu."
+        short: "Přimíchat mouku a upéct na vymazaném a vysypaném plechu."
       - id: platy
         inputs: ["piskot"]
         text: "Rozkrájej na 4 postupně se zmenšující pláty."
-        short: "Rozkrájej na 4 postupně se zmenšující pláty."
+        short: "Rozkrájet na 4 postupně se zmenšující pláty."
         result: "Čtyři piškotové pláty"
   - title: "Nádivka"
     ingredients: ["mleko","maslo","tuk","cukr","van_cukr","zloutek"]
@@ -45,15 +45,15 @@ sections:
       - id: teple
         inputs: ["mleko"]
         text: "Nahřej mléko, bez varu."
-        short: "Nahřej mléko, bez varu."
+        short: "Nahřát mléko bez varu."
       - id: smichat
         inputs: ["teple","maslo","tuk","cukr","van_cukr"]
         text: "Přidej máslo, tuk a cukry. V mixéru šlehej 4 minuty."
-        short: "Přidej máslo, tuk a cukry. V mixéru šlehej 4 minuty."
+        short: "Přidat máslo, tuk a cukry. V mixéru šlehat 4 minuty."
       - id: napln
         inputs: ["smichat","zloutek"]
         text: "Přidej žloutek, nech aspoň 5 hodin v lednici a potom vyšlehej dotuha."
-        short: "Přidej žloutek, nech aspoň 5 hodin v lednici a potom vyšlehej dotuha."
+        short: "Přidat žloutek, nechat aspoň 5 hodin v lednici a potom vyšlehat dotuha."
         result: "Vyšlehaná nádivka"
   - title: "Dokončení"
     ingredients: ["rum","rybiz","ovoce","cokolada"]
@@ -61,11 +61,11 @@ sections:
       - id: spojit
         inputs: ["platy","rum","rybiz","napln","ovoce"]
         text: "Pláty můžeš pokapat rumem. Potři marmeládou a nádivkou, případně přidej ovoce a spoj."
-        short: "Pláty můžeš pokapat rumem. Potři marmeládou a nádivkou, případně přidej ovoce a spoj."
+        short: "Pláty případně pokapat rumem. Potřít marmeládou a nádivkou, případně přidat ovoce a spojit."
       - id: hotovo
         inputs: ["spojit","cokolada"]
         text: "Pomaž zbylou nádivkou, zdrsni vidličkou a posyp strouhanou čokoládou."
-        short: "Pomaž zbylou nádivkou, zdrsni vidličkou a posyp strouhanou čokoládou."
+        short: "Pomazat zbylou nádivkou, zdrsnit vidličkou a posypat strouhanou čokoládou."
         result: "Mravenečník"
 notes:
   - "Teplota a doba pečení piškotu nejsou uvedené. Jednotku u vanilkového cukru vykládám jako sáček."

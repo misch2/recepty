@@ -17,7 +17,7 @@ sections:
       - id: testo
         inputs: ["cukr","kokos","bilek","rum","van_cukr","maslo","susene"]
         text: "Zpracuj suroviny a vytvaruj hnízda."
-        short: "Zpracovat a vytvarovat hnízda"
+        short: "Zpracovat a vytvarovat hnízda."
         inferred: true
         result: "Vosí hnízda kokosová"
 notes:

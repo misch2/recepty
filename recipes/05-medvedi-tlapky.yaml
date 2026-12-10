@@ -30,15 +30,15 @@ sections:
       - id: drcene_koreni
         inputs: ["skorice", "hrebicek"]
         text: "Rozdrť skořici a hřebíček."
-        short: "Rozdrtit koření"
+        short: "Rozdrtit koření."
       - id: moucna_smes
         inputs: ["drcene_koreni", "hladka", "cukr", "orechy", "kura", "kakao"]
         text: "Smíchej mouku s cukrem, ořechy, skořicí, hřebíčkem, citronovou kůrou a kakaem."
-        short: "Smíchat"
+        short: "Smíchat."
       - id: testo
         inputs: ["moucna_smes", "maslo", "vejce"]
         text: "Zpracuj suroviny na těsto."
-        short: "Zpracovat těsto"
+        short: "Zpracovat těsto."
         result: "Těsto"
   - title: "Formičky a pečení"
     ingredients: ["olej"]
@@ -46,11 +46,11 @@ sections:
       - id: plnit
         inputs: ["testo", "olej"]
         text: "Formičky vystříkej olejem ve spreji a naplň těstem."
-        short: "(volitelně: vystříkat formičky olejem ve spreji) a naplnit"
+        short: "Formičky volitelně vystříkat olejem ve spreji a naplnit těstem."
       - id: peceni
         inputs: ["plnit"]
         text: "Peč 10 minut při 200 °C."
-        short: "Peč 10 minut při 200 °C."
+        short: "Péct 10 minut při 200 °C."
         result: "Medvědí tlapky"
 notes:
   - "Olej ve spreji je ruční doplnění."

@@ -21,11 +21,11 @@ sections:
       - id: treni
         inputs: ["maslo","cukr","zloutek"]
         text: "Utři máslo s cukrem, zamíchej žloutky a míchej půl hodiny."
-        short: "Utři máslo s cukrem, zamíchej žloutky a míchej půl hodiny."
+        short: "Utřít máslo s cukrem, zamíchat žloutky a míchat půl hodiny."
       - id: testo
         inputs: ["treni","hladka","prasek","vymazani","vysypani"]
         text: "Přidej mouku a prášek do pečiva. Zamíchej a rozetři na vymazaný a vysypaný plech."
-        short: "Přidej mouku a prášek do pečiva. Zamíchej a rozetři na vymazaný a vysypaný plech."
+        short: "Přidat mouku a prášek do pečiva. Zamíchat a rozetřít na vymazaný a vysypaný plech."
         result: "Žluté těsto"
   - title: "Ořechová vrstva"
     ingredients: ["bilek","cukr2","orechy"]
@@ -33,11 +33,11 @@ sections:
       - id: snih
         inputs: ["bilek"]
         text: "Ušlehej tuhý sníh."
-        short: "Ušlehej tuhý sníh."
+        short: "Ušlehat tuhý sníh."
       - id: vrstva
         inputs: ["snih","cukr2","orechy"]
         text: "Zašlehej cukr a vmíchej ořechy."
-        short: "Zašlehej cukr a vmíchej ořechy."
+        short: "Zašlehat cukr a vmíchat ořechy."
         result: "Ořechová hmota"
   - title: "Pečení a zdobení"
     ingredients: ["cokolada"]
@@ -45,11 +45,11 @@ sections:
       - id: upeceno
         inputs: ["testo","vrstva"]
         text: "Ořechovou hmotu nalij na žluté těsto a zvolna peč."
-        short: "Ořechovou hmotu nalij na žluté těsto a zvolna peč."
+        short: "Ořechovou hmotu nalít na žluté těsto a zvolna péct."
       - id: hotovo
         inputs: ["upeceno","cokolada"]
         text: "Vychladlý moučník polij čokoládou."
-        short: "Vychladlý moučník polij čokoládou."
+        short: "Vychladlý moučník polít čokoládou."
         result: "Den a noc"
 notes:
   - "Předloha říká „vychladlé polejeme čokoládou na žluté těsto“. Konkrétní manipulaci s upečeným plátem nepopisuje."

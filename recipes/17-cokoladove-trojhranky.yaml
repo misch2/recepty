@@ -20,11 +20,11 @@ sections:
       - id: trojhranky
         inputs: ["hladka","prasek","cukr","maslo","zloutek","cokolada","kura","skorice"]
         text: "Vypracuj těsto se strouhanou čokoládou, nech půl hodiny odpočinout a vykrajuj trojhránky."
-        short: "Vypracuj těsto se strouhanou čokoládou, nech půl hodiny odpočinout a vykrajuj trojhránky."
+        short: "Vypracovat těsto se strouhanou čokoládou, nechat půl hodiny odpočinout a vykrajovat trojhránky."
       - id: upecene
         inputs: ["trojhranky"]
         text: "Upeč trojhránky. Čas a teplota nejsou v předloze."
-        short: "Upéct · čas a teplota neuvedeny"
+        short: "Upéct (čas a teplota neuvedeny)."
         inferred: true
         result: "Trojhránky"
   - title: "Zdobení"
@@ -33,7 +33,7 @@ sections:
       - id: hotovo
         inputs: ["upecene","cokolada2","mandle"]
         text: "Ozdob čokoládou a oloupanou mandlí."
-        short: "Ozdob čokoládou a oloupanou mandlí."
+        short: "Ozdobit čokoládou a oloupanou mandlí."
         result: "Čokoládové trojhránky"
 notes:
   - "Ruční poznámka v horním rohu je příliš nevýrazná pro spolehlivý přepis."

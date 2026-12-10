@@ -1,6 +1,5 @@
 id: pernicky
 title: Perníčky s polevou
-needs_review: true
 source: src/PXL_20261206_133503601.MP.jpg
 ingredients:
   maslo: {ingredient: maslo, amount: 15, unit: dkg}
@@ -23,31 +22,31 @@ sections:
       - id: pena
         inputs: [maslo, krupice]
         text: Máslo s cukrem utři do pěny.
-        short: Utřít do pěny
+        short: Utřít do pěny.
       - id: pena_s_vejci
         inputs: [pena, vejce]
         text: Postupně přidej 3 celá vejce.
-        short: Postupně přidat vejce
+        short: Postupně přidat vejce.
       - id: koreni
-        inputs: [hrebicek, anyz, skorice]
-        text: Hřebíček, anýz a skořici rozdrť na mlýnku.
-        short: Rozdrtit na mlýnku
-      - id: zaklad
-        inputs: [pena_s_vejci, koreni]
-        text: Koření přisyp k máslové směsi a promíchej.
-        short: Vmíchat koření
+        inputs: [hrebicek, anyz]
+        text: Hřebíček a anýz rozdrť v hmoždíři.
+        short: Rozdrtit v hmoždíři.
       - id: moucna_smes
         inputs: [polohruba, soda]
         text: Do mouky prosej jedlou sodu.
-        short: Prosít sodu do mouky
+        short: Smíchat.
+      - id: sypka_smes
+        inputs: [moucna_smes, koreni, skorice]
+        text: Přisyp koření do moučné směsi.
+        short: Vmíchat koření.
       - id: testo_bez_medu
-        inputs: [zaklad, moucna_smes]
+        inputs: [pena_s_vejci, sypka_smes]
         text: Mouku se sodou přidávej postupně. Pokud se těsto příliš lepí, přidej mouku.
-        short: Postupně vmíchat mouku, při lepení přisypat
+        short: Postupně vmíchat sypkou směs, při lepení přisypat mouku.
       - id: testo
         inputs: [testo_bez_medu, med]
         text: Přimíchej teplý med, těsto dobře zpracuj a nech odpočívat v lednici alespoň 2 hodiny.
-        short: Vmíchat teplý med, zpracovat, chladit ≥ 2 h
+        short: Vmíchat teplý med, zpracovat, chladit ≥ 2 h.
         result: Odleželé těsto
   - title: Poleva
     ingredients: [bilek, moucka, citron]
@@ -55,11 +54,11 @@ sections:
       - id: prosaty_cukr
         inputs: [moucka]
         text: Moučkový cukr prosej.
-        short: Prosít
+        short: Prosít.
       - id: poleva
         inputs: [bilek, prosaty_cukr, citron]
         text: Umíchej vše dohladka, nejlépe metličkami ručního mixéru. Pokud je poleva příliš řídká, přidej ještě cukr.
-        short: Umíchat dohladka, při řídké polevě přidat cukr
+        short: Umíchat dohladka, při řídké polevě přidat cukr.
         result: Poleva
   - title: Pečení a zdobení
     ingredients: [potreni]
@@ -67,24 +66,24 @@ sections:
       - id: tvary
         inputs: [testo]
         text: Vyválej těsto na 4 mm a vykroj tvary.
-        short: Vyválet na 4 mm a vykrojit
+        short: Vyválet na 4 mm a vykrojit.
       - id: upecene
         inputs: [tvary]
         text: Peč v předehřáté troubě. Podle červené poznámky použij horkovzduch 160 °C na 10-12 minut.
-        short: Horkovzduch 160 °C · 10-12 min
+        short: Péct na horkovzduch při 160 °C 10–12 minut.
       - id: potrene
         inputs: [upecene, potreni]
         text: Podle šipky v ruční poznámce potři vajíčkem hned po upečení.
-        short: Vajíčkem hned po upečení
+        short: Potřít vajíčkem hned po upečení.
       - id: zdobene
         inputs: [potrene, poleva]
         text: Ozdob polevou.
-        short: Ozdobit
+        short: Ozdobit.
         result: Perníčky s polevou
 notes:
   - V tištěném postupu je potření před pečením a přibližně 180 °C. Ruční poznámka doporučuje potírat až hned po upečení.
   - Modrá poznámka uvádí přibližně 160-180 °C a zřejmě 15-20 minut. V postupu je použitá samostatná červená poznámka pro horkovzduch.
-  - Přípis u horního okraje je hůř čitelný. Pravděpodobně zní „vyválet raději tlustší než tenčí“.
+  - Těsto vyválet raději tlustší než tenčí.
   - Při lepení těsta nebo řídké polevě může být potřeba víc polohrubé mouky nebo moučkového cukru.
 transcript: |
   PERNÍČKY

@@ -15,7 +15,7 @@ sections:
       - id: koule
         inputs: ["cukr","maslo","kokos","kakao"]
         text: "Spoj suroviny a vytvaruj koule."
-        short: "Spoj suroviny a vytvaruj koule."
+        short: "Spojit suroviny a vytvarovat koule."
         result: "Koule"
   - title: "Obalení"
     ingredients: ["kokos2"]
@@ -23,7 +23,7 @@ sections:
       - id: hotovo
         inputs: ["koule","kokos2"]
         text: "Obal v kokosu."
-        short: "Obal v kokosu."
+        short: "Obalit v kokosu."
         result: "Kokosové koule"
 notes:
   - "Kokos na obalení je dopsaný i v ruční poznámce. Jeho množství není uvedené."
