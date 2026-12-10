@@ -1,35 +1,52 @@
 id: medvedi-tlapky
-title: "Medvědí tlapky"
+title: "Medvědí tlapky ✅"
 source: src/PXL_20261206_133521265.MP.jpg
 ingredients:
-  hladka: {"ingredient":"hladka_mouka","amount":14,"unit":"dkg"}
-  cukr: {"ingredient":"cukr_moucka","amount":12,"unit":"dkg"}
-  orechy: {"ingredient":"orechy_vlasske","amount":8,"unit":"dkg"}
-  maslo: {"ingredient":"maslo","amount":15,"unit":"dkg"}
-  vejce: {"ingredient":"vejce","amount":1,"unit":"ks"}
-  skorice: {"ingredient":"skorice","measure":"množství neuvedeno"}
-  hrebicek: {"ingredient":"hrebicek","measure":"množství neuvedeno"}
-  kura: {"ingredient":"citronova_kura","measure":"množství neuvedeno"}
-  kakao: {"ingredient":"kakao","measure":"množství neuvedeno"}
-  olej: {"name":"olej ve spreji","measure":"na vystříkání formiček"}
+  hladka: { "ingredient": "hladka_mouka", "amount": 14, "unit": "dkg" }
+  cukr: { "ingredient": "cukr_moucka", "amount": 12, "unit": "dkg" }
+  orechy: { "ingredient": "orechy_vlasske", "amount": 8, "unit": "dkg" }
+  maslo: { "ingredient": "maslo", "amount": 15, "unit": "dkg" }
+  vejce: { "ingredient": "vejce", "amount": 1, "unit": "ks" }
+  skorice: { "ingredient": "skorice", "measure": "špetka či dvě" }
+  hrebicek: { "ingredient": "hrebicek", "measure": "2-3 kousky" }
+  kura: { "ingredient": "citronova_kura", "measure": "množství neuvedeno" }
+  kakao: { "ingredient": "kakao", "measure": "množství neuvedeno" }
+  olej: { "name": "olej ve spreji", "measure": "na vystříkání formiček" }
 sections:
   - title: "Těsto"
-    ingredients: ["hladka","cukr","orechy","maslo","vejce","skorice","hrebicek","kura","kakao"]
+    ingredients:
+      [
+        "hladka",
+        "cukr",
+        "orechy",
+        "maslo",
+        "vejce",
+        "skorice",
+        "hrebicek",
+        "kura",
+        "kakao",
+      ]
     steps:
+      - id: drcene_koreni
+        inputs: ["skorice", "hrebicek"]
+        text: "Rozdrť skořici a hřebíček."
+        short: "Rozdrtit koření"
+      - id: moucna_smes
+        inputs: ["drcene_koreni", "hladka", "cukr", "orechy", "kura", "kakao"]
+        text: "Smíchej mouku s cukrem, ořechy, skořicí, hřebíčkem, citronovou kůrou a kakaem."
+        short: "Smíchat sypké ingredience"
       - id: testo
-        inputs: ["hladka","cukr","orechy","maslo","vejce","skorice","hrebicek","kura","kakao"]
+        inputs: ["moucna_smes", "maslo", "vejce"]
         text: "Zpracuj suroviny na těsto."
         short: "Zpracovat těsto"
-        inferred: true
         result: "Těsto"
   - title: "Formičky a pečení"
     ingredients: ["olej"]
     steps:
       - id: plnit
-        inputs: ["testo","olej"]
+        inputs: ["testo", "olej"]
         text: "Formičky vystříkej olejem ve spreji a naplň těstem."
-        short: "Vystříkat formičky a naplnit"
-        inferred: true
+        short: "(volitelně: vystříkat formičky olejem ve spreji) a naplnit"
       - id: peceni
         inputs: ["plnit"]
         text: "Peč 10 minut při 200 °C."

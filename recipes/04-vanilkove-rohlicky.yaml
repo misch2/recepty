@@ -1,32 +1,31 @@
 id: vanilkove-rohlicky
-title: "Vanilkové rohlíčky"
+title: "Vanilkové rohlíčky ✅"
 source: src/PXL_20261206_133515172.MP.jpg
 yield: "4 plechy"
 ingredients:
-  hladka: {"ingredient":"hladka_mouka","amount":21,"unit":"dkg"}
-  maslo: {"ingredient":"maslo","amount":20,"unit":"dkg"}
-  orechy: {"ingredient":"orechy_vlasske","amount":10,"unit":"dkg"}
-  cukr: {"ingredient":"cukr_moucka","amount":7,"unit":"dkg"}
-  zloutek: {"ingredient":"zloutek","amount":1,"unit":"ks"}
-  van_cukr: {"ingredient":"van_cukr","amount":2,"unit":"sacek"}
-  ovan: {"ingredient":"van_cukr","measure":"na obalení"}
+  hladka: { "ingredient": "hladka_mouka", "amount": 21, "unit": "dkg" }
+  maslo: { "ingredient": "maslo", "amount": 20, "unit": "dkg" }
+  orechy: { "ingredient": "orechy_vlasske", "amount": 10, "unit": "dkg" }
+  cukr: { "ingredient": "cukr_moucka", "amount": 7, "unit": "dkg" }
+  zloutek: { "ingredient": "zloutek", "amount": 1, "unit": "ks" }
+  van_cukr: { "ingredient": "van_cukr", "amount": 2, "unit": "sacek" }
+  ovan: { "ingredient": "van_cukr", "measure": "na obalení" }
 sections:
   - title: "Těsto a pečení"
-    ingredients: ["orechy","hladka","maslo","cukr","zloutek","van_cukr"]
+    ingredients: ["orechy", "hladka", "maslo", "cukr", "zloutek", "van_cukr"]
     steps:
       - id: mlete_orechy
         inputs: ["orechy"]
         text: "Ořechy rozemel na jemno."
         short: "Rozemlet ořechy"
       - id: moucna_smes
-        inputs: ["hladka","cukr","van_cukr", "mlete_orechy"]
+        inputs: ["mlete_orechy", "hladka", "cukr", "van_cukr"]
         text: "Mouku promíchej s cukrem a vanilkovým cukrem a mletými ořechy."
         short: "Promíchat sypké ingredience"
       - id: zaklad
-        inputs: ["moucna_smes","maslo","zloutek"]
+        inputs: ["moucna_smes", "maslo", "zloutek"]
         text: "Zpracuj suroviny a vytvaruj rohlíčky."
         short: "Zpracovat těsto a vytvarovat rohlíčky"
-        inferred: true
       - id: upeceno
         inputs: ["zaklad"]
         text: "Peč v horké troubě při 200 °C asi 6 minut."
@@ -36,7 +35,7 @@ sections:
     ingredients: ["ovan"]
     steps:
       - id: hotovo
-        inputs: ["upeceno","ovan"]
+        inputs: ["upeceno", "ovan"]
         text: "Po částečném vychladnutí obal ve vanilkovém cukru."
         short: "Po částečném vychladnutí obal ve vanilkovém cukru."
         result: "Vanilkové rohlíčky"
