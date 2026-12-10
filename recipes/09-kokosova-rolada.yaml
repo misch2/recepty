@@ -17,22 +17,19 @@ sections:
       - id: mlete
         inputs: ["piskoty"]
         text: "Piškoty pomel."
-        short: "Rozemlít na prášek."
-        result: "Mleté piškoty"
+        short: "Pomlet."
       - id: sypka_smes
         inputs: ["mlete","cukr","kakao"]
         text: "Smíchej mleté piškoty s cukrem a kakaem."
-        short: "Smíchat suché ingredience."
-        result: "Sypká směs"
+        short: "Smíchat."
       - id: rum_mleko
         inputs: ["rum","mleko"]
         text: "Smíchej rum s mlékem."
-        short: "Smíchat rum s mlékem."
-        result: "Tekutá směs"
+        short: "Smíchat."
       - id: placky
         inputs: ["sypka_smes","rum_mleko"]
         text: "Zadělej vláčné těsto, až se leskne, a vyválej 2 placky."
-        short: "Zadělej vláčné těsto, až se leskne, a vyválej 2 placky."
+        short: "Zadělat těsto až se leskne. Vyválet."
         result: "Dvě placky"
   - title: "Nádivka"
     ingredients: ["maslo","cukr2","kokos"]

@@ -19,15 +19,15 @@ sections:
       - id: moucna_smes
         inputs: ["hladka", "cukr"]
         text: "Prosej mouku a smíchej s cukrem."
-        short: "Promíchat."
+        short: "Smíchat"
       - id: utrit
         inputs: ["moucna_smes", "maslo", "cokolada"]
         text: "Utři máslo s cukrem a velmi měkkou čokoládou."
-        short: "Utřít dohromady."
+        short: "Utřít dohromady"
       - id: utrit2
         inputs: ["utrit", "zloutek"]
         text: "Žloutky přidávej postupně po jednom mezi třením."
-        short: "Žloutky přidávat po jednom."
+        short: "Žloutky přidávat po jednom"
       - id: plat
         inputs: ["utrit2"]
         text: "Peč na nevymazaném a nevysypaném plechu 8 minut při 200 °C. Nech vychladnout."

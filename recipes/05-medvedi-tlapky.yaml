@@ -34,7 +34,7 @@ sections:
       - id: moucna_smes
         inputs: ["drcene_koreni", "hladka", "cukr", "orechy", "kura", "kakao"]
         text: "Smíchej mouku s cukrem, ořechy, skořicí, hřebíčkem, citronovou kůrou a kakaem."
-        short: "Smíchat sypké ingredience"
+        short: "Smíchat"
       - id: testo
         inputs: ["moucna_smes", "maslo", "vejce"]
         text: "Zpracuj suroviny na těsto."

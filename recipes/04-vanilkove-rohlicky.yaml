@@ -17,11 +17,11 @@ sections:
       - id: mlete_orechy
         inputs: ["orechy"]
         text: "Ořechy rozemel na jemno."
-        short: "Rozemlet ořechy"
+        short: "Pomlet ořechy"
       - id: moucna_smes
         inputs: ["mlete_orechy", "hladka", "cukr", "van_cukr"]
         text: "Mouku promíchej s cukrem a vanilkovým cukrem a mletými ořechy."
-        short: "Promíchat sypké ingredience"
+        short: "Smíchat"
       - id: zaklad
         inputs: ["moucna_smes", "maslo", "zloutek"]
         text: "Zpracuj suroviny a vytvaruj rohlíčky."
