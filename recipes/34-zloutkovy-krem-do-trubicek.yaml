@@ -2,11 +2,11 @@ id: zloutkovy-krem-do-trubicek
 title: "Žloutkový krém do černých trubiček"
 source: src/PXL_20261206_133556748.MP.jpg
 ingredients:
-  cukr: {"name":"cukr (druh neuveden)","amount":20,"unit":"dkg"}
-  vejce: {"name":"vejce","amount":3,"unit":"ks"}
-  maslo: {"name":"máslo","amount":0.25,"unit":"kg"}
-  van_cukr: {"name":"vanilkový cukr","measure":"množství neuvedeno"}
-  rum: {"name":"rum","measure":"množství neuvedeno"}
+  cukr: {"ingredient":"cukr","amount":20,"unit":"dkg"}
+  vejce: {"ingredient":"vejce","amount":3,"unit":"ks"}
+  maslo: {"ingredient":"maslo","amount":0.25,"unit":"kg"}
+  van_cukr: {"ingredient":"van_cukr","measure":"množství neuvedeno"}
+  rum: {"ingredient":"rum","measure":"množství neuvedeno"}
 sections:
   - title: "Šlehaný základ"
     ingredients: ["cukr","vejce"]

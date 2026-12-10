@@ -3,10 +3,10 @@ title: "Poleva dle tety"
 source: src/PXL_20261206_133548391.MP.jpg
 ingredients:
   tuk: {"name":"100% tuk","amount":8,"unit":"dkg"}
-  mleko: {"name":"mléko","amount":3,"unit":"lžíce"}
-  kakao: {"name":"kakao","amount":3,"unit":"lžíce"}
-  skrob: {"name":"bramborový škrob","amount":1,"unit":"lžíce"}
-  cukr: {"name":"cukr (druh neuveden)","amount":10,"unit":"dkg"}
+  mleko: {"ingredient":"mleko","amount":3,"unit":"lzice"}
+  kakao: {"ingredient":"kakao","amount":3,"unit":"lzice"}
+  skrob: {"ingredient":"skrob","amount":1,"unit":"lzice"}
+  cukr: {"ingredient":"cukr","amount":10,"unit":"dkg"}
 sections:
   - title: "Poleva"
     ingredients: ["tuk","mleko","kakao","skrob","cukr"]

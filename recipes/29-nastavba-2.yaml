@@ -2,9 +2,9 @@ id: nastavba-2
 title: "Nástavba do nádivek 2"
 source: src/PXL_20261206_133548391.MP.jpg
 ingredients:
-  maslo: {"name":"máslo","amount":3,"unit":"dkg"}
-  hladka: {"name":"hladká mouka","amount":5,"unit":"dkg"}
-  mleko: {"name":"mléko","amount":200,"unit":"ml"}
+  maslo: {"ingredient":"maslo","amount":3,"unit":"dkg"}
+  hladka: {"ingredient":"hladka_mouka","amount":5,"unit":"dkg"}
+  mleko: {"ingredient":"mleko","amount":200,"unit":"ml"}
 sections:
   - title: "Vařený základ"
     ingredients: ["maslo","hladka","mleko"]

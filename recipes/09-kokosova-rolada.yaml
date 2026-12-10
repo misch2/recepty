@@ -2,14 +2,14 @@ id: kokosova-rolada
 title: "Kokosová roláda"
 source: src/PXL_20261206_133526302.MP.jpg
 ingredients:
-  piskoty: {"name":"dětské piškoty","amount":0.5,"unit":"kg"}
-  cukr: {"name":"cukr moučka","amount":20,"unit":"dkg"}
-  kakao: {"name":"kakao","amount":2,"unit":"lžíce"}
-  rum: {"name":"rum","measure":"množství neuvedeno"}
-  mleko: {"name":"mléko","measure":"asi do ¼ l"}
-  maslo: {"name":"máslo","amount":20,"unit":"dkg"}
-  cukr2: {"name":"cukr moučka","amount":20,"unit":"dkg"}
-  kokos: {"name":"kokos","amount":15,"unit":"dkg"}
+  piskoty: {"ingredient":"piskoty","amount":0.5,"unit":"kg"}
+  cukr: {"ingredient":"cukr_moucka","amount":20,"unit":"dkg"}
+  kakao: {"ingredient":"kakao","amount":2,"unit":"lzice"}
+  rum: {"ingredient":"rum","measure":"množství neuvedeno"}
+  mleko: {"ingredient":"mleko","measure":"asi do ¼ l"}
+  maslo: {"ingredient":"maslo","amount":20,"unit":"dkg"}
+  cukr2: {"ingredient":"cukr_moucka","amount":20,"unit":"dkg"}
+  kokos: {"ingredient":"kokos","amount":15,"unit":"dkg"}
 sections:
   - title: "Těsto"
     ingredients: ["piskoty","cukr","kakao","rum","mleko"]

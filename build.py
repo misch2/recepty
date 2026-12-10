@@ -12,12 +12,63 @@ def h(value):
     return escape(str(value), quote=True)
 
 
-def amount_label(ingredient):
+def load_units(definitions):
+    units = {}
+    unit_ids = {}
+    for unit, definition in definitions.items():
+        forms = definition.get("forms", {})
+        label = definition.get("label", forms.get(1, unit))
+        units[unit] = {
+            "label": label,
+            "whole": sorted(
+                ((minimum, form) for minimum, form in forms.items() if minimum != "decimal"),
+                reverse=True,
+            ),
+            "decimal": forms.get("decimal", label),
+            "convert": definition.get("convert"),
+        }
+        for alias in (unit, label, *forms.values(), *definition.get("aliases", [])):
+            if unit_ids.setdefault(alias, unit) != unit:
+                raise ValueError(f"Jednotka {alias!r} odkazuje na více definic")
+    return units, unit_ids
+
+
+def resolve_ingredient(entry, names, unit_ids, context):
+    if "options" in entry:
+        return {
+            **entry,
+            "options": [resolve_ingredient(option, names, unit_ids, context) for option in entry["options"]],
+        }
+
+    item = entry.copy()
+    if "ingredient" in item:
+        ingredient_id = item.pop("ingredient")
+        if ingredient_id not in names:
+            raise ValueError(f"{context}: neznámá sdílená surovina {ingredient_id!r}")
+        if "name" in item:
+            raise ValueError(f"{context}: použij buď name, nebo ingredient")
+        item["name"] = names[ingredient_id]
+    if "unit" in item:
+        item["unit"] = unit_ids.get(item["unit"], item["unit"])
+    return item
+
+
+def unit_label(unit, amount, units):
+    definition = units.get(unit)
+    if definition is None:
+        return unit
+    if amount % 1:
+        return definition["decimal"]
+    return next((label for minimum, label in definition["whole"] if amount >= minimum), definition["label"])
+
+
+def amount_label(ingredient, units):
     if "measure" in ingredient:
         return ingredient["measure"]
     amount = ingredient["amount"]
     numbers = amount if isinstance(amount, list) else [amount]
-    return "–".join(str(number).replace(".", ",") for number in numbers) + " " + ingredient["unit"]
+    quantity = "–".join(str(number).replace(".", ",") for number in numbers)
+    return quantity + " " + unit_label(ingredient["unit"], numbers[-1], units)
 
 
 def ingredient_label(ingredient):
@@ -26,12 +77,12 @@ def ingredient_label(ingredient):
     return ingredient["name"] + (" (volitelně)" if ingredient.get("optional") else "")
 
 
-def classic_section(section, ingredients):
+def classic_section(section, ingredients, units):
     heading = f'<h3>{h(section["title"])}</h3>'
     rows = []
     for key in section["ingredients"]:
         ingredient = ingredients[key]
-        amount = f'<strong>{h(amount_label(ingredient))}</strong>' if "options" not in ingredient else ""
+        amount = f'<strong>{h(amount_label(ingredient, units))}</strong>' if "options" not in ingredient else ""
         rows.append(f'<li><span>{h(ingredient_label(ingredient))}</span>{amount}</li>')
     part = f'<ul class="ingredient-list">{"".join(rows)}</ul>' if rows else ""
     steps = []
@@ -41,7 +92,7 @@ def classic_section(section, ingredients):
     return f'<section class="recipe-section">{heading}{part}<ol class="method">{"".join(steps)}</ol></section>'
 
 
-def trn_section(section, ingredients, earlier_results):
+def trn_section(section, ingredients, earlier_results, units):
     class Grid:
         def __init__(self):
             self.leaves = []
@@ -84,7 +135,7 @@ def trn_section(section, ingredients, earlier_results):
     for row, key in enumerate(grid.leaves):
         if key in ingredients:
             ingredient = ingredients[key]
-            amount = "" if "options" in ingredient else f'<small>{h(amount_label(ingredient))}</small>'
+            amount = "" if "options" in ingredient else f'<small>{h(amount_label(ingredient, units))}</small>'
             source = h(ingredient_label(ingredient)) + amount
         else:
             source = h(earlier_results[key]) + '<small>z předchozí části</small>'
@@ -111,15 +162,15 @@ def trn_section(section, ingredients, earlier_results):
     )
 
 
-def recipe_article(recipe, index):
+def recipe_article(recipe, index, units):
     earlier_results = {}
     sections = recipe["sections"]
     ingredients = recipe["ingredients"]
     listed = [key for section in sections for key in section["ingredients"]]
     if len(listed) != len(ingredients) or set(listed) != ingredients.keys():
         raise ValueError(f"{recipe['title']}: každá surovina musí být uvedena právě v jedné části")
-    classic = "".join(classic_section(section, ingredients) for section in sections)
-    tables = "".join(trn_section(section, ingredients, earlier_results) for section in sections)
+    classic = "".join(classic_section(section, ingredients, units) for section in sections)
+    tables = "".join(trn_section(section, ingredients, earlier_results, units) for section in sections)
     notes = "".join(f"<li>{h(note)}</li>" for note in recipe["notes"])
     yield_text = recipe.get("yield") or ""
     yield_visibility = "" if yield_text else " hidden"
@@ -175,9 +226,16 @@ def planner_row(recipe):
 
 
 def main():
+    definitions = yaml.safe_load((ROOT / "definitions.yaml").read_text(encoding="utf-8"))
+    units, unit_ids = load_units(definitions["units"])
     recipes = [yaml.safe_load(path.read_text(encoding="utf-8")) for path in sorted((ROOT / "recipes").glob("*.yaml"))]
     if not recipes or len({recipe["id"] for recipe in recipes}) != len(recipes):
         raise ValueError("Receptář potřebuje recepty s jedinečnými ID")
+    for recipe in recipes:
+        recipe["ingredients"] = {
+            key: resolve_ingredient(entry, definitions["ingredients"], unit_ids, f"{recipe['id']}/{key}")
+            for key, entry in recipe["ingredients"].items()
+        }
     picker = "".join(
         f'<button type="button" data-target="{h(recipe["id"])}" aria-pressed="{str(index == 0).lower()}">{h(recipe["title"])}</button>'
         for index, recipe in enumerate(recipes)
@@ -185,9 +243,9 @@ def main():
     shopping_data = {recipe["id"]: recipe["ingredients"] for recipe in recipes}
     substitutions = {
         "PICKER": picker,
-        "RECIPES": "".join(recipe_article(recipe, index) for index, recipe in enumerate(recipes)),
+        "RECIPES": "".join(recipe_article(recipe, index, units) for index, recipe in enumerate(recipes)),
         "PLANNER": "".join(planner_row(recipe) for recipe in recipes),
-        "DATA": json.dumps(shopping_data, ensure_ascii=False).replace("<", "\\u003c"),
+        "DATA": json.dumps({"recipes": shopping_data, "units": units}, ensure_ascii=False).replace("<", "\\u003c"),
         "STYLE": (ROOT / "web_src" / "recepty.css").read_text(encoding="utf-8"),
         "SCRIPT": (ROOT / "web_src" / "recepty.js").read_text(encoding="utf-8"),
     }

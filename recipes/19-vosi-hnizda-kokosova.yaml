@@ -2,12 +2,12 @@ id: vosi-hnizda-kokosova
 title: "Vosí hnízda kokosová"
 source: src/PXL_20261206_133534222.MP.jpg
 ingredients:
-  cukr: {"name":"cukr (druh neuveden)","amount":0.5,"unit":"kg"}
-  kokos: {"name":"kokos","amount":15,"unit":"dkg"}
-  bilek: {"name":"bílek","amount":1,"unit":"ks"}
-  rum: {"name":"rum","amount":3,"unit":"lžíce"}
-  van_cukr: {"name":"vanilkový cukr","measure":"množství neuvedeno"}
-  maslo: {"name":"máslo","amount":7,"unit":"dkg"}
+  cukr: {"ingredient":"cukr","amount":0.5,"unit":"kg"}
+  kokos: {"ingredient":"kokos","amount":15,"unit":"dkg"}
+  bilek: {"ingredient":"bilek","amount":1,"unit":"ks"}
+  rum: {"ingredient":"rum","amount":3,"unit":"lzice"}
+  van_cukr: {"ingredient":"van_cukr","measure":"množství neuvedeno"}
+  maslo: {"ingredient":"maslo","amount":7,"unit":"dkg"}
   susene: {"name":"sušené mléko","measure":"množství neuvedeno"}
 sections:
   - title: "Těsto"

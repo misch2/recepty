@@ -2,8 +2,8 @@ id: pusinky
 title: "Pusinky"
 source: src/PXL_20261206_133544841.MP.jpg
 ingredients:
-  bilek: {"name":"bílek","amount":1,"unit":"ks"}
-  moucka: {"name":"moučkový cukr","amount":10,"unit":"dkg"}
+  bilek: {"ingredient":"bilek","amount":1,"unit":"ks"}
+  moucka: {"ingredient":"mouckovy_cukr","amount":10,"unit":"dkg"}
   sul: {"name":"sůl","measure":"špetka"}
 sections:
   - title: "Bílkový sníh"

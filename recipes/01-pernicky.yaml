@@ -2,19 +2,19 @@ id: pernicky
 title: Perníčky s polevou
 source: src/PXL_20261206_133503601.MP.jpg
 ingredients:
-  maslo: {name: máslo, amount: 15, unit: dkg}
-  krupice: {name: cukr krupice, amount: 25, unit: dkg}
-  vejce: {name: vejce, amount: 3, unit: ks}
-  hrebicek: {name: hřebíček, amount: 6, unit: ks}
+  maslo: {ingredient: maslo, amount: 15, unit: dkg}
+  krupice: {ingredient: cukr_krupice, amount: 25, unit: dkg}
+  vejce: {ingredient: vejce, amount: 3, unit: ks}
+  hrebicek: {ingredient: hrebicek, amount: 6, unit: ks}
   anyz: {name: anýz, measure: trochu}
-  skorice: {name: skořice, measure: na špičku nože}
-  polohruba: {name: polohrubá mouka, amount: 40, unit: dkg}
-  soda: {name: jedlá soda, amount: 1, unit: káv. lžička}
-  med: {name: med, amount: 3, unit: lžíce}
-  bilek: {name: bílek, amount: 1, unit: ks}
-  moucka: {name: moučkový cukr, amount: [14, 17], unit: dkg}
-  citron: {name: citronová šťáva, amount: 1, unit: lžička}
-  potreni: {name: vejce na potření, measure: množství neuvedeno}
+  skorice: {ingredient: skorice, measure: na špičku nože}
+  polohruba: {ingredient: polohruba_mouka, amount: 40, unit: dkg}
+  soda: {name: jedlá soda, amount: 1, unit: kavova_lzicka}
+  med: {ingredient: med, amount: 3, unit: lzice}
+  bilek: {ingredient: bilek, amount: 1, unit: ks}
+  moucka: {ingredient: mouckovy_cukr, amount: [14, 17], unit: dkg}
+  citron: {ingredient: citronova_stava, amount: 1, unit: lzicka}
+  potreni: {ingredient: vejce_na_potreni, measure: množství neuvedeno}
 sections:
   - title: Těsto
     ingredients: [maslo, krupice, vejce, hrebicek, anyz, skorice, polohruba, soda, med]

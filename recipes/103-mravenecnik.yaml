@@ -2,21 +2,21 @@ id: mravenecnik
 title: "Mravenečník"
 source: src/PXL_20261206_133515172.MP.jpg
 ingredients:
-  vejce: {"name":"vejce","amount":5,"unit":"ks"}
+  vejce: {"ingredient":"vejce","amount":5,"unit":"ks"}
   cukr1: {"name":"pískový cukr","amount":15,"unit":"dkg"}
-  polohruba: {"name":"polohrubá mouka","amount":15,"unit":"dkg"}
-  vymazani: {"name":"tuk na vymazání plechu","measure":"množství neuvedeno"}
-  vysypani: {"name":"na vysypání plechu","measure":"druh a množství neuvedeny"}
-  mleko: {"name":"mléko","amount":0.5,"unit":"l"}
-  maslo: {"name":"máslo","amount":12,"unit":"dkg"}
-  tuk: {"name":"bílý tuk (Iva)","amount":25,"unit":"dkg"}
-  cukr: {"name":"cukr (druh neuveden)","amount":5,"unit":"dkg"}
-  van_cukr: {"name":"vanilkový cukr","amount":1,"unit":"sáček"}
-  zloutek: {"name":"žloutek","amount":1,"unit":"ks"}
-  rum: {"name":"rum","measure":"na pokapání","optional":true}
-  rybiz: {"name":"rybízová marmeláda","measure":"množství neuvedeno"}
+  polohruba: {"ingredient":"polohruba_mouka","amount":15,"unit":"dkg"}
+  vymazani: {"ingredient":"tuk_na_vymazani","measure":"množství neuvedeno"}
+  vysypani: {"ingredient":"vysypani_plechu","measure":"druh a množství neuvedeny"}
+  mleko: {"ingredient":"mleko","amount":0.5,"unit":"l"}
+  maslo: {"ingredient":"maslo","amount":12,"unit":"dkg"}
+  tuk: {"ingredient":"iva","amount":25,"unit":"dkg"}
+  cukr: {"ingredient":"cukr","amount":5,"unit":"dkg"}
+  van_cukr: {"ingredient":"van_cukr","amount":1,"unit":"sacek"}
+  zloutek: {"ingredient":"zloutek","amount":1,"unit":"ks"}
+  rum: {"ingredient":"rum","measure":"na pokapání","optional":true}
+  rybiz: {"ingredient":"rybizova_marmelada","measure":"množství neuvedeno"}
   ovoce: {"name":"ovoce","measure":"množství neuvedeno","optional":true}
-  cokolada: {"name":"čokoláda (druh neuveden)","measure":"na nastrouhání"}
+  cokolada: {"ingredient":"cokolada","measure":"na nastrouhání"}
 sections:
   - title: "Piškot"
     ingredients: ["vejce","cukr1","polohruba","vymazani","vysypani"]

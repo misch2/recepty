@@ -2,10 +2,10 @@ id: mocca
 title: "Mocca"
 source: src/PXL_20261206_133531088.MP.jpg
 ingredients:
-  hladka: {"name":"hladká mouka","amount":30,"unit":"dkg"}
-  cukr: {"name":"cukr (druh neuveden)","amount":10,"unit":"dkg"}
-  tuk_neurceny: {"name":"tuk (druh neuveden)","amount":20,"unit":"dkg"}
-  zloutek: {"name":"žloutek","amount":2,"unit":"ks"}
+  hladka: {"ingredient":"hladka_mouka","amount":30,"unit":"dkg"}
+  cukr: {"ingredient":"cukr","amount":10,"unit":"dkg"}
+  tuk_neurceny: {"ingredient":"tuk","amount":20,"unit":"dkg"}
+  zloutek: {"ingredient":"zloutek","amount":2,"unit":"ks"}
   zrnka: {"name":"zrnková káva","measure":"trocha"}
 sections:
   - title: "Těsto"

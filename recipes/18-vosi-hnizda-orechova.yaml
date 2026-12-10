@@ -2,12 +2,12 @@ id: vosi-hnizda-orechova
 title: "Vosí hnízda ořechová"
 source: src/PXL_20261206_133534222.MP.jpg
 ingredients:
-  orechy: {"name":"ořechy (druh neuveden)","amount":20,"unit":"dkg"}
-  cukr: {"name":"cukr (druh neuveden)","amount":20,"unit":"dkg"}
-  skorice: {"name":"skořice","measure":"množství neuvedeno"}
-  vejce: {"name":"vejce","amount":1,"unit":"ks"}
-  citron: {"name":"citronová šťáva","measure":"množství neuvedeno"}
-  kolecka: {"name":"linecká kolečka","measure":"spodky podle počtu hnízd"}
+  orechy: {"ingredient":"orechy","amount":20,"unit":"dkg"}
+  cukr: {"ingredient":"cukr","amount":20,"unit":"dkg"}
+  skorice: {"ingredient":"skorice","measure":"množství neuvedeno"}
+  vejce: {"ingredient":"vejce","amount":1,"unit":"ks"}
+  citron: {"ingredient":"citronova_stava","measure":"množství neuvedeno"}
+  kolecka: {"ingredient":"linecka_kolecka","measure":"spodky podle počtu hnízd"}
 sections:
   - title: "Těsto"
     ingredients: ["orechy","cukr","skorice","vejce","citron"]

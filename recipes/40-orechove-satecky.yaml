@@ -2,13 +2,13 @@ id: orechove-satecky
 title: "Ořechové šátečky"
 source: src/PXL_20261206_133559612.MP.jpg
 ingredients:
-  orechy: {"name":"ořechy (druh neuveden)","amount":10,"unit":"dkg"}
-  cukr: {"name":"cukr (druh neuveden)","amount":10,"unit":"dkg"}
-  van_cukr: {"name":"vanilkový cukr","amount":0.5,"unit":"sáček"}
-  vejce: {"name":"vejce","amount":1,"unit":"ks"}
-  zloutek: {"name":"žloutek","amount":1,"unit":"ks"}
-  listove: {"name":"listové těsto","amount":1,"unit":"balení"}
-  bilek: {"name":"bílek","measure":"na potření"}
+  orechy: {"ingredient":"orechy","amount":10,"unit":"dkg"}
+  cukr: {"ingredient":"cukr","amount":10,"unit":"dkg"}
+  van_cukr: {"ingredient":"van_cukr","amount":0.5,"unit":"sacek"}
+  vejce: {"ingredient":"vejce","amount":1,"unit":"ks"}
+  zloutek: {"ingredient":"zloutek","amount":1,"unit":"ks"}
+  listove: {"name":"listové těsto","amount":1,"unit":"baleni"}
+  bilek: {"ingredient":"bilek","measure":"na potření"}
 sections:
   - title: "Nádivka"
     ingredients: ["orechy","cukr","van_cukr","vejce","zloutek"]

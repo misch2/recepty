@@ -2,16 +2,16 @@ id: cokoladove-trojhranky
 title: "Čokoládové trojhránky"
 source: src/PXL_20261206_133534222.MP.jpg
 ingredients:
-  hladka: {"name":"hladká mouka","amount":30,"unit":"dkg"}
-  prasek: {"name":"prášek do pečiva","measure":"špetka"}
-  cukr: {"name":"cukr (druh neuveden)","amount":15,"unit":"dkg"}
-  maslo: {"name":"máslo","amount":15,"unit":"dkg"}
-  zloutek: {"name":"žloutek","amount":3,"unit":"ks"}
-  cokolada: {"name":"čokoláda (druh neuveden)","amount":12,"unit":"dkg"}
-  kura: {"name":"citronová kůra","measure":"množství neuvedeno"}
-  skorice: {"name":"skořice","measure":"množství neuvedeno"}
-  cokolada2: {"name":"čokoláda (druh neuveden)","measure":"na zdobení"}
-  mandle: {"name":"mandle","measure":"na zdobení"}
+  hladka: {"ingredient":"hladka_mouka","amount":30,"unit":"dkg"}
+  prasek: {"ingredient":"prasek_do_peciva","measure":"špetka"}
+  cukr: {"ingredient":"cukr","amount":15,"unit":"dkg"}
+  maslo: {"ingredient":"maslo","amount":15,"unit":"dkg"}
+  zloutek: {"ingredient":"zloutek","amount":3,"unit":"ks"}
+  cokolada: {"ingredient":"cokolada","amount":12,"unit":"dkg"}
+  kura: {"ingredient":"citronova_kura","measure":"množství neuvedeno"}
+  skorice: {"ingredient":"skorice","measure":"množství neuvedeno"}
+  cokolada2: {"ingredient":"cokolada","measure":"na zdobení"}
+  mandle: {"ingredient":"mandle","measure":"na zdobení"}
 sections:
   - title: "Těsto"
     ingredients: ["hladka","prasek","cukr","maslo","zloutek","cokolada","kura","skorice"]

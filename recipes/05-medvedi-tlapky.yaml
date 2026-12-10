@@ -2,15 +2,15 @@ id: medvedi-tlapky
 title: "Medvědí tlapky"
 source: src/PXL_20261206_133521265.MP.jpg
 ingredients:
-  hladka: {"name":"hladká mouka","amount":14,"unit":"dkg"}
-  cukr: {"name":"cukr moučka","amount":12,"unit":"dkg"}
-  orechy: {"name":"ořechy vlašské","amount":8,"unit":"dkg"}
-  maslo: {"name":"máslo","amount":15,"unit":"dkg"}
-  vejce: {"name":"vejce","amount":1,"unit":"ks"}
-  skorice: {"name":"skořice","measure":"množství neuvedeno"}
-  hrebicek: {"name":"hřebíček","measure":"množství neuvedeno"}
-  kura: {"name":"citronová kůra","measure":"množství neuvedeno"}
-  kakao: {"name":"kakao","measure":"množství neuvedeno"}
+  hladka: {"ingredient":"hladka_mouka","amount":14,"unit":"dkg"}
+  cukr: {"ingredient":"cukr_moucka","amount":12,"unit":"dkg"}
+  orechy: {"ingredient":"orechy_vlasske","amount":8,"unit":"dkg"}
+  maslo: {"ingredient":"maslo","amount":15,"unit":"dkg"}
+  vejce: {"ingredient":"vejce","amount":1,"unit":"ks"}
+  skorice: {"ingredient":"skorice","measure":"množství neuvedeno"}
+  hrebicek: {"ingredient":"hrebicek","measure":"množství neuvedeno"}
+  kura: {"ingredient":"citronova_kura","measure":"množství neuvedeno"}
+  kakao: {"ingredient":"kakao","measure":"množství neuvedeno"}
   olej: {"name":"olej ve spreji","measure":"na vystříkání formiček"}
 sections:
   - title: "Těsto"

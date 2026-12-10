@@ -2,22 +2,22 @@ id: iselske-dorticky-babicka
 title: "Išelské dortíčky · nádivka dle babičky"
 source: src/PXL_20261206_133556748.MP.jpg
 ingredients:
-  hladka: {"name":"hladká mouka","amount":21,"unit":"dkg"}
-  kakao: {"name":"kakao","amount":2,"unit":"dkg"}
-  cukr: {"name":"cukr (druh neuveden)","amount":7,"unit":"dkg"}
-  vanilka: {"name":"vanilka","measure":"množství neuvedeno"}
-  kura: {"name":"citronová kůra","measure":"množství neuvedeno"}
-  orechy: {"name":"ořechy (druh neuveden)","amount":4,"unit":"dkg"}
-  skorice: {"name":"skořice","measure":"množství neuvedeno"}
-  maslo: {"name":"máslo","amount":14,"unit":"dkg"}
-  vejce: {"name":"vejce","amount":1,"unit":"ks"}
-  mleko: {"name":"mléko","amount":0.0625,"unit":"l"}
-  cukr2: {"name":"cukr (druh neuveden)","amount":10,"unit":"dkg"}
-  maslo2: {"name":"máslo","amount":20,"unit":"dkg"}
-  kakao2: {"name":"kakao","measure":"množství neuvedeno"}
-  rum: {"name":"rum","measure":"množství neuvedeno"}
-  poleva_coko: {"name":"čokoládová poleva","measure":"množství neuvedeno"}
-  orechy3: {"name":"ořechy (druh neuveden)","measure":"na ozdobu"}
+  hladka: {"ingredient":"hladka_mouka","amount":21,"unit":"dkg"}
+  kakao: {"ingredient":"kakao","amount":2,"unit":"dkg"}
+  cukr: {"ingredient":"cukr","amount":7,"unit":"dkg"}
+  vanilka: {"ingredient":"vanilka","measure":"množství neuvedeno"}
+  kura: {"ingredient":"citronova_kura","measure":"množství neuvedeno"}
+  orechy: {"ingredient":"orechy","amount":4,"unit":"dkg"}
+  skorice: {"ingredient":"skorice","measure":"množství neuvedeno"}
+  maslo: {"ingredient":"maslo","amount":14,"unit":"dkg"}
+  vejce: {"ingredient":"vejce","amount":1,"unit":"ks"}
+  mleko: {"ingredient":"mleko","amount":0.0625,"unit":"l"}
+  cukr2: {"ingredient":"cukr","amount":10,"unit":"dkg"}
+  maslo2: {"ingredient":"maslo","amount":20,"unit":"dkg"}
+  kakao2: {"ingredient":"kakao","measure":"množství neuvedeno"}
+  rum: {"ingredient":"rum","measure":"množství neuvedeno"}
+  poleva_coko: {"ingredient":"cokoladova_poleva","measure":"množství neuvedeno"}
+  orechy3: {"ingredient":"orechy","measure":"na ozdobu"}
 sections:
   - title: "Těsto a pečení"
     ingredients: ["hladka","kakao","cukr","vanilka","kura","orechy","skorice","maslo","vejce"]

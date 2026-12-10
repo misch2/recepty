@@ -2,17 +2,17 @@ id: den-a-noc
 title: "Den a noc"
 source: src/PXL_20261206_133559612.MP.jpg
 ingredients:
-  maslo: {"name":"máslo","amount":20,"unit":"dkg"}
-  cukr: {"name":"cukr (druh neuveden)","amount":20,"unit":"dkg"}
-  zloutek: {"name":"žloutek","amount":8,"unit":"ks"}
-  hladka: {"name":"hladká mouka","amount":20,"unit":"dkg"}
-  prasek: {"name":"prášek do pečiva","measure":"špetka"}
-  vymazani: {"name":"tuk na vymazání plechu","measure":"množství neuvedeno"}
-  vysypani: {"name":"na vysypání plechu","measure":"druh a množství neuvedeny"}
-  bilek: {"name":"bílek","amount":8,"unit":"ks"}
-  cukr2: {"name":"cukr (druh neuveden)","amount":30,"unit":"dkg"}
-  orechy: {"name":"ořechy (druh neuveden)","amount":30,"unit":"dkg"}
-  cokolada: {"name":"čokoláda (druh neuveden)","measure":"na přelití"}
+  maslo: {"ingredient":"maslo","amount":20,"unit":"dkg"}
+  cukr: {"ingredient":"cukr","amount":20,"unit":"dkg"}
+  zloutek: {"ingredient":"zloutek","amount":8,"unit":"ks"}
+  hladka: {"ingredient":"hladka_mouka","amount":20,"unit":"dkg"}
+  prasek: {"ingredient":"prasek_do_peciva","measure":"špetka"}
+  vymazani: {"ingredient":"tuk_na_vymazani","measure":"množství neuvedeno"}
+  vysypani: {"ingredient":"vysypani_plechu","measure":"druh a množství neuvedeny"}
+  bilek: {"ingredient":"bilek","amount":8,"unit":"ks"}
+  cukr2: {"ingredient":"cukr","amount":30,"unit":"dkg"}
+  orechy: {"ingredient":"orechy","amount":30,"unit":"dkg"}
+  cokolada: {"ingredient":"cokolada","measure":"na přelití"}
 sections:
   - title: "Žluté těsto"
     ingredients: ["maslo","cukr","zloutek","hladka","prasek","vymazani","vysypani"]

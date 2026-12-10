@@ -2,10 +2,10 @@ id: vanilkovy-krem
 title: "Vanilkový krém"
 source: src/PXL_20261206_133544841.MP.jpg
 ingredients:
-  maslo: {"name":"máslo","amount":25,"unit":"dkg"}
-  cukr: {"name":"cukr (druh neuveden)","amount":10,"unit":"dkg"}
-  zloutek: {"name":"žloutek","amount":2,"unit":"ks"}
-  van_cukr: {"name":"vanilkový cukr","amount":[1,2],"unit":"sáček"}
+  maslo: {"ingredient":"maslo","amount":25,"unit":"dkg"}
+  cukr: {"ingredient":"cukr","amount":10,"unit":"dkg"}
+  zloutek: {"ingredient":"zloutek","amount":2,"unit":"ks"}
+  van_cukr: {"ingredient":"van_cukr","amount":[1,2],"unit":"sacek"}
   pudink: {"name":"vanilkový pudink (uvařený)","measure":"množství neuvedeno"}
 sections:
   - title: "Krém"

@@ -3,15 +3,15 @@ title: "Čokoládové měsíčky"
 source: src/PXL_20261206_133521265.MP.jpg
 yield: "1 plech"
 ingredients:
-  maslo: {"name":"máslo","amount":14,"unit":"dkg"}
-  cukr: {"name":"cukr moučka","amount":14,"unit":"dkg"}
-  cokolada: {"name":"čokoláda na vaření","amount":14,"unit":"dkg"}
-  zloutek: {"name":"žloutek","amount":4,"unit":"ks"}
-  hladka: {"name":"hladká mouka","amount":14,"unit":"dkg"}
-  bilek: {"name":"bílek","amount":1,"unit":"ks"}
-  cukr2: {"name":"cukr moučka","amount":14,"unit":"dkg"}
-  citron: {"name":"citronová šťáva","amount":1,"unit":"lžíce"}
-  marmelada: {"name":"marmeláda","measure":"na potření"}
+  maslo: {"ingredient":"maslo","amount":14,"unit":"dkg"}
+  cukr: {"ingredient":"cukr_moucka","amount":14,"unit":"dkg"}
+  cokolada: {"ingredient":"cokolada_na_vareni","amount":14,"unit":"dkg"}
+  zloutek: {"ingredient":"zloutek","amount":4,"unit":"ks"}
+  hladka: {"ingredient":"hladka_mouka","amount":14,"unit":"dkg"}
+  bilek: {"ingredient":"bilek","amount":1,"unit":"ks"}
+  cukr2: {"ingredient":"cukr_moucka","amount":14,"unit":"dkg"}
+  citron: {"ingredient":"citronova_stava","amount":1,"unit":"lzice"}
+  marmelada: {"ingredient":"marmelada","measure":"na potření"}
 sections:
   - title: "Těsto a pečení"
     ingredients: ["maslo","cukr","cokolada","zloutek","hladka"]

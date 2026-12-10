@@ -2,19 +2,19 @@ id: pernicky-s-praskem
 title: "Perníčky s práškem do perníku"
 source: src/PXL_20261206_133521265.MP.jpg
 ingredients:
-  hladka: {"name":"hladká mouka","amount":56,"unit":"dkg"}
-  cukr: {"name":"cukr (druh neuveden)","amount":28,"unit":"dkg"}
-  vejce: {"name":"vejce","amount":4,"unit":"ks"}
-  med: {"name":"med","amount":4,"unit":"lžíce"}
-  maslo: {"name":"máslo","amount":10,"unit":"dkg"}
+  hladka: {"ingredient":"hladka_mouka","amount":56,"unit":"dkg"}
+  cukr: {"ingredient":"cukr","amount":28,"unit":"dkg"}
+  vejce: {"ingredient":"vejce","amount":4,"unit":"ks"}
+  med: {"ingredient":"med","amount":4,"unit":"lzice"}
+  maslo: {"ingredient":"maslo","amount":10,"unit":"dkg"}
   koreni: {"name":"anýz, fenykl, hřebíček a skořice","measure":"špetka"}
-  kura: {"name":"citronová kůra","measure":"množství neuvedeno"}
-  prasek_pernik: {"name":"prášek do perníku","amount":1,"unit":"sáček"}
-  kakao: {"name":"kakao","measure":"trocha"}
-  bilek: {"name":"bílek","amount":1,"unit":"ks"}
-  cukr2: {"name":"cukr (druh neuveden)","measure":"množství neuvedeno"}
-  citron: {"name":"citronová šťáva","measure":"množství neuvedeno"}
-  potreni: {"name":"vejce na potření","measure":"množství neuvedeno"}
+  kura: {"ingredient":"citronova_kura","measure":"množství neuvedeno"}
+  prasek_pernik: {"name":"prášek do perníku","amount":1,"unit":"sacek"}
+  kakao: {"ingredient":"kakao","measure":"trocha"}
+  bilek: {"ingredient":"bilek","amount":1,"unit":"ks"}
+  cukr2: {"ingredient":"cukr","measure":"množství neuvedeno"}
+  citron: {"ingredient":"citronova_stava","measure":"množství neuvedeno"}
+  potreni: {"ingredient":"vejce_na_potreni","measure":"množství neuvedeno"}
 sections:
   - title: "Těsto"
     ingredients: ["hladka","cukr","vejce","med","maslo","koreni","kura","prasek_pernik","kakao"]

@@ -2,16 +2,16 @@ id: parizske-bomby
 title: "Pařížské bomby"
 source: src/PXL_20261206_133548391.MP.jpg
 ingredients:
-  tuk: {"name":"bílý tuk (Iva)","amount":25,"unit":"dkg"}
-  cukr: {"name":"cukr (druh neuveden)","amount":10,"unit":"dkg"}
+  tuk: {"ingredient":"iva","amount":25,"unit":"dkg"}
+  cukr: {"ingredient":"cukr","amount":10,"unit":"dkg"}
   vejce: {"name":"vejce (menší)","amount":3,"unit":"ks"}
-  cokolada: {"name":"čokoláda (druh neuveden)","amount":3.5,"unit":"žebírka"}
-  rum: {"name":"rum","measure":"trocha"}
+  cokolada: {"ingredient":"cokolada","amount":3.5,"unit":"zebirko"}
+  rum: {"ingredient":"rum","measure":"trocha"}
   pomeranc: {"name":"pomerančová kůra","measure":"množství neuvedeno"}
-  orechy: {"name":"ořechy (druh neuveden)","measure":"sekané, množství neuvedeno"}
-  cukr2: {"name":"cukr (druh neuveden)","measure":"na obalení"}
-  poleva_coko: {"name":"čokoládová poleva","measure":"na obalení"}
-  mandle: {"name":"mandle","measure":"pražené, na posypání"}
+  orechy: {"ingredient":"orechy","measure":"sekané, množství neuvedeno"}
+  cukr2: {"ingredient":"cukr","measure":"na obalení"}
+  poleva_coko: {"ingredient":"cokoladova_poleva","measure":"na obalení"}
+  mandle: {"ingredient":"mandle","measure":"pražené, na posypání"}
 sections:
   - title: "Hmota"
     ingredients: ["tuk","cukr","vejce","cokolada","rum","pomeranc","orechy"]

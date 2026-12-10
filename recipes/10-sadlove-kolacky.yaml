@@ -2,12 +2,12 @@ id: sadlove-kolacky
 title: "Sádlové koláčky"
 source: src/PXL_20261206_133526302.MP.jpg
 ingredients:
-  hladka: {"name":"hladká mouka","amount":18,"unit":"dkg"}
-  coko_nebo_kakao: {"options":[{"name":"čokoláda na vaření","amount":2,"unit":"tabulky","label":"2 tabulky čokolády"},{"name":"kakao","measure":"množství neuvedeno","label":"kakao (množství neuvedeno)"}]}
-  orechy: {"name":"ořechy (druh neuveden)","amount":5,"unit":"dkg"}
-  cukr: {"name":"cukr (druh neuveden)","amount":18,"unit":"dkg"}
+  hladka: {"ingredient":"hladka_mouka","amount":18,"unit":"dkg"}
+  coko_nebo_kakao: {"options":[{"ingredient":"cokolada_na_vareni","amount":2,"unit":"tabulka","label":"2 tabulky čokolády"},{"ingredient":"kakao","measure":"množství neuvedeno","label":"kakao (množství neuvedeno)"}]}
+  orechy: {"ingredient":"orechy","amount":5,"unit":"dkg"}
+  cukr: {"ingredient":"cukr","amount":18,"unit":"dkg"}
   sadlo: {"name":"sádlo","amount":15,"unit":"dkg"}
-  marmelada: {"name":"marmeláda","measure":"na naplnění důlků"}
+  marmelada: {"ingredient":"marmelada","measure":"na naplnění důlků"}
 sections:
   - title: "Těsto"
     ingredients: ["hladka","coko_nebo_kakao","orechy","cukr","sadlo"]

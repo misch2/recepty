@@ -2,11 +2,11 @@ id: placicky-z-bilku
 title: "Placičky z bílků"
 source: src/PXL_20261206_133526302.MP.jpg
 ingredients:
-  bilek: {"name":"bílek","amount":5,"unit":"ks"}
-  cukr: {"name":"cukr (druh neuveden)","amount":17,"unit":"dkg"}
-  hruba: {"name":"hrubá mouka","amount":5,"unit":"dkg"}
-  maslo: {"name":"máslo","amount":3.5,"unit":"dkg"}
-  orechy: {"name":"ořechy (druh neuveden)","amount":10,"unit":"dkg"}
+  bilek: {"ingredient":"bilek","amount":5,"unit":"ks"}
+  cukr: {"ingredient":"cukr","amount":17,"unit":"dkg"}
+  hruba: {"ingredient":"hruba_mouka","amount":5,"unit":"dkg"}
+  maslo: {"ingredient":"maslo","amount":3.5,"unit":"dkg"}
+  orechy: {"ingredient":"orechy","amount":10,"unit":"dkg"}
   napln: {"name":"nádivka","measure":"druh a množství neuvedeny"}
 sections:
   - title: "Placičky"

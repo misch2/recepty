@@ -2,11 +2,11 @@ id: kokosove-koule
 title: "Kokosové koule"
 source: src/PXL_20261206_133559612.MP.jpg
 ingredients:
-  cukr: {"name":"cukr (druh neuveden)","amount":0.25,"unit":"kg"}
-  maslo: {"name":"máslo","amount":12,"unit":"dkg"}
-  kokos: {"name":"kokos","amount":12,"unit":"dkg"}
-  kakao: {"name":"kakao","amount":2,"unit":"lžíce"}
-  kokos2: {"name":"kokos","measure":"na obalení"}
+  cukr: {"ingredient":"cukr","amount":0.25,"unit":"kg"}
+  maslo: {"ingredient":"maslo","amount":12,"unit":"dkg"}
+  kokos: {"ingredient":"kokos","amount":12,"unit":"dkg"}
+  kakao: {"ingredient":"kakao","amount":2,"unit":"lzice"}
+  kokos2: {"ingredient":"kokos","measure":"na obalení"}
 sections:
   - title: "Hmota"
     ingredients: ["cukr","maslo","kokos","kakao"]

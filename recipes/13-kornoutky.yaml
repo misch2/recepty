@@ -2,10 +2,10 @@ id: kornoutky
 title: "Kornoutky"
 source: src/PXL_20261206_133531088.MP.jpg
 ingredients:
-  vejce: {"name":"vejce","amount":2,"unit":"ks"}
-  cukr: {"name":"cukr (druh neuveden)","amount":120,"unit":"g"}
-  hladka: {"name":"hladká mouka","amount":60,"unit":"g"}
-  maslo: {"name":"máslo","measure":"na potření papíru"}
+  vejce: {"ingredient":"vejce","amount":2,"unit":"ks"}
+  cukr: {"ingredient":"cukr","amount":120,"unit":"g"}
+  hladka: {"ingredient":"hladka_mouka","amount":60,"unit":"g"}
+  maslo: {"ingredient":"maslo","measure":"na potření papíru"}
   krem: {"name":"krém","measure":"druh a množství neuvedeny"}
 sections:
   - title: "Těsto"

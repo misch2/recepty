@@ -1,0 +1,62 @@
+units:
+  g: {}
+  dkg: {convert: [g, 10]}
+  kg: {convert: [g, 1000]}
+  ml: {}
+  l: {convert: [ml, 1000]}
+  ks: {}
+  baleni: {label: balení}
+  sacek:
+    forms: {0: sáčků, 1: sáček, 2: sáčky, 5: sáčků, decimal: sáčku}
+  lzice:
+    forms: {0: lžic, 1: lžíce, 2: lžíce, 5: lžic, decimal: lžíce}
+  lzicka:
+    forms: {0: lžiček, 1: lžička, 2: lžičky, 5: lžiček, decimal: lžičky}
+  kavova_lzicka:
+    forms: {0: káv. lžiček, 1: káv. lžička, 2: káv. lžičky, 5: káv. lžiček, decimal: káv. lžičky}
+  tabulka:
+    forms: {0: tabulek, 1: tabulka, 2: tabulky, 5: tabulek, decimal: tabulky}
+  zebirko:
+    forms: {0: žebírek, 1: žebírko, 2: žebírka, 5: žebírek, decimal: žebírka}
+
+ingredients:
+  bilek: bílek
+  citronova_kura: citronová kůra
+  citronova_stava: citronová šťáva
+  cokolada: čokoláda (druh neuveden)
+  cokolada_na_vareni: čokoláda na vaření
+  cokoladova_poleva: čokoládová poleva
+  cukr: cukr (druh neuveden)
+  cukr_krupice: cukr krupice
+  cukr_moucka: cukr moučka
+  hladka_mouka: hladká mouka
+  hrebicek: hřebíček
+  hruba_mouka: hrubá mouka
+  iva: bílý tuk (Iva)
+  kakao: kakao
+  kokos: kokos
+  linecka_kolecka: linecká kolečka
+  mandle: mandle
+  marmelada: marmeláda
+  maslo: máslo
+  med: med
+  mleko: mléko
+  mouckovy_cukr: moučkový cukr
+  orechy: ořechy (druh neuveden)
+  orechy_vlasske: ořechy vlašské
+  piskoty: dětské piškoty
+  polohruba_mouka: polohrubá mouka
+  prasek_do_peciva: prášek do pečiva
+  rum: rum
+  rybizova_marmelada: rybízová marmeláda
+  skorice: skořice
+  skrob: bramborový škrob
+  slazene_kondenzovane_mleko: slazené kondenzované mléko
+  tuk: tuk (druh neuveden)
+  tuk_na_vymazani: tuk na vymazání plechu
+  van_cukr: vanilkový cukr
+  vanilka: vanilka
+  vejce: vejce
+  vejce_na_potreni: vejce na potření
+  vysypani_plechu: na vysypání plechu
+  zloutek: žloutek

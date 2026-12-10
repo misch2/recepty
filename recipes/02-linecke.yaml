@@ -2,15 +2,15 @@ id: linecke
 title: Linecké ✅
 source: src/PXL_20261206_133515172.MP.jpg
 ingredients:
-  hladka: { name: hladká mouka, amount: 30, unit: dkg }
-  maslo: { name: máslo, amount: 20, unit: dkg }
-  cukr: { name: cukr krupice, amount: 10, unit: dkg }
-  vanilka: { name: vanilkový cukr, amount: 1, unit: sáček }
+  hladka: { ingredient: hladka_mouka, amount: 30, unit: dkg }
+  maslo: { ingredient: maslo, amount: 20, unit: dkg }
+  cukr: { ingredient: cukr_krupice, amount: 10, unit: dkg }
+  vanilka: { ingredient: van_cukr, amount: 1, unit: sacek }
   vejce:
     options:
-      - { name: vejce, amount: 2, unit: ks, label: 2 celá vejce }
-      - { name: žloutek, amount: 4, unit: ks, label: 4 žloutky (původní recept) }
-  kakao: { name: kakao, measure: pár lžiček dle chuti, optional: true }
+      - { ingredient: vejce, amount: 2, unit: ks, label: 2 celá vejce }
+      - { ingredient: zloutek, amount: 4, unit: ks, label: 4 žloutky (původní recept) }
+  kakao: { ingredient: kakao, measure: pár lžiček dle chuti, optional: true }
 sections:
   - title: Těsto a pečení
     ingredients: [hladka, maslo, cukr, vanilka, vejce, kakao]

@@ -2,12 +2,12 @@ id: kakaove-koule
 title: "Kakaové koule"
 source: src/PXL_20261206_133559612.MP.jpg
 ingredients:
-  orechy: {"name":"ořechy (druh neuveden)","amount":30,"unit":"dkg"}
-  cukr: {"name":"cukr (druh neuveden)","amount":30,"unit":"dkg"}
-  maslo: {"name":"máslo","amount":8,"unit":"dkg"}
-  rum: {"name":"rum","amount":2,"unit":"lžíce"}
-  citron: {"name":"citronová šťáva","amount":1,"unit":"lžíce"}
-  kakao: {"name":"kakao","measure":"na obalení"}
+  orechy: {"ingredient":"orechy","amount":30,"unit":"dkg"}
+  cukr: {"ingredient":"cukr","amount":30,"unit":"dkg"}
+  maslo: {"ingredient":"maslo","amount":8,"unit":"dkg"}
+  rum: {"ingredient":"rum","amount":2,"unit":"lzice"}
+  citron: {"ingredient":"citronova_stava","amount":1,"unit":"lzice"}
+  kakao: {"ingredient":"kakao","measure":"na obalení"}
 sections:
   - title: "Hmota"
     ingredients: ["orechy","cukr","maslo","rum","citron"]

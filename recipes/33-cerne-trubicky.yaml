@@ -3,13 +3,13 @@ title: "Černé trubičky"
 source: src/PXL_20261206_133556748.MP.jpg
 yield: "asi 90 kusů"
 ingredients:
-  hladka: {"name":"hladká mouka","amount":35,"unit":"dkg"}
-  cukr: {"name":"cukr (druh neuveden)","amount":15,"unit":"dkg"}
-  maslo: {"name":"máslo","amount":18,"unit":"dkg"}
-  orechy: {"name":"ořechy (druh neuveden)","amount":7,"unit":"dkg"}
-  vejce: {"name":"vejce","amount":1,"unit":"ks"}
-  zloutek: {"name":"žloutek","amount":1,"unit":"ks"}
-  kakao: {"name":"kakao","amount":1,"unit":"lžíce"}
+  hladka: {"ingredient":"hladka_mouka","amount":35,"unit":"dkg"}
+  cukr: {"ingredient":"cukr","amount":15,"unit":"dkg"}
+  maslo: {"ingredient":"maslo","amount":18,"unit":"dkg"}
+  orechy: {"ingredient":"orechy","amount":7,"unit":"dkg"}
+  vejce: {"ingredient":"vejce","amount":1,"unit":"ks"}
+  zloutek: {"ingredient":"zloutek","amount":1,"unit":"ks"}
+  kakao: {"ingredient":"kakao","amount":1,"unit":"lzice"}
   bilkova: {"name":"bílková poleva","measure":"zbylá z perníčků, podle množství","optional":true}
 sections:
   - title: "Těsto a pečení"

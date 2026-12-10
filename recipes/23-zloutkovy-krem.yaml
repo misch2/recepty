@@ -2,12 +2,12 @@ id: zloutkovy-krem
 title: "Žloutkový krém"
 source: src/PXL_20261206_133544841.MP.jpg
 ingredients:
-  mleko: {"name":"mléko","amount":0.25,"unit":"l"}
-  hruba: {"name":"hrubá mouka","amount":4,"unit":"dkg"}
-  maslo: {"name":"máslo","amount":15,"unit":"dkg"}
-  zloutek: {"name":"žloutek","amount":1,"unit":"ks"}
-  cukr: {"name":"cukr (druh neuveden)","amount":10,"unit":"dkg"}
-  rum: {"name":"rum","measure":"množství neuvedeno"}
+  mleko: {"ingredient":"mleko","amount":0.25,"unit":"l"}
+  hruba: {"ingredient":"hruba_mouka","amount":4,"unit":"dkg"}
+  maslo: {"ingredient":"maslo","amount":15,"unit":"dkg"}
+  zloutek: {"ingredient":"zloutek","amount":1,"unit":"ks"}
+  cukr: {"ingredient":"cukr","amount":10,"unit":"dkg"}
+  rum: {"ingredient":"rum","measure":"množství neuvedeno"}
 sections:
   - title: "Vařený základ"
     ingredients: ["mleko","hruba"]

@@ -2,18 +2,18 @@ id: vosi-hnizda-kakaova-napln-1
 title: "Vosí hnízda kakaová · náplň č. 1"
 source: src/PXL_20261206_133534222.MP.jpg
 ingredients:
-  piskoty: {"name":"dětské piškoty","amount":25,"unit":"dkg"}
-  maslo: {"name":"máslo","amount":14,"unit":"dkg"}
-  cukr: {"name":"cukr (druh neuveden)","amount":24,"unit":"dkg"}
-  kakao: {"name":"kakao","amount":3,"unit":"dkg"}
-  salko: {"name":"slazené kondenzované mléko","amount":4,"unit":"lžíce"}
-  rum: {"name":"rum","amount":2,"unit":"lžíce"}
-  ocukr: {"name":"cukr (druh neuveden)","measure":"na obalení"}
-  vejce: {"name":"vejce","amount":2,"unit":"ks"}
-  maslo2: {"name":"máslo","amount":15,"unit":"dkg"}
-  cukr2: {"name":"cukr (druh neuveden)","amount":14,"unit":"dkg"}
-  rum2: {"name":"rum","amount":4,"unit":"lžíce"}
-  kolecka: {"name":"linecká kolečka","measure":"podle počtu hnízd"}
+  piskoty: {"ingredient":"piskoty","amount":25,"unit":"dkg"}
+  maslo: {"ingredient":"maslo","amount":14,"unit":"dkg"}
+  cukr: {"ingredient":"cukr","amount":24,"unit":"dkg"}
+  kakao: {"ingredient":"kakao","amount":3,"unit":"dkg"}
+  salko: {"ingredient":"slazene_kondenzovane_mleko","amount":4,"unit":"lzice"}
+  rum: {"ingredient":"rum","amount":2,"unit":"lzice"}
+  ocukr: {"ingredient":"cukr","measure":"na obalení"}
+  vejce: {"ingredient":"vejce","amount":2,"unit":"ks"}
+  maslo2: {"ingredient":"maslo","amount":15,"unit":"dkg"}
+  cukr2: {"ingredient":"cukr","amount":14,"unit":"dkg"}
+  rum2: {"ingredient":"rum","amount":4,"unit":"lzice"}
+  kolecka: {"ingredient":"linecka_kolecka","measure":"podle počtu hnízd"}
 sections:
   - title: "Těsto a tvarování"
     ingredients: ["piskoty","maslo","cukr","kakao","salko","rum","ocukr"]

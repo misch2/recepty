@@ -2,11 +2,11 @@ id: poleva-dle-babicky
 title: "Poleva dle babičky"
 source: src/PXL_20261206_133548391.MP.jpg
 ingredients:
-  tuk_neurceny: {"name":"tuk (druh neuveden)","amount":5,"unit":"dkg"}
-  cukr: {"name":"cukr (druh neuveden)","amount":5,"unit":"dkg"}
-  kakao: {"name":"kakao","amount":1,"unit":"lžíce"}
-  mleko: {"name":"mléko","amount":1,"unit":"lžíce"}
-  skrob: {"name":"bramborový škrob","amount":1,"unit":"lžíce"}
+  tuk_neurceny: {"ingredient":"tuk","amount":5,"unit":"dkg"}
+  cukr: {"ingredient":"cukr","amount":5,"unit":"dkg"}
+  kakao: {"ingredient":"kakao","amount":1,"unit":"lzice"}
+  mleko: {"ingredient":"mleko","amount":1,"unit":"lzice"}
+  skrob: {"ingredient":"skrob","amount":1,"unit":"lzice"}
 sections:
   - title: "Poleva"
     ingredients: ["tuk_neurceny","cukr","kakao","mleko","skrob"]

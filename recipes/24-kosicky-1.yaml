@@ -2,12 +2,12 @@ id: kosicky-1
 title: "Košíčky 1"
 source: src/PXL_20261206_133544841.MP.jpg
 ingredients:
-  hladka: {"name":"hladká mouka","amount":42,"unit":"dkg"}
-  maslo: {"name":"máslo","amount":25,"unit":"dkg"}
-  cukr: {"name":"cukr (druh neuveden)","amount":14,"unit":"dkg"}
-  zloutek: {"name":"žloutek","amount":2,"unit":"ks"}
-  kura: {"name":"citronová kůra","measure":"množství neuvedeno"}
-  citron: {"name":"citronová šťáva","measure":"množství neuvedeno"}
+  hladka: {"ingredient":"hladka_mouka","amount":42,"unit":"dkg"}
+  maslo: {"ingredient":"maslo","amount":25,"unit":"dkg"}
+  cukr: {"ingredient":"cukr","amount":14,"unit":"dkg"}
+  zloutek: {"ingredient":"zloutek","amount":2,"unit":"ks"}
+  kura: {"ingredient":"citronova_kura","measure":"množství neuvedeno"}
+  citron: {"ingredient":"citronova_stava","measure":"množství neuvedeno"}
 sections:
   - title: "Těsto"
     ingredients: ["hladka","maslo","cukr","zloutek","kura","citron"]

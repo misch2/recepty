@@ -2,11 +2,11 @@ id: kavova-nadivka
 title: "Kávová nádivka"
 source: src/PXL_20261206_133531088.MP.jpg
 ingredients:
-  zloutek: {"name":"žloutek","amount":4,"unit":"ks"}
-  cukr: {"name":"cukr (druh neuveden)","amount":12,"unit":"dkg"}
-  hladka: {"name":"hladká mouka","amount":1,"unit":"káv. lžička"}
+  zloutek: {"ingredient":"zloutek","amount":4,"unit":"ks"}
+  cukr: {"ingredient":"cukr","amount":12,"unit":"dkg"}
+  hladka: {"ingredient":"hladka_mouka","amount":1,"unit":"kavova_lzicka"}
   kava: {"name":"černá káva","amount":0.125,"unit":"l"}
-  maslo: {"name":"máslo","amount":15,"unit":"dkg"}
+  maslo: {"ingredient":"maslo","amount":15,"unit":"dkg"}
 sections:
   - title: "Kávový základ"
     ingredients: ["zloutek","cukr","hladka","kava"]

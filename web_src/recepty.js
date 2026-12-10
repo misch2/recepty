@@ -1,6 +1,7 @@
 "use strict";
 
-const recipes = JSON.parse(document.querySelector("#recipe-data").textContent);
+const { recipes, units: unitData } = JSON.parse(document.querySelector("#recipe-data").textContent);
+const units = new Map(Object.entries(unitData));
 const screens = {
   recipes: document.querySelector("#recipes-screen"),
   shop: document.querySelector("#shop-screen"),
@@ -16,12 +17,8 @@ const yieldText = document.querySelector("#yield-text");
 const modeStorageKey = "vanocni-receptar:v1:recipe-mode";
 let recipeMode = storedRecipeMode();
 let editingYield;
-const formatter = new Intl.NumberFormat("cs-CZ", { maximumFractionDigits: 4 });
-const conversions = {
-  dkg: ["g", 10],
-  kg: ["g", 1000],
-  l: ["ml", 1000],
-};
+const maximumFractionDigits = 4;
+const formatter = new Intl.NumberFormat("cs-CZ", { maximumFractionDigits });
 
 function showScreen(screen) {
   for (const [name, element] of Object.entries(screens)) element.hidden = name !== screen;
@@ -109,7 +106,7 @@ function shoppingTotals(selected) {
         continue;
       }
 
-      const [unit, factor] = conversions[item.unit] || [item.unit, 1];
+      const [unit, factor] = units.get(item.unit)?.convert ?? [item.unit, 1];
       const scale = recipe.batches * factor;
       const [lower, upper = lower] = [].concat(item.amount);
       if (item.optional) {
@@ -133,15 +130,18 @@ function shoppingTotals(selected) {
 }
 
 function formatTotal({ unit, min, max }) {
-  const plural = {
-    "sáček": ["sáček", "sáčky", "sáčků", "sáčku"],
-    "lžíce": ["lžíce", "lžíce", "lžic", "lžíce"],
-    "lžička": ["lžička", "lžičky", "lžiček", "lžičky"],
-    "káv. lžička": ["káv. lžička", "káv. lžičky", "káv. lžiček", "káv. lžičky"],
-  };
-  const form = max === 1 ? 0 : !Number.isInteger(max) ? 3 : max < 5 ? 1 : 2;
-  const quantity = min === max ? formatter.format(max) : formatter.format(min) + "–" + formatter.format(max);
-  return quantity + " " + (plural[unit]?.[form] || unit);
+  const scale = 10 ** maximumFractionDigits;
+  const amount = Math.round(max * scale) / scale;
+  const lower = formatter.format(Math.round(min * scale) / scale);
+  const upper = formatter.format(amount);
+  const quantity = lower === upper ? upper : lower + "–" + upper;
+  const definition = units.get(unit);
+  if (!definition) return quantity + " " + unit;
+
+  const label = Number.isInteger(amount)
+    ? definition.whole.find(([minimum]) => amount >= minimum)?.[1] ?? definition.label
+    : definition.decimal;
+  return quantity + " " + label;
 }
 
 function element(tag, content, className) {

@@ -2,11 +2,11 @@ id: kosicky-2
 title: "Košíčky 2"
 source: src/PXL_20261206_133544841.MP.jpg
 ingredients:
-  maslo: {"name":"máslo","amount":20,"unit":"dkg"}
-  hladka: {"name":"hladká mouka","amount":20,"unit":"dkg"}
-  vejce: {"name":"vejce","amount":1,"unit":"ks"}
-  cukr: {"name":"cukr (druh neuveden)","amount":7,"unit":"dkg"}
-  orechy: {"name":"ořechy (druh neuveden)","measure":"hrst mletých"}
+  maslo: {"ingredient":"maslo","amount":20,"unit":"dkg"}
+  hladka: {"ingredient":"hladka_mouka","amount":20,"unit":"dkg"}
+  vejce: {"ingredient":"vejce","amount":1,"unit":"ks"}
+  cukr: {"ingredient":"cukr","amount":7,"unit":"dkg"}
+  orechy: {"ingredient":"orechy","measure":"hrst mletých"}
 sections:
   - title: "Těsto"
     ingredients: ["maslo","hladka","vejce","cukr","orechy"]
