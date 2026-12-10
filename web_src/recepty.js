@@ -16,11 +16,8 @@ const results = document.querySelector("#shopping-results");
 const selectedCount = document.querySelector("#selected-count");
 const copyShop = document.querySelector("#copy-shop");
 const printShop = document.querySelector("#print-shop");
-const yieldDialog = document.querySelector("#yield-dialog");
-const yieldText = document.querySelector("#yield-text");
 const modeStorageKey = "vanocni-receptar:v1:recipe-mode";
 let recipeMode = storedRecipeMode();
-let editingYield;
 const maximumFractionDigits = 4;
 const formatter = new Intl.NumberFormat("cs-CZ", { maximumFractionDigits });
 
@@ -37,26 +34,6 @@ function showRecipe(key) {
   recipeButtons.forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.target === key));
   });
-}
-
-function yieldStorageKey(button) {
-  return "vanocni-receptar:v1:yield:" + button.closest("article").id;
-}
-
-function storedYield(button) {
-  try {
-    return localStorage.getItem(yieldStorageKey(button)) || "";
-  } catch {
-    return "";
-  }
-}
-
-function displayYield(button, override) {
-  const value = override || button.dataset.sourceYield;
-  const line = button.previousElementSibling;
-  line.querySelector("span").textContent = value;
-  line.hidden = !value;
-  button.textContent = value ? "Upravit výtěžnost" : "Doplnit výtěžnost";
 }
 
 function storedRecipeMode() {
@@ -325,21 +302,6 @@ recipeSearch.addEventListener("input", () => {
       || !recipeButtons.slice(reviewBoundary).some((button) => !button.hidden);
   }
 });
-document.querySelector("#cancel-yield").addEventListener("click", () => yieldDialog.close());
-document.querySelector("#yield-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const value = yieldText.value.trim();
-  try {
-    const key = yieldStorageKey(editingYield);
-    if (value) localStorage.setItem(key, value);
-    else localStorage.removeItem(key);
-    announce("Výtěžnost uložena");
-  } catch {
-    announce("Výtěžnost platí do zavření stránky");
-  }
-  displayYield(editingYield, value);
-  yieldDialog.close();
-});
 for (const recipe of document.querySelectorAll(".recipe-sheet")) {
   if (!recipe.hidden) showMode(recipe, recipeMode);
   for (const button of recipe.querySelectorAll("[data-mode]")) {
@@ -353,13 +315,6 @@ for (const recipe of document.querySelectorAll(".recipe-sheet")) {
       }
     });
   }
-  const edit = recipe.querySelector(".edit-yield");
-  displayYield(edit, storedYield(edit));
-  edit.addEventListener("click", () => {
-    editingYield = edit;
-    yieldText.value = edit.previousElementSibling.querySelector("span").textContent;
-    yieldDialog.showModal();
-  });
   recipe.querySelector(".add-recipe").addEventListener("click", () => {
     const row = plannerRows.find((candidate) => "recipe-" + candidate.dataset.recipe === recipe.id);
     row.querySelector(".include").checked = true;
@@ -367,7 +322,7 @@ for (const recipe of document.querySelectorAll(".recipe-sheet")) {
     announce("Přidáno do nákupního seznamu");
   });
   recipe.querySelector(".copy-recipe").addEventListener("click", () => {
-    copyParts(Array.from(recipe.querySelectorAll("h1, .recipe-yield:not([hidden]), .recipe-view:not([hidden]), .recipe-notes")));
+    copyParts(Array.from(recipe.querySelectorAll("h1, .recipe-yield, .recipe-view:not([hidden]), .recipe-notes")));
   });
   recipe.querySelector(".print-recipe").addEventListener("click", () => window.print());
 }

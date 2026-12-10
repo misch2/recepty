@@ -172,8 +172,11 @@ def recipe_article(recipe, index, units):
     classic = "".join(classic_section(section, ingredients, units) for section in sections)
     tables = "".join(trn_section(section, ingredients, earlier_results, units) for section in sections)
     notes = "".join(f"<li>{h(note)}</li>" for note in recipe["notes"])
-    yield_text = recipe.get("yield") or ""
-    yield_visibility = "" if yield_text else " hidden"
+    yield_text = recipe.get("yield")
+    yield_block = (
+        f'\n        <p class="recipe-yield"><strong>Výtěžnost na dávku</strong> {h(yield_text)}</p>'
+        if yield_text else ""
+    )
     notes_block = f'<section class="recipe-notes"><h2>Poznámky k předloze</h2><ul>{notes}</ul></section>' if notes else ""
     visibility = " hidden" if index else ""
     return f'''
@@ -185,11 +188,7 @@ def recipe_article(recipe, index, units):
             <button type="button" class="button secondary copy-recipe">Kopírovat</button>
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
-        </header>
-        <div class="yield-row">
-          <p class="recipe-yield"{yield_visibility}><strong>Výtěžnost na dávku</strong> <span>{h(yield_text)}</span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="{h(yield_text)}">{'Upravit výtěžnost' if yield_text else 'Doplnit výtěžnost'}</button>
-        </div>
+        </header>{yield_block}
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>

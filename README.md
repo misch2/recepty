@@ -4,7 +4,7 @@ Otevři `recepty.html` v prohlížeči. Soubor funguje offline a tiskne právě 
 
 V nákupním seznamu zaškrtni recepty, zvol počet dávek a případně variantu suroviny. Výchozí varianta lineckého jsou dvě celá vejce. Celá vejce, bílky a žloutky se uvádějí samostatně. Stejné suroviny se sčítají ve stejné jednotce, i když recepty používají různé tvary jako „sáček“ a „sáčky“. Vážené suroviny se přepočítávají na gramy a litry na mililitry. Orientační množství se vypisují slovně.
 
-V kartě receptu můžeš doplnit výtěžnost na jednu dávku, například „30 kousků“ nebo „asi 2 plechy“. Údaj se uloží pro tento prohlížeč a zobrazí se také při tisku a kopírování. Chceš-li jej přenést i do dalších kopií receptáře, doplň do příslušného YAML volitelný řádek `yield: "30 kousků"` a sestav HTML.
+Výtěžnost na dávku se zobrazuje v kartě receptu, při tisku i při kopírování, pokud je v YAML uvedená jako `yield: "30 kousků"`.
 
 ## Publikování na GitHub Pages
 

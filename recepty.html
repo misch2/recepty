@@ -63,8 +63,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 38px 32px 64px; }
 .recipe-layout { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 26px; align-items: start; }
 .recipe-picker { position: sticky; top: 16px; border-top: 1px solid var(--line); padding-top: 16px; }
 .recipe-picker h2 { margin: 0 10px 12px; }
-#recipe-search, #yield-text { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); }
-#recipe-search { margin-bottom: 8px; }
+#recipe-search { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); margin-bottom: 8px; }
 #no-recipe-match { font-size: .88rem; color: var(--muted); }
 .recipe-list { max-height: 62vh; overflow-y: auto; }
 .recipe-separator { padding: 3px 12px; color: var(--muted); }
@@ -84,9 +83,8 @@ main { max-width: 1280px; margin: 0 auto; padding: 38px 32px 64px; }
 .recipe-sheet, .shop-panel { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: clamp(22px, 3vw, 38px); }
 .recipe-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
 .recipe-actions, .shop-actions { display: flex; flex-wrap: wrap; gap: 7px; }
-.yield-row { display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; margin-top: 9px; font-size: .9rem; }
+.recipe-yield { margin: 9px 0 0; font-size: .9rem; }
 .recipe-yield strong { margin-right: 5px; color: var(--evergreen); }
-.edit-yield { padding: 0; color: var(--accent-dark); background: transparent; border: 0; text-decoration: underline; text-underline-offset: 3px; }
 .button { border: 1px solid transparent; border-radius: 6px; padding: 7px 12px; line-height: 1.35; font-size: .86rem; font-weight: 650; }
 .button.primary { color: white; background: var(--accent); border-color: var(--accent); }
 .button.primary:hover:not(:disabled) { background: var(--accent-dark); }
@@ -146,8 +144,7 @@ dialog { width: min(540px, calc(100% - 32px)); padding: 22px; border: 1px solid 
 dialog::backdrop { background: #2b252279; }
 dialog label { display: block; margin-bottom: 8px; }
 #copy-text { width: 100%; margin-bottom: 8px; resize: vertical; }
-#copy-dialog form, .dialog-actions { display: flex; justify-content: flex-end; gap: 7px; }
-#yield-form p { margin: 8px 0 12px; color: var(--muted); font-size: .88rem; }
+#copy-dialog form { display: flex; justify-content: flex-end; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
 @media (max-width: 960px) {
@@ -187,8 +184,7 @@ dialog label { display: block; margin-bottom: 8px; }
   h1 { font-size: 24pt; letter-spacing: normal; }
   h2, h3 { break-after: avoid; }
   .recipe-heading { margin-bottom: 10pt; }
-  .yield-row { margin: -4pt 0 8pt; }
-  .yield-row:has(.recipe-yield[hidden]) { display: none; }
+  .recipe-yield { margin: -4pt 0 8pt; }
   .recipe-section { grid-template-columns: 39% minmax(0, 1fr); gap: 2pt 12pt; }
   .recipe-section h3 { margin-bottom: 5pt; }
   .recipe-section + .recipe-section, .trn-section + .trn-section { margin-top: 9pt; padding-top: 6pt; }
@@ -277,10 +273,6 @@ dialog label { display: block; margin-bottom: 8px; }
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -315,10 +307,7 @@ možno přidat kakao
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield"><strong>Výtěžnost na dávku</strong> <span>4 plechy</span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="4 plechy">Upravit výtěžnost</button>
-        </div>
+        <p class="recipe-yield"><strong>Výtěžnost na dávku</strong> 4 plechy</p>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -344,10 +333,6 @@ možno přidat kakao
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -373,10 +358,7 @@ možno přidat kakao
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield"><strong>Výtěžnost na dávku</strong> <span>1 plech</span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="1 plech">Upravit výtěžnost</button>
-        </div>
+        <p class="recipe-yield"><strong>Výtěžnost na dávku</strong> 1 plech</p>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -404,10 +386,6 @@ Poleva: 1 bílek, 14 dkg cukru přesátého, 1 lžíce citronové šťávy. Pole
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -433,10 +411,6 @@ Poleva: 1 bílek, 14 dkg cukru přesátého, 1 lžíce citronové šťávy. Pole
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -493,10 +467,6 @@ raději až IHNED po upečení. Další text je přeškrtnutý.]
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -524,10 +494,6 @@ Poleva: 1 bílek, cukr, citr. šťáva. Když se dá málo cukru, dlouho schne. 
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -553,10 +519,6 @@ Poleva: 1 bílek, cukr, citr. šťáva. Když se dá málo cukru, dlouho schne. 
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -586,10 +548,6 @@ Rozkrájené pláty můžeme pokapat rumem, potřeme rybízovou marmeládou a n�
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -615,10 +573,6 @@ Rozkrájené pláty můžeme pokapat rumem, potřeme rybízovou marmeládou a n�
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -646,10 +600,6 @@ Poleva: [oprava: 2] bílky, 15 dkg cukru (i více), citr. šťáva. [Ručně: dr
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -675,10 +625,6 @@ Poleva: [oprava: 2] bílky, 15 dkg cukru (i více), citr. šťáva. [Ručně: dr
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -704,10 +650,6 @@ Co váží 2 vejce, tolik cukru, o 1 vejce méně hl. mouky. Třeme asi 10 min. 
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -733,10 +675,6 @@ Co váží 2 vejce, tolik cukru, o 1 vejce méně hl. mouky. Třeme asi 10 min. 
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -762,10 +700,6 @@ Vhodné k Mocca. 4 žloutky, 12 dkg cukru, káv. lž. hl. mouky, 1/8 l černé k
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -791,10 +725,6 @@ Výborná náplň ke kornoutkům: 125 g měkkého másla, našlehat, 35 g moučk
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -820,10 +750,6 @@ Výborná náplň ke kornoutkům: 125 g měkkého másla, našlehat, 35 g moučk
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -849,10 +775,6 @@ Výborná náplň ke kornoutkům: 125 g měkkého másla, našlehat, 35 g moučk
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -878,10 +800,6 @@ Výborná náplň ke kornoutkům: 125 g měkkého másla, našlehat, 35 g moučk
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -909,10 +827,6 @@ Výborná náplň ke kornoutkům: 125 g měkkého másla, našlehat, 35 g moučk
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -940,10 +854,7 @@ Náplň č. 1: 2 vejce, 15 dkg másla, 14 dkg cukru, 4 lžíce rumu. Bílky, 1/2
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield"><strong>Výtěžnost na dávku</strong> <span>asi 36 kousků</span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="asi 36 kousků">Upravit výtěžnost</button>
-        </div>
+        <p class="recipe-yield"><strong>Výtěžnost na dávku</strong> asi 36 kousků</p>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -971,10 +882,6 @@ Náplň č. 1: 2 vejce, 15 dkg másla, 14 dkg cukru, 4 lžíce rumu. Bílky, 1/2
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -1000,10 +907,6 @@ Náplň č. 1: 2 vejce, 15 dkg másla, 14 dkg cukru, 4 lžíce rumu. Bílky, 1/2
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -1029,10 +932,6 @@ Náplň č. 1: 2 vejce, 15 dkg másla, 14 dkg cukru, 4 lžíce rumu. Bílky, 1/2
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -1058,10 +957,6 @@ Náplň č. 1: 2 vejce, 15 dkg másla, 14 dkg cukru, 4 lžíce rumu. Bílky, 1/2
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -1087,10 +982,6 @@ Náplň č. 1: 2 vejce, 15 dkg másla, 14 dkg cukru, 4 lžíce rumu. Bílky, 1/2
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -1116,10 +1007,6 @@ Na 1 bílek 10 dkg mouč. cukru. Bílky vyšleháme na max. rychlost, co to jde,
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -1145,10 +1032,6 @@ Na 1 bílek 10 dkg mouč. cukru. Bílky vyšleháme na max. rychlost, co to jde,
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -1174,10 +1057,6 @@ Na 1 bílek 10 dkg mouč. cukru. Bílky vyšleháme na max. rychlost, co to jde,
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -1205,10 +1084,6 @@ Na 1 bílek 10 dkg mouč. cukru. Bílky vyšleháme na max. rychlost, co to jde,
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -1234,10 +1109,6 @@ Na 1 bílek 10 dkg mouč. cukru. Bílky vyšleháme na max. rychlost, co to jde,
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -1263,10 +1134,7 @@ Na 1 bílek 10 dkg mouč. cukru. Bílky vyšleháme na max. rychlost, co to jde,
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield"><strong>Výtěžnost na dávku</strong> <span>asi 90 kusů</span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="asi 90 kusů">Upravit výtěžnost</button>
-        </div>
+        <p class="recipe-yield"><strong>Výtěžnost na dávku</strong> asi 90 kusů</p>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -1292,10 +1160,6 @@ Na 1 bílek 10 dkg mouč. cukru. Bílky vyšleháme na max. rychlost, co to jde,
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -1321,10 +1185,6 @@ Na 1 bílek 10 dkg mouč. cukru. Bílky vyšleháme na max. rychlost, co to jde,
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -1352,10 +1212,6 @@ Na 1 bílek 10 dkg mouč. cukru. Bílky vyšleháme na max. rychlost, co to jde,
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -1383,10 +1239,6 @@ Nádivka dle tety: 10 dkg cukru, 3 žloutky, vanilka, třeme 10 min. Přidáme 1
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -1412,10 +1264,6 @@ Nádivka dle tety: 10 dkg cukru, 3 žloutky, vanilka, třeme 10 min. Přidáme 1
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -1441,10 +1289,6 @@ Nádivka dle tety: 10 dkg cukru, 3 žloutky, vanilka, třeme 10 min. Přidáme 1
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -1472,10 +1316,6 @@ Nádivka dle tety: 10 dkg cukru, 3 žloutky, vanilka, třeme 10 min. Přidáme 1
             <button type="button" class="button primary print-recipe">Vytisknout</button>
           </div>
         </header>
-        <div class="yield-row">
-          <p class="recipe-yield" hidden><strong>Výtěžnost na dávku</strong> <span></span></p>
-          <button type="button" class="edit-yield no-print" data-source-yield="">Doplnit výtěžnost</button>
-        </div>
         <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
           <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
@@ -1811,17 +1651,6 @@ Nádivka dle tety: 10 dkg cukru, 3 žloutky, vanilka, třeme 10 min. Přidáme 1
     <textarea id="copy-text" readonly rows="10"></textarea>
     <form method="dialog"><button class="button primary">Zavřít</button></form>
   </dialog>
-  <dialog id="yield-dialog">
-    <form id="yield-form">
-      <label for="yield-text">Výtěžnost na jednu dávku</label>
-      <input id="yield-text" type="text" maxlength="120" placeholder="Např. 30 kousků nebo 2 plechy">
-      <p>Uloží se v tomto prohlížeči. Prázdné pole obnoví údaj z receptáře.</p>
-      <div class="dialog-actions">
-        <button type="button" class="button secondary" id="cancel-yield">Zrušit</button>
-        <button class="button primary">Uložit</button>
-      </div>
-    </form>
-  </dialog>
   <script type="application/json" id="recipe-data">{"recipes": {"linecke": {"hladka": {"amount": 30, "unit": "dkg", "name": "hladká mouka"}, "maslo": {"amount": 20, "unit": "dkg", "name": "máslo"}, "cukr": {"amount": 10, "unit": "dkg", "name": "cukr krupice"}, "vanilka": {"amount": 1, "unit": "sacek", "name": "vanilkový cukr"}, "vejce": {"options": [{"amount": 2, "unit": "ks", "label": "2 celá vejce", "name": "vejce"}, {"amount": 4, "unit": "ks", "label": "4 žloutky (původní recept)", "name": "žloutek"}]}, "kakao": {"measure": "pár lžiček dle chuti", "optional": true, "name": "kakao"}}, "vanilkove-rohlicky": {"hladka": {"amount": 21, "unit": "dkg", "name": "hladká mouka"}, "maslo": {"amount": 20, "unit": "dkg", "name": "máslo"}, "orechy": {"amount": 10, "unit": "dkg", "name": "ořechy vlašské"}, "cukr": {"amount": 7, "unit": "dkg", "name": "cukr moučka"}, "zloutek": {"amount": 1, "unit": "ks", "name": "žloutek"}, "van_cukr": {"amount": 2, "unit": "sacek", "name": "vanilkový cukr"}, "ovan": {"measure": "na obalení", "name": "vanilkový cukr"}}, "medvedi-tlapky": {"hladka": {"amount": 14, "unit": "dkg", "name": "hladká mouka"}, "cukr": {"amount": 12, "unit": "dkg", "name": "cukr moučka"}, "orechy": {"amount": 8, "unit": "dkg", "name": "ořechy vlašské"}, "maslo": {"amount": 15, "unit": "dkg", "name": "máslo"}, "vejce": {"amount": 1, "unit": "ks", "name": "vejce"}, "skorice": {"measure": "špetka či dvě", "name": "skořice"}, "hrebicek": {"measure": "2-3 kousky", "name": "hřebíček"}, "kura": {"measure": "množství neuvedeno", "name": "citronová kůra"}, "kakao": {"measure": "množství neuvedeno", "name": "kakao"}, "olej": {"name": "olej ve spreji", "measure": "na vystříkání formiček"}}, "cokoladove-mesicky": {"maslo": {"amount": 14, "unit": "dkg", "name": "máslo"}, "cukr": {"amount": 14, "unit": "dkg", "name": "cukr moučka"}, "cokolada": {"amount": 14, "unit": "dkg", "name": "čokoláda na vaření"}, "zloutek": {"amount": 4, "unit": "ks", "name": "žloutek"}, "hladka": {"amount": 14, "unit": "dkg", "name": "hladká mouka"}, "bilek": {"amount": 1, "unit": "ks", "name": "bílek"}, "cukr2": {"amount": 14, "unit": "dkg", "name": "cukr moučka"}, "citron": {"amount": 1, "unit": "lzice", "name": "citronová šťáva"}, "marmelada": {"measure": "na potření", "name": "marmeláda"}}, "kokosova-rolada": {"piskoty": {"amount": 0.5, "unit": "kg", "name": "dětské piškoty"}, "cukr": {"amount": 20, "unit": "dkg", "name": "cukr moučka"}, "kakao": {"amount": 2, "unit": "lzice", "name": "kakao"}, "rum": {"measure": "množství neuvedeno", "name": "rum"}, "mleko": {"measure": "asi do ¼ l", "name": "mléko"}, "maslo": {"amount": 20, "unit": "dkg", "name": "máslo"}, "cukr2": {"amount": 20, "unit": "dkg", "name": "cukr moučka"}, "kokos": {"amount": 15, "unit": "dkg", "name": "kokos"}}, "pernicky": {"maslo": {"amount": 15, "unit": "dkg", "name": "máslo"}, "krupice": {"amount": 25, "unit": "dkg", "name": "cukr krupice"}, "vejce": {"amount": 3, "unit": "ks", "name": "vejce"}, "hrebicek": {"amount": 6, "unit": "ks", "name": "hřebíček"}, "anyz": {"name": "anýz", "measure": "trochu"}, "skorice": {"measure": "na špičku nože", "name": "skořice"}, "polohruba": {"amount": 40, "unit": "dkg", "name": "polohrubá mouka"}, "soda": {"name": "jedlá soda", "amount": 1, "unit": "kavova_lzicka"}, "med": {"amount": 3, "unit": "lzice", "name": "med"}, "bilek": {"amount": 1, "unit": "ks", "name": "bílek"}, "moucka": {"amount": [14, 17], "unit": "dkg", "name": "moučkový cukr"}, "citron": {"amount": 1, "unit": "lzicka", "name": "citronová šťáva"}, "potreni": {"measure": "množství neuvedeno", "name": "vejce na potření"}}, "pernicky-s-praskem": {"hladka": {"amount": 56, "unit": "dkg", "name": "hladká mouka"}, "cukr": {"amount": 28, "unit": "dkg", "name": "cukr (druh neuveden)"}, "vejce": {"amount": 4, "unit": "ks", "name": "vejce"}, "med": {"amount": 4, "unit": "lzice", "name": "med"}, "maslo": {"amount": 10, "unit": "dkg", "name": "máslo"}, "koreni": {"name": "anýz, fenykl, hřebíček a skořice", "measure": "špetka"}, "kura": {"measure": "množství neuvedeno", "name": "citronová kůra"}, "prasek_pernik": {"name": "prášek do perníku", "amount": 1, "unit": "sacek"}, "kakao": {"measure": "trocha", "name": "kakao"}, "bilek": {"amount": 1, "unit": "ks", "name": "bílek"}, "cukr2": {"measure": "množství neuvedeno", "name": "cukr (druh neuveden)"}, "citron": {"measure": "množství neuvedeno", "name": "citronová šťáva"}, "potreni": {"measure": "množství neuvedeno", "name": "vejce na potření"}}, "sadlove-kolacky": {"hladka": {"amount": 18, "unit": "dkg", "name": "hladká mouka"}, "coko_nebo_kakao": {"options": [{"amount": 2, "unit": "tabulka", "label": "2 tabulky čokolády", "name": "čokoláda na vaření"}, {"measure": "množství neuvedeno", "label": "kakao (množství neuvedeno)", "name": "kakao"}]}, "orechy": {"amount": 5, "unit": "dkg", "name": "ořechy (druh neuveden)"}, "cukr": {"amount": 18, "unit": "dkg", "name": "cukr (druh neuveden)"}, "sadlo": {"name": "sádlo", "amount": 15, "unit": "dkg"}, "marmelada": {"measure": "na naplnění důlků", "name": "marmeláda"}}, "mravenecnik": {"vejce": {"amount": 5, "unit": "ks", "name": "vejce"}, "cukr1": {"name": "pískový cukr", "amount": 15, "unit": "dkg"}, "polohruba": {"amount": 15, "unit": "dkg", "name": "polohrubá mouka"}, "vymazani": {"measure": "množství neuvedeno", "name": "tuk na vymazání plechu"}, "vysypani": {"measure": "druh a množství neuvedeny", "name": "na vysypání plechu"}, "mleko": {"amount": 0.5, "unit": "l", "name": "mléko"}, "maslo": {"amount": 12, "unit": "dkg", "name": "máslo"}, "tuk": {"amount": 25, "unit": "dkg", "name": "bílý tuk (Iva)"}, "cukr": {"amount": 5, "unit": "dkg", "name": "cukr (druh neuveden)"}, "van_cukr": {"amount": 1, "unit": "sacek", "name": "vanilkový cukr"}, "zloutek": {"amount": 1, "unit": "ks", "name": "žloutek"}, "rum": {"measure": "na pokapání", "optional": true, "name": "rum"}, "rybiz": {"measure": "množství neuvedeno", "name": "rybízová marmeláda"}, "ovoce": {"name": "ovoce", "measure": "množství neuvedeno", "optional": true}, "cokolada": {"measure": "na nastrouhání", "name": "čokoláda (druh neuveden)"}}, "placicky-z-bilku": {"bilek": {"amount": 5, "unit": "ks", "name": "bílek"}, "cukr": {"amount": 17, "unit": "dkg", "name": "cukr (druh neuveden)"}, "hruba": {"amount": 5, "unit": "dkg", "name": "hrubá mouka"}, "maslo": {"amount": 3.5, "unit": "dkg", "name": "máslo"}, "orechy": {"amount": 10, "unit": "dkg", "name": "ořechy (druh neuveden)"}, "napln": {"name": "nádivka", "measure": "druh a množství neuvedeny"}}, "parizske-tycinky": {"orechy_nebo_mandle": {"options": [{"amount": 20, "unit": "dkg", "label": "20 dkg mletých ořechů", "name": "ořechy (druh neuveden)"}, {"amount": 20, "unit": "dkg", "label": "20 dkg mletých mandlí", "name": "mandle"}]}, "cukr": {"amount": 20, "unit": "dkg", "name": "cukr krupice"}, "zloutek": {"amount": 2, "unit": "ks", "name": "žloutek"}, "hladka": {"amount": 10, "unit": "dkg", "name": "hladká mouka"}, "maslo": {"amount": 10, "unit": "dkg", "name": "máslo"}, "voda": {"name": "voda", "amount": 2, "unit": "lzicka"}, "bilek": {"amount": 2, "unit": "ks", "name": "bílek"}, "cukr2": {"amount": 15, "unit": "dkg", "name": "cukr moučka"}, "citron": {"measure": "množství neuvedeno", "name": "citronová šťáva"}, "rum": {"measure": "do alternativní polevy s vanilkovým cukrem", "optional": true, "name": "rum"}, "van_cukr": {"measure": "do alternativní polevy s rumem", "optional": true, "name": "vanilkový cukr"}}, "cokoladove-kulicky": {"tuk": {"amount": 0.5, "unit": "kg", "name": "bílý tuk (Iva)"}, "cukr": {"amount": 30, "unit": "dkg", "name": "cukr (druh neuveden)"}, "cokolada_nebo_kakao": {"options": [{"amount": 16, "unit": "dkg", "label": "16 dkg strouhané čokolády", "name": "čokoláda (druh neuveden)"}, {"amount": 16, "unit": "dkg", "label": "16 dkg kakaa", "name": "kakao"}]}, "skrob": {"amount": 2, "unit": "lzice", "name": "bramborový škrob"}, "vejce": {"amount": 6, "unit": "ks", "name": "vejce"}, "kokos": {"measure": "trochu", "name": "kokos"}, "obal": {"options": [{"measure": "na obalení", "label": "kokos na obalení", "name": "kokos"}, {"measure": "na obalení", "label": "kakao na obalení", "name": "kakao"}]}}, "kornoutky": {"vejce": {"amount": 2, "unit": "ks", "name": "vejce"}, "cukr": {"amount": 120, "unit": "g", "name": "cukr (druh neuveden)"}, "hladka": {"amount": 60, "unit": "g", "name": "hladká mouka"}, "maslo": {"measure": "na potření papíru", "name": "máslo"}, "krem": {"name": "krém", "measure": "druh a množství neuvedeny"}}, "mocca": {"hladka": {"amount": 30, "unit": "dkg", "name": "hladká mouka"}, "cukr": {"amount": 10, "unit": "dkg", "name": "cukr (druh neuveden)"}, "tuk_neurceny": {"amount": 20, "unit": "dkg", "name": "tuk (druh neuveden)"}, "zloutek": {"amount": 2, "unit": "ks", "name": "žloutek"}, "zrnka": {"name": "zrnková káva", "measure": "trocha"}}, "kavova-nadivka": {"zloutek": {"amount": 4, "unit": "ks", "name": "žloutek"}, "cukr": {"amount": 12, "unit": "dkg", "name": "cukr (druh neuveden)"}, "hladka": {"amount": 1, "unit": "kavova_lzicka", "name": "hladká mouka"}, "kava": {"name": "černá káva", "amount": 0.125, "unit": "l"}, "maslo": {"amount": 15, "unit": "dkg", "name": "máslo"}}, "cokoladovy-krem-ke-kornoutkum": {"maslo": {"amount": 125, "unit": "g", "name": "máslo"}, "moucka": {"amount": 35, "unit": "g", "name": "moučkový cukr"}, "vejce": {"name": "vejce (velké)", "amount": 1, "unit": "ks"}, "cokolada": {"amount": 150, "unit": "g", "name": "čokoláda (druh neuveden)"}}, "cokoladove-trojhranky": {"hladka": {"amount": 30, "unit": "dkg", "name": "hladká mouka"}, "prasek": {"measure": "špetka", "name": "prášek do pečiva"}, "cukr": {"amount": 15, "unit": "dkg", "name": "cukr (druh neuveden)"}, "maslo": {"amount": 15, "unit": "dkg", "name": "máslo"}, "zloutek": {"amount": 3, "unit": "ks", "name": "žloutek"}, "cokolada": {"amount": 12, "unit": "dkg", "name": "čokoláda (druh neuveden)"}, "kura": {"measure": "množství neuvedeno", "name": "citronová kůra"}, "skorice": {"measure": "množství neuvedeno", "name": "skořice"}, "cokolada2": {"measure": "na zdobení", "name": "čokoláda (druh neuveden)"}, "mandle": {"measure": "na zdobení", "name": "mandle"}}, "vosi-hnizda-orechova": {"orechy": {"amount": 20, "unit": "dkg", "name": "ořechy (druh neuveden)"}, "cukr": {"amount": 20, "unit": "dkg", "name": "cukr (druh neuveden)"}, "skorice": {"measure": "množství neuvedeno", "name": "skořice"}, "vejce": {"amount": 1, "unit": "ks", "name": "vejce"}, "citron": {"measure": "množství neuvedeno", "name": "citronová šťáva"}, "kolecka": {"measure": "spodky podle počtu hnízd", "name": "linecká kolečka"}}, "vosi-hnizda-kokosova": {"cukr": {"amount": 0.5, "unit": "kg", "name": "cukr (druh neuveden)"}, "kokos": {"amount": 15, "unit": "dkg", "name": "kokos"}, "bilek": {"amount": 1, "unit": "ks", "name": "bílek"}, "rum": {"amount": 3, "unit": "lzice", "name": "rum"}, "van_cukr": {"measure": "množství neuvedeno", "name": "vanilkový cukr"}, "maslo": {"amount": 7, "unit": "dkg", "name": "máslo"}, "susene": {"name": "sušené mléko", "measure": "množství neuvedeno"}}, "vosi-hnizda-kakaova-napln-2": {"piskoty": {"amount": 25, "unit": "dkg", "name": "dětské piškoty"}, "maslo": {"amount": 14, "unit": "dkg", "name": "máslo"}, "cukr": {"amount": 24, "unit": "dkg", "name": "cukr (druh neuveden)"}, "kakao": {"amount": 3, "unit": "dkg", "name": "kakao"}, "salko": {"amount": 4, "unit": "lzice", "name": "slazené kondenzované mléko"}, "rum": {"amount": 2, "unit": "lzice", "name": "rum"}, "ocukr": {"measure": "na obalení", "name": "cukr (druh neuveden)"}, "maslo2": {"amount": 6, "unit": "dkg", "name": "máslo"}, "cukr2": {"amount": 5, "unit": "dkg", "name": "cukr (druh neuveden)"}, "zloutek": {"amount": 1, "unit": "ks", "name": "žloutek"}, "rum2": {"amount": 1, "unit": "lzice", "name": "rum"}, "kolecka": {"measure": "podle počtu hnízd", "name": "linecká kolečka"}}, "vosi-hnizda-kakaova-napln-1": {"piskoty": {"amount": 25, "unit": "dkg", "name": "dětské piškoty"}, "maslo": {"amount": 14, "unit": "dkg", "name": "máslo"}, "cukr": {"amount": 24, "unit": "dkg", "name": "cukr (druh neuveden)"}, "kakao": {"amount": 3, "unit": "dkg", "name": "kakao"}, "salko": {"amount": 4, "unit": "lzice", "name": "slazené kondenzované mléko"}, "rum": {"amount": 2, "unit": "lzice", "name": "rum"}, "ocukr": {"measure": "na obalení", "name": "cukr (druh neuveden)"}, "vejce": {"amount": 2, "unit": "ks", "name": "vejce"}, "maslo2": {"amount": 15, "unit": "dkg", "name": "máslo"}, "cukr2": {"amount": 14, "unit": "dkg", "name": "cukr (druh neuveden)"}, "rum2": {"amount": 4, "unit": "lzice", "name": "rum"}, "kolecka": {"measure": "podle počtu hnízd", "name": "linecká kolečka"}}, "hrozinkove-cukrovi": {"hladka": {"amount": 4, "unit": "dkg", "name": "hladká mouka"}, "cukr": {"amount": 14, "unit": "dkg", "name": "cukr (druh neuveden)"}, "kura": {"measure": "množství neuvedeno", "name": "citronová kůra"}, "hrebicek": {"measure": "počet v poznámce je nejasný", "name": "hřebíček"}, "skorice": {"measure": "trocha", "name": "skořice"}, "mandle": {"amount": 14, "unit": "dkg", "name": "mandle"}, "rozinky": {"name": "rozinky", "amount": 7, "unit": "dkg"}, "zloutek": {"amount": 2, "unit": "ks", "name": "žloutek"}, "vejce": {"amount": 1, "unit": "ks", "optional": true, "name": "vejce"}, "poleva_citron": {"name": "citronová poleva", "measure": "na potření"}}, "zloutkovy-krem": {"mleko": {"amount": 0.25, "unit": "l", "name": "mléko"}, "hruba": {"amount": 4, "unit": "dkg", "name": "hrubá mouka"}, "maslo": {"amount": 15, "unit": "dkg", "name": "máslo"}, "zloutek": {"amount": 1, "unit": "ks", "name": "žloutek"}, "cukr": {"amount": 10, "unit": "dkg", "name": "cukr (druh neuveden)"}, "rum": {"measure": "množství neuvedeno", "name": "rum"}}, "kosicky-1": {"hladka": {"amount": 42, "unit": "dkg", "name": "hladká mouka"}, "maslo": {"amount": 25, "unit": "dkg", "name": "máslo"}, "cukr": {"amount": 14, "unit": "dkg", "name": "cukr (druh neuveden)"}, "zloutek": {"amount": 2, "unit": "ks", "name": "žloutek"}, "kura": {"measure": "množství neuvedeno", "name": "citronová kůra"}, "citron": {"measure": "množství neuvedeno", "name": "citronová šťáva"}}, "kosicky-2": {"maslo": {"amount": 20, "unit": "dkg", "name": "máslo"}, "hladka": {"amount": 20, "unit": "dkg", "name": "hladká mouka"}, "vejce": {"amount": 1, "unit": "ks", "name": "vejce"}, "cukr": {"amount": 7, "unit": "dkg", "name": "cukr (druh neuveden)"}, "orechy": {"measure": "hrst mletých", "name": "ořechy (druh neuveden)"}}, "vanilkovy-krem": {"maslo": {"amount": 25, "unit": "dkg", "name": "máslo"}, "cukr": {"amount": 10, "unit": "dkg", "name": "cukr (druh neuveden)"}, "zloutek": {"amount": 2, "unit": "ks", "name": "žloutek"}, "van_cukr": {"amount": [1, 2], "unit": "sacek", "name": "vanilkový cukr"}, "pudink": {"name": "vanilkový pudink (uvařený)", "measure": "množství neuvedeno"}}, "pusinky": {"bilek": {"amount": 1, "unit": "ks", "name": "bílek"}, "moucka": {"amount": 10, "unit": "dkg", "name": "moučkový cukr"}, "sul": {"name": "sůl", "measure": "špetka"}}, "nastavba-1": {"mleko": {"amount": 0.25, "unit": "l", "name": "mléko"}, "hladka": {"amount": 3, "unit": "dkg", "name": "hladká mouka"}, "zloutek": {"amount": 1, "unit": "ks", "name": "žloutek"}, "coko_nebo_kakao": {"options": [{"amount": 5, "unit": "dkg", "label": "5 dkg čokolády", "name": "čokoláda (druh neuveden)"}, {"amount": 3, "unit": "dkg", "label": "3 dkg kakaa", "name": "kakao"}]}, "cukr": {"amount": 5, "unit": "dkg", "name": "cukr (druh neuveden)"}, "maslo": {"amount": 20, "unit": "dkg", "name": "máslo"}, "cukr2": {"amount": 10, "unit": "dkg", "name": "cukr (druh neuveden)"}}, "nastavba-2": {"maslo": {"amount": 3, "unit": "dkg", "name": "máslo"}, "hladka": {"amount": 5, "unit": "dkg", "name": "hladká mouka"}, "mleko": {"amount": 200, "unit": "ml", "name": "mléko"}}, "parizske-bomby": {"tuk": {"amount": 25, "unit": "dkg", "name": "bílý tuk (Iva)"}, "cukr": {"amount": 10, "unit": "dkg", "name": "cukr (druh neuveden)"}, "vejce": {"name": "vejce (menší)", "amount": 3, "unit": "ks"}, "cokolada": {"amount": 3.5, "unit": "zebirko", "name": "čokoláda (druh neuveden)"}, "rum": {"measure": "trocha", "name": "rum"}, "pomeranc": {"name": "pomerančová kůra", "measure": "množství neuvedeno"}, "orechy": {"measure": "sekané, množství neuvedeno", "name": "ořechy (druh neuveden)"}, "cukr2": {"measure": "na obalení", "name": "cukr (druh neuveden)"}, "poleva_coko": {"measure": "na obalení", "name": "čokoládová poleva"}, "mandle": {"measure": "pražené, na posypání", "name": "mandle"}}, "poleva-dle-tety": {"tuk": {"name": "100% tuk", "amount": 8, "unit": "dkg"}, "mleko": {"amount": 3, "unit": "lzice", "name": "mléko"}, "kakao": {"amount": 3, "unit": "lzice", "name": "kakao"}, "skrob": {"amount": 1, "unit": "lzice", "name": "bramborový škrob"}, "cukr": {"amount": 10, "unit": "dkg", "name": "cukr (druh neuveden)"}}, "poleva-dle-babicky": {"tuk_neurceny": {"amount": 5, "unit": "dkg", "name": "tuk (druh neuveden)"}, "cukr": {"amount": 5, "unit": "dkg", "name": "cukr (druh neuveden)"}, "kakao": {"amount": 1, "unit": "lzice", "name": "kakao"}, "mleko": {"amount": 1, "unit": "lzice", "name": "mléko"}, "skrob": {"amount": 1, "unit": "lzice", "name": "bramborový škrob"}}, "cerne-trubicky": {"hladka": {"amount": 35, "unit": "dkg", "name": "hladká mouka"}, "cukr": {"amount": 15, "unit": "dkg", "name": "cukr (druh neuveden)"}, "maslo": {"amount": 18, "unit": "dkg", "name": "máslo"}, "orechy": {"amount": 7, "unit": "dkg", "name": "ořechy (druh neuveden)"}, "vejce": {"amount": 1, "unit": "ks", "name": "vejce"}, "zloutek": {"amount": 1, "unit": "ks", "name": "žloutek"}, "kakao": {"amount": 1, "unit": "lzice", "name": "kakao"}, "bilkova": {"name": "bílková poleva", "measure": "zbylá z perníčků, podle množství", "optional": true}}, "zloutkovy-krem-do-trubicek": {"cukr": {"amount": 20, "unit": "dkg", "name": "cukr (druh neuveden)"}, "vejce": {"amount": 3, "unit": "ks", "name": "vejce"}, "maslo": {"amount": 0.25, "unit": "kg", "name": "máslo"}, "van_cukr": {"measure": "množství neuvedeno", "name": "vanilkový cukr"}, "rum": {"measure": "množství neuvedeno", "name": "rum"}}, "iselske-dorticky-babicka": {"hladka": {"amount": 21, "unit": "dkg", "name": "hladká mouka"}, "kakao": {"amount": 2, "unit": "dkg", "name": "kakao"}, "cukr": {"amount": 7, "unit": "dkg", "name": "cukr (druh neuveden)"}, "vanilka": {"measure": "množství neuvedeno", "name": "vanilka"}, "kura": {"measure": "množství neuvedeno", "name": "citronová kůra"}, "orechy": {"amount": 4, "unit": "dkg", "name": "ořechy (druh neuveden)"}, "skorice": {"measure": "množství neuvedeno", "name": "skořice"}, "maslo": {"amount": 14, "unit": "dkg", "name": "máslo"}, "vejce": {"amount": 1, "unit": "ks", "name": "vejce"}, "mleko": {"amount": 0.0625, "unit": "l", "name": "mléko"}, "cukr2": {"amount": 10, "unit": "dkg", "name": "cukr (druh neuveden)"}, "maslo2": {"amount": 20, "unit": "dkg", "name": "máslo"}, "kakao2": {"measure": "množství neuvedeno", "name": "kakao"}, "rum": {"measure": "množství neuvedeno", "name": "rum"}, "poleva_coko": {"measure": "množství neuvedeno", "name": "čokoládová poleva"}, "orechy3": {"measure": "na ozdobu", "name": "ořechy (druh neuveden)"}}, "iselske-dorticky-teta": {"hladka": {"amount": 21, "unit": "dkg", "name": "hladká mouka"}, "kakao": {"amount": 2, "unit": "dkg", "name": "kakao"}, "cukr": {"amount": 7, "unit": "dkg", "name": "cukr (druh neuveden)"}, "vanilka": {"measure": "množství neuvedeno", "name": "vanilka"}, "kura": {"measure": "množství neuvedeno", "name": "citronová kůra"}, "orechy": {"amount": 4, "unit": "dkg", "name": "ořechy (druh neuveden)"}, "skorice": {"measure": "množství neuvedeno", "name": "skořice"}, "maslo": {"amount": 14, "unit": "dkg", "name": "máslo"}, "vejce": {"amount": 1, "unit": "ks", "name": "vejce"}, "cukr2": {"amount": 10, "unit": "dkg", "name": "cukr (druh neuveden)"}, "zloutek": {"amount": 3, "unit": "ks", "name": "žloutek"}, "vanilka2": {"measure": "množství neuvedeno", "name": "vanilka"}, "rum": {"amount": 1, "unit": "lzice", "name": "rum"}, "rybiz": {"amount": 2, "unit": "dkg", "name": "rybízová marmeláda"}, "orechy2": {"amount": 10, "unit": "dkg", "name": "ořechy (druh neuveden)"}, "poleva_coko": {"measure": "množství neuvedeno", "name": "čokoládová poleva"}, "orechy3": {"measure": "na ozdobu", "name": "ořechy (druh neuveden)"}}, "kokosove-koule": {"cukr": {"amount": 0.25, "unit": "kg", "name": "cukr (druh neuveden)"}, "maslo": {"amount": 12, "unit": "dkg", "name": "máslo"}, "kokos": {"amount": 12, "unit": "dkg", "name": "kokos"}, "kakao": {"amount": 2, "unit": "lzice", "name": "kakao"}, "kokos2": {"measure": "na obalení", "name": "kokos"}}, "kakaove-koule": {"orechy": {"amount": 30, "unit": "dkg", "name": "ořechy (druh neuveden)"}, "cukr": {"amount": 30, "unit": "dkg", "name": "cukr (druh neuveden)"}, "maslo": {"amount": 8, "unit": "dkg", "name": "máslo"}, "rum": {"amount": 2, "unit": "lzice", "name": "rum"}, "citron": {"amount": 1, "unit": "lzice", "name": "citronová šťáva"}, "kakao": {"measure": "na obalení", "name": "kakao"}}, "den-a-noc": {"maslo": {"amount": 20, "unit": "dkg", "name": "máslo"}, "cukr": {"amount": 20, "unit": "dkg", "name": "cukr (druh neuveden)"}, "zloutek": {"amount": 8, "unit": "ks", "name": "žloutek"}, "hladka": {"amount": 20, "unit": "dkg", "name": "hladká mouka"}, "prasek": {"measure": "špetka", "name": "prášek do pečiva"}, "vymazani": {"measure": "množství neuvedeno", "name": "tuk na vymazání plechu"}, "vysypani": {"measure": "druh a množství neuvedeny", "name": "na vysypání plechu"}, "bilek": {"amount": 8, "unit": "ks", "name": "bílek"}, "cukr2": {"amount": 30, "unit": "dkg", "name": "cukr (druh neuveden)"}, "orechy": {"amount": 30, "unit": "dkg", "name": "ořechy (druh neuveden)"}, "cokolada": {"measure": "na přelití", "name": "čokoláda (druh neuveden)"}}, "orechove-satecky": {"orechy": {"amount": 10, "unit": "dkg", "name": "ořechy (druh neuveden)"}, "cukr": {"amount": 10, "unit": "dkg", "name": "cukr (druh neuveden)"}, "van_cukr": {"amount": 0.5, "unit": "sacek", "name": "vanilkový cukr"}, "vejce": {"amount": 1, "unit": "ks", "name": "vejce"}, "zloutek": {"amount": 1, "unit": "ks", "name": "žloutek"}, "listove": {"name": "listové těsto", "amount": 1, "unit": "baleni"}, "bilek": {"measure": "na potření", "name": "bílek"}}}, "units": {"g": {"label": "g", "whole": [], "decimal": "g", "convert": null}, "dkg": {"label": "dkg", "whole": [], "decimal": "dkg", "convert": ["g", 10]}, "kg": {"label": "kg", "whole": [], "decimal": "kg", "convert": ["g", 1000]}, "ml": {"label": "ml", "whole": [], "decimal": "ml", "convert": null}, "l": {"label": "l", "whole": [], "decimal": "l", "convert": ["ml", 1000]}, "ks": {"label": "ks", "whole": [], "decimal": "ks", "convert": null}, "baleni": {"label": "balení", "whole": [], "decimal": "balení", "convert": null}, "sacek": {"label": "sáček", "whole": [[5, "sáčků"], [2, "sáčky"], [1, "sáček"], [0, "sáčků"]], "decimal": "sáčku", "convert": null}, "lzice": {"label": "lžíce", "whole": [[5, "lžic"], [2, "lžíce"], [1, "lžíce"], [0, "lžic"]], "decimal": "lžíce", "convert": null}, "lzicka": {"label": "lžička", "whole": [[5, "lžiček"], [2, "lžičky"], [1, "lžička"], [0, "lžiček"]], "decimal": "lžičky", "convert": null}, "kavova_lzicka": {"label": "káv. lžička", "whole": [[5, "káv. lžiček"], [2, "káv. lžičky"], [1, "káv. lžička"], [0, "káv. lžiček"]], "decimal": "káv. lžičky", "convert": null}, "tabulka": {"label": "tabulka", "whole": [[5, "tabulek"], [2, "tabulky"], [1, "tabulka"], [0, "tabulek"]], "decimal": "tabulky", "convert": null}, "zebirko": {"label": "žebírko", "whole": [[5, "žebírek"], [2, "žebírka"], [1, "žebírko"], [0, "žebírek"]], "decimal": "žebírka", "convert": null}}}</script>
   <script>
 "use strict";
@@ -1842,11 +1671,8 @@ const results = document.querySelector("#shopping-results");
 const selectedCount = document.querySelector("#selected-count");
 const copyShop = document.querySelector("#copy-shop");
 const printShop = document.querySelector("#print-shop");
-const yieldDialog = document.querySelector("#yield-dialog");
-const yieldText = document.querySelector("#yield-text");
 const modeStorageKey = "vanocni-receptar:v1:recipe-mode";
 let recipeMode = storedRecipeMode();
-let editingYield;
 const maximumFractionDigits = 4;
 const formatter = new Intl.NumberFormat("cs-CZ", { maximumFractionDigits });
 
@@ -1863,26 +1689,6 @@ function showRecipe(key) {
   recipeButtons.forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.target === key));
   });
-}
-
-function yieldStorageKey(button) {
-  return "vanocni-receptar:v1:yield:" + button.closest("article").id;
-}
-
-function storedYield(button) {
-  try {
-    return localStorage.getItem(yieldStorageKey(button)) || "";
-  } catch {
-    return "";
-  }
-}
-
-function displayYield(button, override) {
-  const value = override || button.dataset.sourceYield;
-  const line = button.previousElementSibling;
-  line.querySelector("span").textContent = value;
-  line.hidden = !value;
-  button.textContent = value ? "Upravit výtěžnost" : "Doplnit výtěžnost";
 }
 
 function storedRecipeMode() {
@@ -2151,21 +1957,6 @@ recipeSearch.addEventListener("input", () => {
       || !recipeButtons.slice(reviewBoundary).some((button) => !button.hidden);
   }
 });
-document.querySelector("#cancel-yield").addEventListener("click", () => yieldDialog.close());
-document.querySelector("#yield-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const value = yieldText.value.trim();
-  try {
-    const key = yieldStorageKey(editingYield);
-    if (value) localStorage.setItem(key, value);
-    else localStorage.removeItem(key);
-    announce("Výtěžnost uložena");
-  } catch {
-    announce("Výtěžnost platí do zavření stránky");
-  }
-  displayYield(editingYield, value);
-  yieldDialog.close();
-});
 for (const recipe of document.querySelectorAll(".recipe-sheet")) {
   if (!recipe.hidden) showMode(recipe, recipeMode);
   for (const button of recipe.querySelectorAll("[data-mode]")) {
@@ -2179,13 +1970,6 @@ for (const recipe of document.querySelectorAll(".recipe-sheet")) {
       }
     });
   }
-  const edit = recipe.querySelector(".edit-yield");
-  displayYield(edit, storedYield(edit));
-  edit.addEventListener("click", () => {
-    editingYield = edit;
-    yieldText.value = edit.previousElementSibling.querySelector("span").textContent;
-    yieldDialog.showModal();
-  });
   recipe.querySelector(".add-recipe").addEventListener("click", () => {
     const row = plannerRows.find((candidate) => "recipe-" + candidate.dataset.recipe === recipe.id);
     row.querySelector(".include").checked = true;
@@ -2193,7 +1977,7 @@ for (const recipe of document.querySelectorAll(".recipe-sheet")) {
     announce("Přidáno do nákupního seznamu");
   });
   recipe.querySelector(".copy-recipe").addEventListener("click", () => {
-    copyParts(Array.from(recipe.querySelectorAll("h1, .recipe-yield:not([hidden]), .recipe-view:not([hidden]), .recipe-notes")));
+    copyParts(Array.from(recipe.querySelectorAll("h1, .recipe-yield, .recipe-view:not([hidden]), .recipe-notes")));
   });
   recipe.querySelector(".print-recipe").addEventListener("click", () => window.print());
 }
