@@ -140,6 +140,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 38px 32px 64px; }
 .shopping-summary { color: var(--muted); margin: 9px 0; font-size: .89rem; }
 .shop-group + .shop-group { margin-top: 16px; }
 .shop-group h3 { font-size: 1.13rem; margin-bottom: 2px; color: var(--evergreen); }
+.site-footer { border-top: 1px solid var(--line); padding: 14px 12px; text-align: center; font-size: .85rem; }
 .status { position: fixed; right: 24px; bottom: 24px; max-width: calc(100% - 48px); padding: 9px 15px; border-radius: 6px; background: var(--evergreen); color: white; }
 dialog { width: min(540px, calc(100% - 32px)); padding: 22px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); color: var(--ink); }
 dialog::backdrop { background: #2b252279; }
@@ -1645,6 +1646,9 @@ Nádivka dle tety: 10 dkg cukru, 3 žloutky, vanilka, třeme 10 min. Přidáme 1
       </div>
     </section>
   </main>
+  <footer class="site-footer no-print">
+    <a href="https://github.com/misch2/recepty">Receptář na GitHubu</a>
+  </footer>
   <p id="status" class="status no-print" role="status" hidden></p>
   <dialog id="copy-dialog">
     <label for="copy-text">Zkopíruj vybraný obsah</label>
