@@ -1,5 +1,6 @@
 id: parizske-tycinky
 title: "Pařížské tyčinky ořechové"
+needs_review: true
 source: src/PXL_20261206_133526302.MP.jpg
 ingredients:
   orechy_nebo_mandle: {"options":[{"ingredient":"orechy","amount":20,"unit":"dkg","label":"20 dkg mletých ořechů"},{"ingredient":"mandle","amount":20,"unit":"dkg","label":"20 dkg mletých mandlí"}]}

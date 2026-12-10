@@ -1,5 +1,6 @@
 id: vosi-hnizda-kakaova-napln-2
 title: "Vosí hnízda kakaová · náplň č. 2"
+needs_review: true
 source: src/PXL_20261206_133534222.MP.jpg
 ingredients:
   piskoty: {"ingredient":"piskoty","amount":25,"unit":"dkg"}

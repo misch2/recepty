@@ -203,7 +203,7 @@ def recipe_article(recipe, index, units):
           <a href="{h(recipe["source"])}" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
         </details>
       </article>
-    '''
+'''
 
 
 def planner_row(recipe):
@@ -213,16 +213,15 @@ def planner_row(recipe):
     for ingredient_key, entry in recipe["ingredients"].items():
         if "options" in entry:
             choices = "".join(f'<option value="{index}">{h(option["label"])}</option>' for index, option in enumerate(entry["options"]))
-            options.append(f'<select data-option="{h(ingredient_key)}" aria-label="Varianta suroviny · {title}">{choices}</select>')
+            options.append(f'\n        <select data-option="{h(ingredient_key)}" aria-label="Varianta suroviny · {title}">{choices}</select>')
     return f'''
       <div class="planner-row" data-recipe="{h(key)}">
         <label class="planner-recipe"><input type="checkbox" class="include"> <span>{title}</span></label>
         <label class="batch-count"><span>Dávek</span>
           <input type="number" class="batches" aria-label="Počet dávek · {title}" min="0.25" step="0.25" value="1" disabled>
-        </label>
-        {"".join(options)}
+        </label>{"".join(options)}
       </div>
-    '''
+'''
 
 
 def main():
@@ -231,20 +230,28 @@ def main():
     recipes = [yaml.safe_load(path.read_text(encoding="utf-8")) for path in sorted((ROOT / "recipes").glob("*.yaml"))]
     if not recipes or len({recipe["id"] for recipe in recipes}) != len(recipes):
         raise ValueError("Receptář potřebuje recepty s jedinečnými ID")
-    for recipe in recipes:
+    recipes.sort(key=lambda recipe: recipe.get("needs_review") is True)
+    reviewed_count = sum(recipe.get("needs_review") is not True for recipe in recipes)
+    separator = '<div class="recipe-separator" role="separator" aria-label="Nezkontrolované recepty">--------</div>'
+    picker = []
+    planner = []
+    for index, recipe in enumerate(recipes):
         recipe["ingredients"] = {
             key: resolve_ingredient(entry, definitions["ingredients"], unit_ids, f"{recipe['id']}/{key}")
             for key, entry in recipe["ingredients"].items()
         }
-    picker = "".join(
-        f'<button type="button" data-target="{h(recipe["id"])}" aria-pressed="{str(index == 0).lower()}">{h(recipe["title"])}</button>'
-        for index, recipe in enumerate(recipes)
-    )
+        if index == reviewed_count and index > 0:
+            picker.append(separator)
+            planner.append(separator)
+        picker.append(
+            f'<button type="button" data-target="{h(recipe["id"])}" aria-pressed="{str(index == 0).lower()}">{h(recipe["title"])}</button>'
+        )
+        planner.append(planner_row(recipe))
     shopping_data = {recipe["id"]: recipe["ingredients"] for recipe in recipes}
     substitutions = {
-        "PICKER": picker,
+        "PICKER": "\n          ".join(picker),
         "RECIPES": "".join(recipe_article(recipe, index, units) for index, recipe in enumerate(recipes)),
-        "PLANNER": "".join(planner_row(recipe) for recipe in recipes),
+        "PLANNER": "".join(planner),
         "DATA": json.dumps({"recipes": shopping_data, "units": units}, ensure_ascii=False).replace("<", "\\u003c"),
         "STYLE": (ROOT / "web_src" / "recepty.css").read_text(encoding="utf-8"),
         "SCRIPT": (ROOT / "web_src" / "recepty.js").read_text(encoding="utf-8"),

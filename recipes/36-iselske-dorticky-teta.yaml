@@ -1,5 +1,6 @@
 id: iselske-dorticky-teta
 title: "Išelské dortíčky · nádivka dle tety"
+needs_review: true
 source: src/PXL_20261206_133556748.MP.jpg
 ingredients:
   hladka: {"ingredient":"hladka_mouka","amount":21,"unit":"dkg"}

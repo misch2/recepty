@@ -1,5 +1,6 @@
 id: kavova-nadivka
 title: "Kávová nádivka"
+needs_review: true
 source: src/PXL_20261206_133531088.MP.jpg
 ingredients:
   zloutek: {"ingredient":"zloutek","amount":4,"unit":"ks"}

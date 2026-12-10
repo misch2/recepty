@@ -1,5 +1,6 @@
 id: pusinky
 title: "Pusinky"
+needs_review: true
 source: src/PXL_20261206_133544841.MP.jpg
 ingredients:
   bilek: {"ingredient":"bilek","amount":1,"unit":"ks"}
@@ -19,12 +20,12 @@ sections:
         short: "Přidej polovinu cukru a znovu zašlehej dotuha. Druhou polovinu podle poznámky už jen zamíchej."
       - id: suseni
         inputs: ["pusinky"]
-        text: "Zpočátku suš na minimu v rozmezí 50–100 °C podle dopisku, potom teplotu zvyš."
-        short: "Zpočátku suš na minimu v rozmezí 50–100 °C podle dopisku, potom teplotu zvyš."
+        text: "Zpočátku suš na minimu v rozmezí 50-100 °C podle dopisku, potom teplotu zvyš."
+        short: "Zpočátku suš na minimu v rozmezí 50-100 °C podle dopisku, potom teplotu zvyš."
         result: "Pusinky"
 notes:
   - "Recept je pod okrajem obalu částečně zakrytý. Doba sušení a konečná teplota se z fotky nedají spolehlivě určit."
 transcript: |
   Pusinky
 
-  Na 1 bílek 10 dkg mouč. cukru. Bílky vyšleháme na max. rychlost, co to jde, a přidáme 1/2 cukru (zašleháme opět do tuha), druhou 1/2 cukru už jen zamícháme. [Dopsáno modře: do bílků dáme špetku soli, zpočátku sušíme na min. (50–100 °C), potom zvýšíme teplotu. Zbytek zápisu je zčásti zakrytý.]
+  Na 1 bílek 10 dkg mouč. cukru. Bílky vyšleháme na max. rychlost, co to jde, a přidáme 1/2 cukru (zašleháme opět do tuha), druhou 1/2 cukru už jen zamícháme. [Dopsáno modře: do bílků dáme špetku soli, zpočátku sušíme na min. (50-100 °C), potom zvýšíme teplotu. Zbytek zápisu je zčásti zakrytý.]

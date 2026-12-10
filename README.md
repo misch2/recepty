@@ -9,6 +9,7 @@ V kartě receptu můžeš doplnit výtěžnost na jednu dávku, například „3
 ## Úpravy receptů
 
 - `recipes/*.yaml` obsahují přepis, suroviny, kroky a poznámky. Ve `steps` odkazují `inputs` na suroviny nebo na výsledky předchozích kroků. `short` je krátká podoba kroku pro TRN. Pojmenovaný `result` na konci části lze použít jako vstup následující části.
+- Do YAML nezkontrolovaného receptu přidej `needs_review: true`. Po sestavení se zobrazí za oddělovačem `--------` ve výběru receptů i v nákupním seznamu. Po kontrole řádek smaž nebo změň hodnotu na `false`.
 - `src/` obsahuje původní fotky. V kartě receptu je odkaz pod položkou „Přepis původního zápisu“. Při přesunu samotného HTML otevřeš přepis i bez fotek. Pro odkazy na fotky zachovej adresář `src/` vedle vygenerovaného HTML.
 - Po změně receptů, `definitions.yaml` nebo souborů ve `web_src/` spusť ve složce projektu `python build.py`. Pro sestavení je potřeba Python a PyYAML (`python -m pip install PyYAML`). Pro používání vygenerovaného HTML stačí prohlížeč.
 

@@ -1,5 +1,6 @@
 id: nastavba-2
 title: "Nástavba do nádivek 2"
+needs_review: true
 source: src/PXL_20261206_133548391.MP.jpg
 ingredients:
   maslo: {"ingredient":"maslo","amount":3,"unit":"dkg"}

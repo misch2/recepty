@@ -17,9 +17,20 @@ sections:
       - id: mlete
         inputs: ["piskoty"]
         text: "Piškoty pomel."
-        short: "Piškoty pomel."
+        short: "Rozemlít na prášek."
+        result: "Mleté piškoty"
+      - id: sypka_smes
+        inputs: ["mlete","cukr","kakao"]
+        text: "Smíchej mleté piškoty s cukrem a kakaem."
+        short: "Smíchat suché ingredience."
+        result: "Sypká směs"
+      - id: rum_mleko
+        inputs: ["rum","mleko"]
+        text: "Smíchej rum s mlékem."
+        short: "Smíchat rum s mlékem."
+        result: "Tekutá směs"
       - id: placky
-        inputs: ["mlete","cukr","kakao","rum","mleko"]
+        inputs: ["sypka_smes","rum_mleko"]
         text: "Zadělej vláčné těsto, až se leskne, a vyválej 2 placky."
         short: "Zadělej vláčné těsto, až se leskne, a vyválej 2 placky."
         result: "Dvě placky"
@@ -30,19 +41,18 @@ sections:
         inputs: ["maslo","cukr2","kokos"]
         text: "Zpracuj máslo, cukr a kokos na nádivku."
         short: "Smíchat nádivku"
-        inferred: true
         result: "Kokosová nádivka"
   - title: "Dokončení"
     ingredients: []
     steps:
       - id: hotovo
         inputs: ["placky","napln"]
-        text: "Potři nádivkou, stoč, zabal do alobalu a dej do lednice."
-        short: "Potři nádivkou, stoč, zabal do alobalu a dej do lednice."
+        text: "Potři nádivkou, stoč, zabal do fólie a dej do lednice."
+        short: "Potři nádivkou, stoč, zabal do fólie a dej do lednice."
         result: "Kokosová roláda"
 notes:
   - "Předloha uvádí dvě vyválené placky. Počet hotových kousků není uvedený."
 transcript: |
   Kokosová roláda
 
-  1/2 kg dět. piškotů – pomlet, 20 dkg cukru, 2 lžíce kakaa, rum, mléko (asi do 1/4 l). Zadělat vláčné těsto (až se leskne), vyválet 2 placky, potřít nádivkou. Nádivka: 20 dkg másla, 20 dkg cukru, 15 dkg kokosu. Těsto s nádivkou stočíme do rolády a dáme do lednice, zabalit do alobalu.
+  1/2 kg dět. piškotů - pomlet, 20 dkg cukru, 2 lžíce kakaa, rum, mléko (asi do 1/4 l). Zadělat vláčné těsto (až se leskne), vyválet 2 placky, potřít nádivkou. Nádivka: 20 dkg másla, 20 dkg cukru, 15 dkg kokosu. Těsto s nádivkou stočíme do rolády a dáme do lednice, zabalit do fólie.

@@ -1,5 +1,6 @@
 id: vanilkovy-krem
 title: "Vanilkový krém"
+needs_review: true
 source: src/PXL_20261206_133544841.MP.jpg
 ingredients:
   maslo: {"ingredient":"maslo","amount":25,"unit":"dkg"}

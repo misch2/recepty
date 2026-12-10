@@ -1,5 +1,6 @@
 id: sadlove-kolacky
 title: "Sádlové koláčky"
+needs_review: true
 source: src/PXL_20261206_133526302.MP.jpg
 ingredients:
   hladka: {"ingredient":"hladka_mouka","amount":18,"unit":"dkg"}

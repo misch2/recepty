@@ -6,6 +6,10 @@ const screens = {
   recipes: document.querySelector("#recipes-screen"),
   shop: document.querySelector("#shop-screen"),
 };
+const recipeList = document.querySelector(".recipe-list");
+const recipeButtons = Array.from(recipeList.querySelectorAll("[data-target]"));
+const recipeSeparator = recipeList.querySelector(".recipe-separator");
+const reviewBoundary = recipeButtons.indexOf(recipeSeparator?.nextElementSibling);
 const planner = document.querySelector("#planner");
 const plannerRows = Array.from(planner.querySelectorAll(".planner-row"));
 const results = document.querySelector("#shopping-results");
@@ -30,7 +34,7 @@ function showScreen(screen) {
 function showRecipe(key) {
   showMode(document.getElementById("recipe-" + key), recipeMode);
   for (const id of Object.keys(recipes)) document.getElementById("recipe-" + id).hidden = id !== key;
-  document.querySelectorAll("[data-target]").forEach((button) => {
+  recipeButtons.forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.target === key));
   });
 }
@@ -305,7 +309,7 @@ document.querySelector(".wordmark").addEventListener("click", (event) => {
   event.preventDefault();
   showScreen("recipes");
 });
-for (const button of document.querySelectorAll("[data-target]")) {
+for (const button of recipeButtons) {
   button.addEventListener("click", () => showRecipe(button.dataset.target));
 }
 const recipeSearch = document.querySelector("#recipe-search");
@@ -314,9 +318,12 @@ function searchKey(value) {
 }
 recipeSearch.addEventListener("input", () => {
   const query = searchKey(recipeSearch.value.trim());
-  const buttons = Array.from(document.querySelectorAll("[data-target]"));
-  for (const button of buttons) button.hidden = !searchKey(button.textContent).includes(query);
-  document.querySelector("#no-recipe-match").hidden = buttons.some((button) => !button.hidden);
+  for (const button of recipeButtons) button.hidden = !searchKey(button.textContent).includes(query);
+  document.querySelector("#no-recipe-match").hidden = recipeButtons.some((button) => !button.hidden);
+  if (recipeSeparator) {
+    recipeSeparator.hidden = !recipeButtons.slice(0, reviewBoundary).some((button) => !button.hidden)
+      || !recipeButtons.slice(reviewBoundary).some((button) => !button.hidden);
+  }
 });
 document.querySelector("#cancel-yield").addEventListener("click", () => yieldDialog.close());
 document.querySelector("#yield-form").addEventListener("submit", (event) => {

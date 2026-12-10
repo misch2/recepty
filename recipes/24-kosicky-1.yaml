@@ -1,5 +1,6 @@
 id: kosicky-1
 title: "Košíčky 1"
+needs_review: true
 source: src/PXL_20261206_133544841.MP.jpg
 ingredients:
   hladka: {"ingredient":"hladka_mouka","amount":42,"unit":"dkg"}

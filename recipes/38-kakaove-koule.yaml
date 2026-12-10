@@ -1,5 +1,6 @@
 id: kakaove-koule
 title: "Kakaové koule"
+needs_review: true
 source: src/PXL_20261206_133559612.MP.jpg
 ingredients:
   orechy: {"ingredient":"orechy","amount":30,"unit":"dkg"}

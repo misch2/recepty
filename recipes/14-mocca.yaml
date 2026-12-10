@@ -1,5 +1,6 @@
 id: mocca
 title: "Mocca"
+needs_review: true
 source: src/PXL_20261206_133531088.MP.jpg
 ingredients:
   hladka: {"ingredient":"hladka_mouka","amount":30,"unit":"dkg"}

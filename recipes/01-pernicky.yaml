@@ -1,5 +1,6 @@
 id: pernicky
 title: Perníčky s polevou
+needs_review: true
 source: src/PXL_20261206_133503601.MP.jpg
 ingredients:
   maslo: {ingredient: maslo, amount: 15, unit: dkg}
@@ -69,8 +70,8 @@ sections:
         short: Vyválet na 4 mm a vykrojit
       - id: upecene
         inputs: [tvary]
-        text: Peč v předehřáté troubě. Podle červené poznámky použij horkovzduch 160 °C na 10–12 minut.
-        short: Horkovzduch 160 °C · 10–12 min
+        text: Peč v předehřáté troubě. Podle červené poznámky použij horkovzduch 160 °C na 10-12 minut.
+        short: Horkovzduch 160 °C · 10-12 min
       - id: potrene
         inputs: [upecene, potreni]
         text: Podle šipky v ruční poznámce potři vajíčkem hned po upečení.
@@ -82,7 +83,7 @@ sections:
         result: Perníčky s polevou
 notes:
   - V tištěném postupu je potření před pečením a přibližně 180 °C. Ruční poznámka doporučuje potírat až hned po upečení.
-  - Modrá poznámka uvádí přibližně 160–180 °C a zřejmě 15–20 minut. V postupu je použitá samostatná červená poznámka pro horkovzduch.
+  - Modrá poznámka uvádí přibližně 160-180 °C a zřejmě 15-20 minut. V postupu je použitá samostatná červená poznámka pro horkovzduch.
   - Přípis u horního okraje je hůř čitelný. Pravděpodobně zní „vyválet raději tlustší než tenčí“.
   - Při lepení těsta nebo řídké polevě může být potřeba víc polohrubé mouky nebo moučkového cukru.
 transcript: |
@@ -115,8 +116,8 @@ transcript: |
   Vše umíchat do hladka, nejlépe metličkami ručního mixeru.
   Pokud je příliš řídká, přidat ještě cukr.
 
-  [Červeně: Vyválet na 4 mm. Horkovzduch 160 °C / 10–12 min.]
-  [Modře: ale POMALU (ať jsou upečené i uvnitř). Cca 160–180 °C.
-  Čas v opravě pravděpodobně cca 15–20 min. Šipka od „Po vykrájení“:
+  [Červeně: Vyválet na 4 mm. Horkovzduch 160 °C / 10-12 min.]
+  [Modře: ale POMALU (ať jsou upečené i uvnitř). Cca 160-180 °C.
+  Čas v opravě pravděpodobně cca 15-20 min. Šipka od „Po vykrájení“:
   raději až IHNED po upečení. Další text je přeškrtnutý.]
   [Černě, nejisté čtení: vyválet raději tlustší než tenčí.]

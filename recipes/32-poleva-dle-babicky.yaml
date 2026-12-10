@@ -1,5 +1,6 @@
 id: poleva-dle-babicky
 title: "Poleva dle babičky"
+needs_review: true
 source: src/PXL_20261206_133548391.MP.jpg
 ingredients:
   tuk_neurceny: {"ingredient":"tuk","amount":5,"unit":"dkg"}

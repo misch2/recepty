@@ -1,5 +1,6 @@
 id: kokosove-koule
 title: "Kokosové koule"
+needs_review: true
 source: src/PXL_20261206_133559612.MP.jpg
 ingredients:
   cukr: {"ingredient":"cukr","amount":0.25,"unit":"kg"}

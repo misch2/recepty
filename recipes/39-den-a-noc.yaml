@@ -1,5 +1,6 @@
 id: den-a-noc
 title: "Den a noc"
+needs_review: true
 source: src/PXL_20261206_133559612.MP.jpg
 ingredients:
   maslo: {"ingredient":"maslo","amount":20,"unit":"dkg"}
