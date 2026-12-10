@@ -231,7 +231,7 @@ def main():
         raise ValueError("Receptář potřebuje recepty s jedinečnými ID")
     recipes.sort(key=lambda recipe: recipe.get("needs_review") is True)
     reviewed_count = sum(recipe.get("needs_review") is not True for recipe in recipes)
-    separator = '<div class="recipe-separator" role="separator" aria-label="Nezkontrolované recepty">--------</div>'
+    separator = '<hr class="recipe-separator" role="separator" aria-label="Nezkontrolované recepty">'
     picker = []
     planner = []
     for index, recipe in enumerate(recipes):
