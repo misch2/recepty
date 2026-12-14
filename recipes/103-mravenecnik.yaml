@@ -1,6 +1,6 @@
 id: mravenecnik
-title: "Mravenečník 🚧"
-needs_review: true
+title: "Mravenečník"
+section: ceka-na-overeni
 source: src/PXL_20261206_133515172.MP.jpg
 ingredients:
   vejce: {"ingredient":"vejce","amount":5,"unit":"ks"}

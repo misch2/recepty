@@ -1,6 +1,6 @@
 id: cokoladove-trojhranky
-title: "Čokoládové trojhránky 🚧"
-needs_review: true
+title: "Čokoládové trojhránky"
+section: ceka-na-overeni
 source: src/PXL_20261206_133534222.MP.jpg
 ingredients:
   hladka: {"ingredient":"hladka_mouka","amount":300,"unit":"g"}

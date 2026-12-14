@@ -1,6 +1,6 @@
 id: nastavba-1
-title: "Nástavba do nádivek 1 🚧"
-needs_review: true
+title: "Nástavba do nádivek 1"
+section: ceka-na-overeni
 source: src/PXL_20261206_133548391.MP.jpg
 ingredients:
   mleko: {"ingredient":"mleko","amount":0.25,"unit":"l"}

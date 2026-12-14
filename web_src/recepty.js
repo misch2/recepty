@@ -8,8 +8,10 @@ const screens = {
 };
 const recipeList = document.querySelector(".recipe-list");
 const recipeButtons = Array.from(recipeList.querySelectorAll("[data-target]"));
-const recipeSeparator = recipeList.querySelector(".recipe-separator");
-const reviewBoundary = recipeButtons.indexOf(recipeSeparator?.nextElementSibling);
+const recipeGroups = Array.from(recipeList.querySelectorAll(".recipe-group"), (group) => ({
+  group,
+  buttons: group.querySelectorAll("[data-target]"),
+}));
 const planner = document.querySelector("#planner");
 const plannerRows = Array.from(planner.querySelectorAll(".planner-row"));
 const results = document.querySelector("#shopping-results");
@@ -29,11 +31,14 @@ function showScreen(screen) {
 }
 
 function showRecipe(key) {
-  showMode(document.getElementById("recipe-" + key), recipeMode);
+  const recipe = document.getElementById("recipe-" + key);
+  showMode(recipe, recipeMode);
   for (const id of Object.keys(recipes)) document.getElementById("recipe-" + id).hidden = id !== key;
   recipeButtons.forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.target === key));
   });
+  const { top, bottom } = recipe.querySelector(".recipe-heading").getBoundingClientRect();
+  if (top < 0 || bottom > window.innerHeight) recipe.scrollIntoView({ block: "start" });
 }
 
 function storedRecipeMode() {
@@ -286,21 +291,38 @@ document.querySelector(".wordmark").addEventListener("click", (event) => {
   event.preventDefault();
   showScreen("recipes");
 });
-for (const button of recipeButtons) {
-  button.addEventListener("click", () => showRecipe(button.dataset.target));
-}
 const recipeSearch = document.querySelector("#recipe-search");
+const noRecipeMatch = document.querySelector("#no-recipe-match");
+let groupsOpenBeforeSearch = null;
+for (const button of recipeButtons) {
+  button.addEventListener("click", () => {
+    groupsOpenBeforeSearch?.add(button.closest(".recipe-group"));
+    showRecipe(button.dataset.target);
+  });
+}
 function searchKey(value) {
   return value.toLocaleLowerCase("cs").normalize("NFD").replace(/\p{M}/gu, "");
 }
 recipeSearch.addEventListener("input", () => {
   const query = searchKey(recipeSearch.value.trim());
-  for (const button of recipeButtons) button.hidden = !searchKey(button.textContent).includes(query);
-  document.querySelector("#no-recipe-match").hidden = recipeButtons.some((button) => !button.hidden);
-  if (recipeSeparator) {
-    recipeSeparator.hidden = !recipeButtons.slice(0, reviewBoundary).some((button) => !button.hidden)
-      || !recipeButtons.slice(reviewBoundary).some((button) => !button.hidden);
+  if (query && groupsOpenBeforeSearch === null) {
+    groupsOpenBeforeSearch = new Set(recipeGroups.map(({ group }) => group).filter((group) => group.open));
   }
+  let hasResults = false;
+  for (const { group, buttons } of recipeGroups) {
+    let hasMatches = false;
+    for (const button of buttons) {
+      button.hidden = !searchKey(button.textContent).includes(query);
+      hasMatches ||= !button.hidden;
+    }
+    group.hidden = !hasMatches;
+    if (groupsOpenBeforeSearch) {
+      group.open = query ? hasMatches : groupsOpenBeforeSearch.has(group);
+    }
+    hasResults ||= hasMatches;
+  }
+  if (!query) groupsOpenBeforeSearch = null;
+  noRecipeMatch.hidden = hasResults;
 });
 for (const recipe of document.querySelectorAll(".recipe-sheet")) {
   if (!recipe.hidden) showMode(recipe, recipeMode);
@@ -318,6 +340,7 @@ for (const recipe of document.querySelectorAll(".recipe-sheet")) {
   recipe.querySelector(".add-recipe").addEventListener("click", () => {
     const row = plannerRows.find((candidate) => "recipe-" + candidate.dataset.recipe === recipe.id);
     row.querySelector(".include").checked = true;
+    row.closest(".recipe-group").open = true;
     updateShopping();
     announce("Přidáno do nákupního seznamu");
   });

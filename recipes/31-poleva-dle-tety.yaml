@@ -1,6 +1,6 @@
 id: poleva-dle-tety
-title: "Poleva dle tety 🚧"
-needs_review: true
+title: "Poleva dle tety"
+section: ceka-na-overeni
 source: src/PXL_20261206_133548391.MP.jpg
 ingredients:
   tuk: {"name":"100% tuk","amount":80,"unit":"g"}

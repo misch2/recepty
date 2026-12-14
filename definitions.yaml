@@ -1,3 +1,9 @@
+recipe_sections:
+  - id: overeno
+    title: Ověřeno
+  - id: ceka-na-overeni
+    title: Čeká na ověření
+
 units:
   g: {}
   kg: {convert: [g, 1000]}

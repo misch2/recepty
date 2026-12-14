@@ -13,9 +13,14 @@ V [nastavení Pages](https://github.com/misch2/recepty/settings/pages) vyber v �
 ## Úpravy receptů
 
 - `recipes/*.yaml` obsahují přepis, suroviny, kroky a poznámky. Ve `steps` odkazují `inputs` na suroviny nebo na výsledky předchozích kroků. `short` je krátká podoba kroku pro TRN. Pojmenovaný `result` na konci části lze použít jako vstup následující části.
-- Do YAML nezkontrolovaného receptu přidej `needs_review: true`. Po sestavení se zobrazí pod vodorovnou čarou ve výběru receptů i v nákupním seznamu. Po kontrole řádek smaž nebo změň hodnotu na `false`.
 - `src/` obsahuje původní fotky. V kartě receptu je odkaz pod položkou „Přepis původního zápisu“. Při přesunu samotného HTML otevřeš přepis i bez fotek. Pro odkazy na fotky zachovej adresář `src/` vedle vygenerovaného HTML.
 - Po změně receptů, `definitions.yaml` nebo souborů ve `web_src/` spusť ve složce projektu `python build.py`. Pro sestavení je potřeba Python a PyYAML (`python -m pip install PyYAML`). Pro používání vygenerovaného HTML stačí prohlížeč.
+
+### Sekce receptů
+
+Pořadí rozbalovacích sekcí ve výběru receptů i v nákupním seznamu určuje seznam `recipe_sections` v [`definitions.yaml`](definitions.yaml). Každá položka má `id` a zobrazovaný `title`. Další sekci přidej na místo, kde se má zobrazit. Prázdné sekce se nezobrazují a první neprázdná je po otevření stránky rozbalená.
+
+Každý recept přiřaď k jedné sekci pomocí `section`. Recept čekající na ověření má `section: ceka-na-overeni`. Po ověření ji změň na `section: overeno` a spusť `python build.py`.
 
 ### Sdílené suroviny a jednotky
 

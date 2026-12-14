@@ -26,7 +26,7 @@ body { margin: 0; background: var(--background); color: var(--ink); font: 16px/1
 button, select, input, textarea { font: inherit; }
 button { cursor: pointer; }
 button:disabled, input:disabled { cursor: default; opacity: .58; }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, .table-wrap:focus-visible {
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, .table-wrap:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -61,12 +61,24 @@ h3 { font-size: 1.36rem; font-weight: 500; }
 #selected-count { margin-left: .4rem; border-radius: 30px; background: var(--rose); color: var(--accent-dark); padding: 1px 7px; font-size: .82em; }
 main { max-width: 1280px; margin: 0 auto; padding: 38px 32px 64px; }
 .recipe-layout { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 26px; align-items: start; }
-.recipe-picker { position: sticky; top: 16px; border-top: 1px solid var(--line); padding-top: 16px; }
+.recipe-picker { border-top: 1px solid var(--line); padding-top: 16px; }
 .recipe-picker h2 { margin: 0 10px 12px; }
 #recipe-search { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); margin-bottom: 8px; }
 #no-recipe-match { font-size: .88rem; color: var(--muted); }
-.recipe-list { max-height: 62vh; overflow-y: auto; }
-.recipe-separator { margin: 8px 0; padding: 0; border: 0; border-top: 1px solid var(--muted); }
+.recipe-group + .recipe-group { margin-top: 6px; }
+.recipe-group > summary {
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--evergreen);
+  background: #f0ece3;
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 650;
+}
+.recipe-group > summary:focus-visible { outline-offset: -2px; }
+.recipe-group > summary::marker { color: var(--accent); }
+.recipe-list .recipe-group-items { margin-top: 3px; }
 .recipe-picker button {
   display: block;
   width: 100%;
@@ -129,7 +141,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 38px 32px 64px; }
 .total-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 #planner { border: 0; padding: 0; margin: 13px 0 0; min-width: 0; }
 .planner-row { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding: 11px 0; }
-.recipe-separator + .planner-row { border-top: 0; }
+.planner-row:first-child { border-top: 0; }
 .planner-recipe { display: flex; align-items: center; gap: 7px; cursor: pointer; }
 .planner-recipe input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
 .batch-count { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: .86rem; }
@@ -160,9 +172,9 @@ dialog label { display: block; margin-bottom: 8px; }
   .topbar nav button { font-size: .78rem; padding: 13px 0 9px; }
   main { padding: 17px 12px 30px; }
   .recipe-layout, .shop-columns { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .recipe-picker { position: static; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; border: 0; padding: 0; }
+  .recipe-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; border: 0; padding: 0; }
   .recipe-picker h2 { font-size: 1.06rem; margin: 0 7px 0 0; }
-  .recipe-list { flex-basis: 100%; max-height: 8rem; }
+  .recipe-list { flex-basis: 100%; }
   .recipe-picker button { font-size: .86rem; padding: 5px 8px; }
   #recipe-search { margin: 0; flex: 1 1 65%; }
   .recipe-sheet { padding: 16px; }
@@ -223,15 +235,56 @@ dialog label { display: block; margin-bottom: 8px; }
         <h2>Recepty</h2>
         <input type="search" id="recipe-search" placeholder="Hledat recept" aria-label="Hledat recept" autocomplete="off">
         <div class="recipe-list">
-          <button type="button" data-target="pernicky" aria-pressed="true">Perníčky s polevou</button>
-          <button type="button" data-target="linecke" aria-pressed="false">Linecké</button>
-          <button type="button" data-target="vanilkove-rohlicky" aria-pressed="false">Vanilkové rohlíčky</button>
-          <button type="button" data-target="medvedi-tlapky" aria-pressed="false">Medvědí tlapky</button>
-          <button type="button" data-target="cokoladove-mesicky" aria-pressed="false">Čokoládové měsíčky</button>
-          <button type="button" data-target="kokosova-rolada" aria-pressed="false">Kokosová roláda</button>
-          <button type="button" data-target="sadlove-kolacky" aria-pressed="false">Sádlové koláčky</button>
-          <button type="button" data-target="parizske-tycinky" aria-pressed="false">Pařížské tyčinky ořechové</button>
-          <button type="button" data-target="pusinky" aria-pressed="false">Sněhové pusinky</button>
+          <details class="recipe-group" open>
+  <summary>Ověřeno</summary>
+  <div class="recipe-group-items">
+<button type="button" data-target="pernicky" aria-pressed="true">Perníčky s polevou</button>
+<button type="button" data-target="linecke" aria-pressed="false">Linecké</button>
+<button type="button" data-target="vanilkove-rohlicky" aria-pressed="false">Vanilkové rohlíčky</button>
+<button type="button" data-target="medvedi-tlapky" aria-pressed="false">Medvědí tlapky</button>
+<button type="button" data-target="cokoladove-mesicky" aria-pressed="false">Čokoládové měsíčky</button>
+<button type="button" data-target="kokosova-rolada" aria-pressed="false">Kokosová roláda</button>
+<button type="button" data-target="sadlove-kolacky" aria-pressed="false">Sádlové koláčky</button>
+<button type="button" data-target="parizske-tycinky" aria-pressed="false">Pařížské tyčinky ořechové</button>
+<button type="button" data-target="pusinky" aria-pressed="false">Sněhové pusinky</button>
+  </div>
+</details>
+          <details class="recipe-group">
+  <summary>Čeká na ověření</summary>
+  <div class="recipe-group-items">
+<button type="button" data-target="pernicky-s-praskem" aria-pressed="false">Perníčky s práškem do perníku</button>
+<button type="button" data-target="mravenecnik" aria-pressed="false">Mravenečník</button>
+<button type="button" data-target="placicky-z-bilku" aria-pressed="false">Placičky z bílků</button>
+<button type="button" data-target="cokoladove-kulicky" aria-pressed="false">Čokoládové kuličky</button>
+<button type="button" data-target="kornoutky" aria-pressed="false">Kornoutky</button>
+<button type="button" data-target="mocca" aria-pressed="false">Mocca</button>
+<button type="button" data-target="kavova-nadivka" aria-pressed="false">Kávová nádivka</button>
+<button type="button" data-target="cokoladovy-krem-ke-kornoutkum" aria-pressed="false">Čokoládový krém ke kornoutkům</button>
+<button type="button" data-target="cokoladove-trojhranky" aria-pressed="false">Čokoládové trojhránky</button>
+<button type="button" data-target="vosi-hnizda-orechova" aria-pressed="false">Vosí hnízda ořechová</button>
+<button type="button" data-target="vosi-hnizda-kokosova" aria-pressed="false">Vosí hnízda kokosová</button>
+<button type="button" data-target="vosi-hnizda-kakaova-napln-2" aria-pressed="false">Vosí hnízda kakaová · náplň č. 2</button>
+<button type="button" data-target="vosi-hnizda-kakaova-napln-1" aria-pressed="false">Vosí hnízda kakaová · náplň č. 1</button>
+<button type="button" data-target="hrozinkove-cukrovi" aria-pressed="false">Hrozinkové cukroví</button>
+<button type="button" data-target="zloutkovy-krem" aria-pressed="false">Žloutkový krém</button>
+<button type="button" data-target="kosicky-1" aria-pressed="false">Košíčky 1</button>
+<button type="button" data-target="kosicky-2" aria-pressed="false">Košíčky 2</button>
+<button type="button" data-target="vanilkovy-krem" aria-pressed="false">Vanilkový krém</button>
+<button type="button" data-target="nastavba-1" aria-pressed="false">Nástavba do nádivek 1</button>
+<button type="button" data-target="nastavba-2" aria-pressed="false">Nástavba do nádivek 2</button>
+<button type="button" data-target="parizske-bomby" aria-pressed="false">Pařížské bomby</button>
+<button type="button" data-target="poleva-dle-tety" aria-pressed="false">Poleva dle tety</button>
+<button type="button" data-target="poleva-dle-babicky" aria-pressed="false">Poleva dle babičky</button>
+<button type="button" data-target="cerne-trubicky" aria-pressed="false">Černé trubičky</button>
+<button type="button" data-target="zloutkovy-krem-do-trubicek" aria-pressed="false">Žloutkový krém do černých trubiček</button>
+<button type="button" data-target="iselske-dorticky-babicka" aria-pressed="false">Išelské dortíčky · nádivka dle babičky</button>
+<button type="button" data-target="iselske-dorticky-teta" aria-pressed="false">Išelské dortíčky · nádivka dle tety</button>
+<button type="button" data-target="kokosove-koule" aria-pressed="false">Kokosové koule</button>
+<button type="button" data-target="kakaove-koule" aria-pressed="false">Kakaové koule</button>
+<button type="button" data-target="den-a-noc" aria-pressed="false">Den a noc</button>
+<button type="button" data-target="orechove-satecky" aria-pressed="false">Ořechové šátečky</button>
+  </div>
+</details>
         </div>
         <p id="no-recipe-match" hidden>Žádný recept neodpovídá hledání.</p>
       </aside>
@@ -446,7 +499,6 @@ Poleva: 1 bílek, 14 dkg cukru přesátého, 1 lžíce citronové šťávy. Pole
         </div>
         <div class="recipe-view classic-view"><section class="recipe-section"><h3>Těsto</h3><ul class="ingredient-list"><li><span>hladká mouka</span><strong>180 g</strong></li><li><span>čokoláda na vaření</span><strong>200 g</strong></li><li><span>ořechy vlašské</span><strong>50 g</strong></li><li><span>cukr moučka</span><strong>180 g</strong></li><li><span>sádlo</span><strong>150 g</strong></li></ul><ol class="method"><li>Smíchej suché ingredience dohromady.</li><li>Rozpusť čokoládu.</li><li>Zpracuj těsto a nech ho v chladu ztuhnout..</li><li> Tvaruj kuličky s důlky a upeč koláčky (spíše sušit než péct).</li></ol></section><section class="recipe-section"><h3>Plnění</h3><ul class="ingredient-list"><li><span>marmeláda</span><strong>na naplnění důlků</strong></li></ul><ol class="method"><li>Po vychladnutí naplň důlky marmeládou.</li></ol></section></div>
         <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Těsto</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Těsto"><table class="trn-table"><colgroup><col class="trn-input"><col span="3"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="3">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">hladká mouka<small>180 g</small></th><td class="trn-step" rowspan="3">Smíchat.</td><td class="trn-step" rowspan="5">Zpracovat těsto a nechat ho v chladu ztuhnout.</td><td class="trn-step" rowspan="5"> Tvarovat kuličky s důlky. Spíše sušit než péct.<strong>Vychladlé koláčky</strong></td></tr><tr><th scope="row">ořechy vlašské<small>50 g</small></th></tr><tr><th scope="row">cukr moučka<small>180 g</small></th></tr><tr><th scope="row">čokoláda na vaření<small>200 g</small></th><td class="trn-step" rowspan="1">Rozpustit.</td></tr><tr><th scope="row">sádlo<small>150 g</small></th><td class="trn-empty"></td></tr></tbody></table></div></section><section class="trn-section"><h3>Plnění</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Plnění"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">Vychladlé koláčky<small>z předchozí části</small></th><td class="trn-step" rowspan="2">Po vychladnutí naplnit důlky marmeládou.<strong>Sádlové koláčky</strong></td></tr><tr><th scope="row">marmeláda<small>na naplnění důlků</small></th></tr></tbody></table></div></section></div>
-        
         <details class="transcript">
           <summary>Přepis původního zápisu</summary>
           <pre>Sádlové koláčky
@@ -498,13 +550,806 @@ Poleva: [oprava: 2] bílky, 15 dkg cukru (i více), citr. šťáva. [Ručně: dr
         </div>
         <div class="recipe-view classic-view"><section class="recipe-section"><h3>Bílkový sníh</h3><ul class="ingredient-list"><li><span>bílek</span><strong>1 ks</strong></li><li><span>moučkový cukr</span><strong>100 g</strong></li><li><span>sůl</span><strong>špetka</strong></li></ul><ol class="method"><li>Do bílku dej špetku soli a vyšlehej při nejvyšších otáčkách.</li><li>Přidej polovinu cukru a znovu zašlehej dotuha.</li><li>Druhou polovinu cukru už do sněhu jen zamíchej.</li></ol></section><section class="recipe-section"><h3>Pusinky</h3><ol class="method"><li>Zdobičkou nastříkat na plech vyložený pečicím papírem.</li><li>Zpočátku suš na minimu v rozmezí 50-100 °C podle dopisku, potom teplotu zvyš.</li></ol></section></div>
         <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Bílkový sníh</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Bílkový sníh"><table class="trn-table"><colgroup><col class="trn-input"><col span="3"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="3">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">bílek<small>1 ks</small></th><td class="trn-step" rowspan="2">Vyšlehat při max. otáčkách.</td><td class="trn-step" rowspan="3">Přidat 1/2 cukru a zašlehat dotuha.</td><td class="trn-step" rowspan="3">Zbytek cukru už jen zamíchat.<strong>Bílkový sníh</strong></td></tr><tr><th scope="row">sůl<small>špetka</small></th></tr><tr><th scope="row">moučkový cukr<small>100 g</small></th><td class="trn-empty"></td></tr></tbody></table></div></section><section class="trn-section"><h3>Pusinky</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Pusinky"><table class="trn-table"><colgroup><col class="trn-input"><col span="2"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="2">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">Bílkový sníh<small>z předchozí části</small></th><td class="trn-step" rowspan="1">Zdobičkou na plech nastříkat pusinky.</td><td class="trn-step" rowspan="1">Sušit na 50-90 °C po dobu 1-3 hod.<strong>Pusinky</strong></td></tr></tbody></table></div></section></div>
-        
         <details class="transcript">
           <summary>Přepis původního zápisu</summary>
           <pre>Pusinky
 
 Na 1 bílek 10 dkg mouč. cukru. Bílky vyšleháme na max. rychlost, co to jde, a přidáme 1/2 cukru (zašleháme opět do tuha), druhou 1/2 cukru už jen zamícháme. [Dopsáno modře: do bílků dáme špetku soli, zpočátku sušíme na min. (50-100 °C), potom zvýšíme teplotu. Zbytek zápisu je zčásti zakrytý.]</pre>
           <a class="no-print" href="src/PXL_20261206_133544841.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-pernicky-s-praskem" hidden>
+        <header class="recipe-heading">
+          <h1>Perníčky s práškem do perníku</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Těsto</h3><ul class="ingredient-list"><li><span>hladká mouka</span><strong>560 g</strong></li><li><span>cukr (druh neuveden)</span><strong>280 g</strong></li><li><span>vejce</span><strong>4 ks</strong></li><li><span>med</span><strong>4 lžíce</strong></li><li><span>máslo</span><strong>100 g</strong></li><li><span>anýz, fenykl, hřebíček a skořice</span><strong>špetka</strong></li><li><span>citronová kůra</span><strong>množství neuvedeno</strong></li><li><span>prášek do perníku</span><strong>1 sáček</strong></li><li><span>kakao</span><strong>trocha</strong></li></ul><ol class="method"><li>Prášek do perníku zamíchej do mouky.</li><li>Zadělej těsto s nahřátým medem a nech odpočinout v chladu.</li></ol></section><section class="recipe-section"><h3>Poleva</h3><ul class="ingredient-list"><li><span>bílek</span><strong>1 ks</strong></li><li><span>cukr (druh neuveden)</span><strong>množství neuvedeno</strong></li><li><span>citronová šťáva</span><strong>množství neuvedeno</strong></li></ul><ol class="method"><li>Cukr dvakrát prosej a umíchej s bílkem a citronovou šťávou. <small class="annotation">část kroku doplněna</small></li></ol></section><section class="recipe-section"><h3>Pečení a zdobení</h3><ul class="ingredient-list"><li><span>vejce na potření</span><strong>množství neuvedeno</strong></li></ul><ol class="method"><li>Vyválej asi na 4 mm, vykroj figurky a upeč v horké troubě.</li><li>Ještě horké potřete vejcem. Po vychladnutí opraš od mouky.</li><li>Ozdob polevou.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Těsto</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Těsto"><table class="trn-table"><colgroup><col class="trn-input"><col span="2"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="2">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">hladká mouka<small>560 g</small></th><td class="trn-step" rowspan="2">Prášek do perníku zamíchat do mouky.</td><td class="trn-step" rowspan="9">Zadělat těsto s nahřátým medem a nechat odpočinout v chladu.<strong>Odleželé těsto</strong></td></tr><tr><th scope="row">prášek do perníku<small>1 sáček</small></th></tr><tr><th scope="row">cukr (druh neuveden)<small>280 g</small></th><td class="trn-empty"></td></tr><tr><th scope="row">vejce<small>4 ks</small></th><td class="trn-empty"></td></tr><tr><th scope="row">med<small>4 lžíce</small></th><td class="trn-empty"></td></tr><tr><th scope="row">máslo<small>100 g</small></th><td class="trn-empty"></td></tr><tr><th scope="row">anýz, fenykl, hřebíček a skořice<small>špetka</small></th><td class="trn-empty"></td></tr><tr><th scope="row">citronová kůra<small>množství neuvedeno</small></th><td class="trn-empty"></td></tr><tr><th scope="row">kakao<small>trocha</small></th><td class="trn-empty"></td></tr></tbody></table></div></section><section class="trn-section"><h3>Poleva</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Poleva"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">bílek<small>1 ks</small></th><td class="trn-step" rowspan="3">Prosetý cukr umíchat s bílkem a citronem.<small class="annotation">část kroku doplněna</small><strong>Cukrová poleva</strong></td></tr><tr><th scope="row">cukr (druh neuveden)<small>množství neuvedeno</small></th></tr><tr><th scope="row">citronová šťáva<small>množství neuvedeno</small></th></tr></tbody></table></div></section><section class="trn-section"><h3>Pečení a zdobení</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Pečení a zdobení"><table class="trn-table"><colgroup><col class="trn-input"><col span="3"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="3">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">Odleželé těsto<small>z předchozí části</small></th><td class="trn-step" rowspan="1">Vyválet asi na 4 mm, vykrojit figurky a upéct v horké troubě.</td><td class="trn-step" rowspan="2">Ještě horké potřít vejcem. Po vychladnutí oprášit od mouky.</td><td class="trn-step" rowspan="3">Ozdobit polevou.<strong>Perníčky</strong></td></tr><tr><th scope="row">vejce na potření<small>množství neuvedeno</small></th><td class="trn-empty"></td></tr><tr><th scope="row">Cukrová poleva<small>z předchozí části</small></th><td class="trn-empty"></td><td class="trn-empty"></td></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>Na fotce je název „Perníčky“. V receptáři je upřesněný podle kypřidla. Dopisek mění okamžik potření na hned po upečení. Málo cukru v polevě podle předlohy prodlužuje schnutí.</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Perníčky s práškem do perníku
+
+56 dkg hl. mouky, 28 dkg cukru, 4 celá vejce, 4 lžíce nahřátého medu, 10 dkg másla, špetka anýzu, fenyklu, hřebíčku, skořice, citron. kůra, 1 prášek do perníku, trocha kakaa. Zaděláme těsto ([ručně: prášek do perníku zamícháme do mouky]), necháme odpočinout v chladu. Vyválíme asi 4 mm silné placky, vykrájíme figurky, pečeme v horké troubě, po vychladnutí oprášíme od mouky a zdobíme polevou. [Ručně: Vejcem potíráme hned po upečení - ještě horké.]
+
+Poleva: 1 bílek, cukr, citr. šťáva. Když se dá málo cukru, dlouho schne. [Ručně: Cukr dvakrát prosít, aby v něm nebyly hrudky.]</pre>
+          <a class="no-print" href="src/PXL_20261206_133521265.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-mravenecnik" hidden>
+        <header class="recipe-heading">
+          <h1>Mravenečník</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Piškot</h3><ul class="ingredient-list"><li><span>vejce</span><strong>5 ks</strong></li><li><span>pískový cukr</span><strong>150 g</strong></li><li><span>polohrubá mouka</span><strong>150 g</strong></li><li><span>tuk na vymazání plechu</span><strong>množství neuvedeno</strong></li><li><span>na vysypání plechu</span><strong>druh a množství neuvedeny</strong></li></ul><ol class="method"><li>Odděl bílky a ušlehej z nich sníh. Žloutky si ponech.</li><li>Zašlehej cukr, potom odložené žloutky.</li><li>Přimíchej mouku a upeč na vymazaném a vysypaném plechu.</li><li>Rozkrájej na 4 postupně se zmenšující pláty.</li></ol></section><section class="recipe-section"><h3>Nádivka</h3><ul class="ingredient-list"><li><span>mléko</span><strong>0,5 l</strong></li><li><span>máslo</span><strong>120 g</strong></li><li><span>bílý tuk (Iva)</span><strong>250 g</strong></li><li><span>cukr (druh neuveden)</span><strong>50 g</strong></li><li><span>vanilkový cukr</span><strong>1 sáček</strong></li><li><span>žloutek</span><strong>1 ks</strong></li></ul><ol class="method"><li>Nahřej mléko, bez varu.</li><li>Přidej máslo, tuk a cukry. V mixéru šlehej 4 minuty.</li><li>Přidej žloutek, nech aspoň 5 hodin v lednici a potom vyšlehej dotuha.</li></ol></section><section class="recipe-section"><h3>Dokončení</h3><ul class="ingredient-list"><li><span>rum (volitelně)</span><strong>na pokapání</strong></li><li><span>rybízová marmeláda</span><strong>množství neuvedeno</strong></li><li><span>ovoce (volitelně)</span><strong>množství neuvedeno</strong></li><li><span>čokoláda (druh neuveden)</span><strong>na nastrouhání</strong></li></ul><ol class="method"><li>Pláty můžeš pokapat rumem. Potři marmeládou a nádivkou, případně přidej ovoce a spoj.</li><li>Pomaž zbylou nádivkou, zdrsni vidličkou a posyp strouhanou čokoládou.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Piškot</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Piškot"><table class="trn-table"><colgroup><col class="trn-input"><col span="4"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="4">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">vejce<small>5 ks</small></th><td class="trn-step" rowspan="1">Oddělit bílky a ušlehat z nich sníh. Žloutky si ponechat.</td><td class="trn-step" rowspan="2">Zašlehat cukr, potom odložené žloutky.</td><td class="trn-step" rowspan="5">Přimíchat mouku a upéct na vymazaném a vysypaném plechu.</td><td class="trn-step" rowspan="5">Rozkrájet na 4 postupně se zmenšující pláty.<strong>Čtyři piškotové pláty</strong></td></tr><tr><th scope="row">pískový cukr<small>150 g</small></th><td class="trn-empty"></td></tr><tr><th scope="row">polohrubá mouka<small>150 g</small></th><td class="trn-empty"></td><td class="trn-empty"></td></tr><tr><th scope="row">tuk na vymazání plechu<small>množství neuvedeno</small></th><td class="trn-empty"></td><td class="trn-empty"></td></tr><tr><th scope="row">na vysypání plechu<small>druh a množství neuvedeny</small></th><td class="trn-empty"></td><td class="trn-empty"></td></tr></tbody></table></div></section><section class="trn-section"><h3>Nádivka</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Nádivka"><table class="trn-table"><colgroup><col class="trn-input"><col span="3"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="3">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">mléko<small>0,5 l</small></th><td class="trn-step" rowspan="1">Nahřát mléko bez varu.</td><td class="trn-step" rowspan="5">Přidat máslo, tuk a cukry. V mixéru šlehat 4 minuty.</td><td class="trn-step" rowspan="6">Přidat žloutek, nechat aspoň 5 hodin v lednici a potom vyšlehat dotuha.<strong>Vyšlehaná nádivka</strong></td></tr><tr><th scope="row">máslo<small>120 g</small></th><td class="trn-empty"></td></tr><tr><th scope="row">bílý tuk (Iva)<small>250 g</small></th><td class="trn-empty"></td></tr><tr><th scope="row">cukr (druh neuveden)<small>50 g</small></th><td class="trn-empty"></td></tr><tr><th scope="row">vanilkový cukr<small>1 sáček</small></th><td class="trn-empty"></td></tr><tr><th scope="row">žloutek<small>1 ks</small></th><td class="trn-empty"></td><td class="trn-empty"></td></tr></tbody></table></div></section><section class="trn-section"><h3>Dokončení</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Dokončení"><table class="trn-table"><colgroup><col class="trn-input"><col span="2"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="2">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">Čtyři piškotové pláty<small>z předchozí části</small></th><td class="trn-step" rowspan="5">Pláty případně pokapat rumem. Potřít marmeládou a nádivkou, případně přidat ovoce a spojit.</td><td class="trn-step" rowspan="6">Pomazat zbylou nádivkou, zdrsnit vidličkou a posypat strouhanou čokoládou.<strong>Mravenečník</strong></td></tr><tr><th scope="row">rum (volitelně)<small>na pokapání</small></th></tr><tr><th scope="row">rybízová marmeláda<small>množství neuvedeno</small></th></tr><tr><th scope="row">Vyšlehaná nádivka<small>z předchozí části</small></th></tr><tr><th scope="row">ovoce (volitelně)<small>množství neuvedeno</small></th></tr><tr><th scope="row">čokoláda (druh neuveden)<small>na nastrouhání</small></th><td class="trn-empty"></td></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>Teplota a doba pečení piškotu nejsou uvedené. Jednotku u vanilkového cukru vykládám jako sáček.</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Mravenečník
+
+5 vajec, 15 dkg pískového cukru, 15 dkg polohr. mouky. Ušlehat bílky na sníh, zašlehat cukr, potom žloutky a mouku, péct na vymaz. a vysyp. plechu. Piškot rozkrájet na 4 pláty, které se postupně zmenšují a slepují se nádivkou.
+
+Nádivka: 1/2 l mléka, 12 dkg másla, 25 dkg tuku Iva, 5 dkg cukru, 1 vanilkový cukr, 1 žloutek. Mléko nahřát, ale nevařit, přidat ostatní suroviny a v mixéru šlehat 4 min, pak přidat žloutek. Umixovanou směs dáme do lednice nejméně na 5 hod, potom vyšleháme do tuha.
+
+Rozkrájené pláty můžeme pokapat rumem, potřeme rybízovou marmeládou a nádivkou, do které můžeme klást ovoce. Nádivkou pomažeme celý moučník, vidličkou zdrsníme a posypeme strouhanou čokoládou.</pre>
+          <a class="no-print" href="src/PXL_20261206_133515172.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-placicky-z-bilku" hidden>
+        <header class="recipe-heading">
+          <h1>Placičky z bílků</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Placičky</h3><ul class="ingredient-list"><li><span>bílek</span><strong>5 ks</strong></li><li><span>cukr (druh neuveden)</span><strong>170 g</strong></li><li><span>hrubá mouka</span><strong>50 g</strong></li><li><span>máslo</span><strong>35 g</strong></li><li><span>ořechy (druh neuveden)</span><strong>100 g</strong></li></ul><ol class="method"><li>Ušlehej tuhý sníh.</li><li>Přidej rozpuštěné máslo a ostatní suroviny včetně mletých ořechů. Zamíchej, vytvoř malé placičky a na plechu spíš suš.</li></ol></section><section class="recipe-section"><h3>Slepení</h3><ul class="ingredient-list"><li><span>nádivka</span><strong>druh a množství neuvedeny</strong></li></ul><ol class="method"><li>Slep nádivkou.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Placičky</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Placičky"><table class="trn-table"><colgroup><col class="trn-input"><col span="2"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="2">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">bílek<small>5 ks</small></th><td class="trn-step" rowspan="1">Ušlehat tuhý sníh.</td><td class="trn-step" rowspan="5">Přidat rozpuštěné máslo a ostatní suroviny včetně mletých ořechů. Zamíchat, vytvořit malé placičky a na plechu spíš sušit.<strong>Sušené placičky</strong></td></tr><tr><th scope="row">máslo<small>35 g</small></th><td class="trn-empty"></td></tr><tr><th scope="row">cukr (druh neuveden)<small>170 g</small></th><td class="trn-empty"></td></tr><tr><th scope="row">hrubá mouka<small>50 g</small></th><td class="trn-empty"></td></tr><tr><th scope="row">ořechy (druh neuveden)<small>100 g</small></th><td class="trn-empty"></td></tr></tbody></table></div></section><section class="trn-section"><h3>Slepení</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Slepení"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">Sušené placičky<small>z předchozí části</small></th><td class="trn-step" rowspan="2">Slepit nádivkou.<strong>Placičky z bílků</strong></td></tr><tr><th scope="row">nádivka<small>druh a množství neuvedeny</small></th></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>Předloha neuvádí složení nádivky ani čas nebo teplotu sušení.</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Placičky z bílků
+
+5 bílků, 17 dkg cukru, 5 dkg hrubé mouky, 3,5 dkg rozpuštěného másla, 10 dkg mletých ořechů. Z bílků ušlehat tuhý sníh, přidat rozpuštěné máslo a vše ostatní, zamíchat a dělat malé placičky na plech. Spíše sušíme, potom slepovat nádivkou.</pre>
+          <a class="no-print" href="src/PXL_20261206_133526302.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-cokoladove-kulicky" hidden>
+        <header class="recipe-heading">
+          <h1>Čokoládové kuličky</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Hmota</h3><ul class="ingredient-list"><li><span>bílý tuk (Iva)</span><strong>0,5 kg</strong></li><li><span>cukr (druh neuveden)</span><strong>300 g</strong></li><li><span>160 g strouhané čokolády nebo 160 g kakaa</span></li><li><span>bramborový škrob</span><strong>2 lžíce</strong></li><li><span>vejce</span><strong>6 ks</strong></li><li><span>kokos</span><strong>trochu</strong></li></ul><ol class="method"><li>Rozpusť tuk s cukrem na mírném ohni.</li><li>Přidej čokoládu nebo kakao a bramborový škrob.</li><li>V jiném hrnci ušlehej celá vejce v páře a nech je vychladnout.</li><li>Dej vše dohromady, přidej trochu kokosu a vytvaruj kuličky.</li></ol></section><section class="recipe-section"><h3>Obalení</h3><ul class="ingredient-list"><li><span>kokos na obalení nebo kakao na obalení</span></li></ul><ol class="method"><li>Obal v kokosu nebo kakau.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Hmota</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Hmota"><table class="trn-table"><colgroup><col class="trn-input"><col span="3"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="3">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">bílý tuk (Iva)<small>0,5 kg</small></th><td class="trn-step" rowspan="2">Rozpustit tuk s cukrem na mírném ohni.</td><td class="trn-step" rowspan="4">Přidat čokoládu nebo kakao a bramborový škrob.</td><td class="trn-step" rowspan="6">Dát vše dohromady, přidat trochu kokosu a vytvarovat kuličky.<strong>Kuličky</strong></td></tr><tr><th scope="row">cukr (druh neuveden)<small>300 g</small></th></tr><tr><th scope="row">160 g strouhané čokolády nebo 160 g kakaa</th><td class="trn-empty"></td></tr><tr><th scope="row">bramborový škrob<small>2 lžíce</small></th><td class="trn-empty"></td></tr><tr><th scope="row">vejce<small>6 ks</small></th><td class="trn-step" rowspan="1">V jiném hrnci ušlehat celá vejce v páře a nechat je vychladnout.</td><td class="trn-empty"></td></tr><tr><th scope="row">kokos<small>trochu</small></th><td class="trn-empty"></td><td class="trn-empty"></td></tr></tbody></table></div></section><section class="trn-section"><h3>Obalení</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Obalení"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">Kuličky<small>z předchozí části</small></th><td class="trn-step" rowspan="2">Obalit v kokosu nebo kakau.<strong>Čokoládové kuličky</strong></td></tr><tr><th scope="row">kokos na obalení nebo kakao na obalení</th></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>Společný údaj pro čokoládu nebo kakao odpovídá po přepočtu 160 g.</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Čokoládové kuličky
+
+1/2 kg bílého tuku (Iva) a 30 dkg cukru rozpustí se na mírném ohni. Přidá se 16 dkg strouhané čokolády nebo kakaa a 2 lžíce bramborové moučky. 6 celých vajec v jiném hrnci ušlehat v páře a nechat vychladnout. Všechno dát dohromady a přidat trochu kokosu. Dělají se kuličky, ty se obalují v kokosu či kakau.</pre>
+          <a class="no-print" href="src/PXL_20261206_133531088.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-kornoutky" hidden>
+        <header class="recipe-heading">
+          <h1>Kornoutky</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Těsto</h3><ul class="ingredient-list"><li><span>vejce</span><strong>2 ks</strong></li><li><span>cukr (druh neuveden)</span><strong>120 g</strong></li><li><span>hladká mouka</span><strong>60 g</strong></li></ul><ol class="method"><li>Tři suroviny asi 10 minut.</li></ol></section><section class="recipe-section"><h3>Pečení a plnění</h3><ul class="ingredient-list"><li><span>máslo</span><strong>na potření papíru</strong></li><li><span>krém</span><strong>druh a množství neuvedeny</strong></li></ul><ol class="method"><li>Plech vylož pečicím papírem a potři máslem. Rozetři malé hromádky těsta na placičky a upeč v horké troubě.</li><li>Ještě horké placičky stoč, nejlépe na plechu ponechaném ve vypnuté teplé troubě.</li><li>Kornoutky naplň krémem.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Těsto</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Těsto"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">vejce<small>2 ks</small></th><td class="trn-step" rowspan="3">Třít suroviny asi 10 minut.<strong>Těsto</strong></td></tr><tr><th scope="row">cukr (druh neuveden)<small>120 g</small></th></tr><tr><th scope="row">hladká mouka<small>60 g</small></th></tr></tbody></table></div></section><section class="trn-section"><h3>Pečení a plnění</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Pečení a plnění"><table class="trn-table"><colgroup><col class="trn-input"><col span="3"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="3">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">Těsto<small>z předchozí části</small></th><td class="trn-step" rowspan="2">Plech vyložit pečicím papírem a potřít máslem. Rozetřít malé hromádky těsta na placičky a upéct v horké troubě.</td><td class="trn-step" rowspan="2">Ještě horké placičky stočit, nejlépe na plechu ponechaném ve vypnuté teplé troubě.</td><td class="trn-step" rowspan="3">Kornoutky naplnit krémem.<strong>Kornoutky</strong></td></tr><tr><th scope="row">máslo<small>na potření papíru</small></th></tr><tr><th scope="row">krém<small>druh a množství neuvedeny</small></th><td class="trn-empty"></td><td class="trn-empty"></td></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>Cukru má být hmotnost dvou vajec, mouky jednoho. Na součet jsem použil ruční příklad 120 g a 60 g. Na okraji je dopsáno zřejmě 180 °C, další údaj je neúplný.</li><li>Na stejné fotce je samostatný čokoládový krém ke kornoutkům.</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Kornoutky
+
+Co váží 2 vejce, tolik cukru, o 1 vejce méně hl. mouky. Třeme asi 10 min. Na plech dáme malé hromádky, rozetřeme na placičky, pečeme v horké troubě. Upečené a ještě horké stáčíme do kornoutků, nejlépe ještě na plechu, který necháme v horké vyp. troubě. Plníme krémem. [Ručně: 2 vejce, 120 g cukru, 60 g mouky. Plech vyložit papírem na pečení a potřít máslem. Pak jdou placičky skvěle odlepovat.]</pre>
+          <a class="no-print" href="src/PXL_20261206_133531088.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-mocca" hidden>
+        <header class="recipe-heading">
+          <h1>Mocca</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Těsto</h3><ul class="ingredient-list"><li><span>hladká mouka</span><strong>300 g</strong></li><li><span>cukr (druh neuveden)</span><strong>100 g</strong></li><li><span>tuk (druh neuveden)</span><strong>200 g</strong></li><li><span>žloutek</span><strong>2 ks</strong></li><li><span>zrnková káva</span><strong>trocha</strong></li></ul><ol class="method"><li>Předloha uvádí seznam surovin. Postup k těstu zde chybí.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Těsto</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Těsto"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">hladká mouka<small>300 g</small></th><td class="trn-step" rowspan="5">Připravit suroviny na těsto (postup neuveden).<strong>Suroviny na Mocca</strong></td></tr><tr><th scope="row">cukr (druh neuveden)<small>100 g</small></th></tr><tr><th scope="row">tuk (druh neuveden)<small>200 g</small></th></tr><tr><th scope="row">žloutek<small>2 ks</small></th></tr><tr><th scope="row">zrnková káva<small>trocha</small></th></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>Ke sladkosti je na stejné fotce kávová nádivka.</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Mocca
+
+30 dkg hl. mouky, 10 dkg cukru, 20 dkg tuku, 2 žloutky, trocha zrnkové kávy.</pre>
+          <a class="no-print" href="src/PXL_20261206_133531088.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-kavova-nadivka" hidden>
+        <header class="recipe-heading">
+          <h1>Kávová nádivka</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Kávový základ</h3><ul class="ingredient-list"><li><span>žloutek</span><strong>4 ks</strong></li><li><span>cukr (druh neuveden)</span><strong>120 g</strong></li><li><span>hladká mouka</span><strong>1 káv. lžička</strong></li><li><span>černá káva</span><strong>0,125 l</strong></li></ul><ol class="method"><li>Na plotně míchej do zhoustnutí a nech vychladnout.</li></ol></section><section class="recipe-section"><h3>Dokončení</h3><ul class="ingredient-list"><li><span>máslo</span><strong>150 g</strong></li></ul><ol class="method"><li>Přidej máslo.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Kávový základ</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Kávový základ"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">žloutek<small>4 ks</small></th><td class="trn-step" rowspan="4">Na plotně míchat do zhoustnutí a nechat vychladnout.<strong>Vychladlý kávový základ</strong></td></tr><tr><th scope="row">cukr (druh neuveden)<small>120 g</small></th></tr><tr><th scope="row">hladká mouka<small>1 káv. lžička</small></th></tr><tr><th scope="row">černá káva<small>0,125 l</small></th></tr></tbody></table></div></section><section class="trn-section"><h3>Dokončení</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Dokončení"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">Vychladlý kávový základ<small>z předchozí části</small></th><td class="trn-step" rowspan="2">Přidat máslo.<strong>Kávová nádivka</strong></td></tr><tr><th scope="row">máslo<small>150 g</small></th></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>Předloha uvádí, že je vhodná k Mocca.</li><li>U mouky je uvedená jen „káv. lž.“. V seznamu počítám jednu.</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Kávová nádivka
+
+Vhodné k Mocca. 4 žloutky, 12 dkg cukru, káv. lž. hl. mouky, 1/8 l černé kávy. Míchá se na plotně do zhoustnutí, nechat vychladnout a přidat 15 dkg másla.</pre>
+          <a class="no-print" href="src/PXL_20261206_133531088.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-cokoladovy-krem-ke-kornoutkum" hidden>
+        <header class="recipe-heading">
+          <h1>Čokoládový krém ke kornoutkům</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Krém</h3><ul class="ingredient-list"><li><span>máslo</span><strong>125 g</strong></li><li><span>moučkový cukr</span><strong>35 g</strong></li><li><span>vejce (velké)</span><strong>1 ks</strong></li><li><span>čokoláda (druh neuveden)</span><strong>150 g</strong></li></ul><ol class="method"><li>Našlehej měkké máslo s moučkovým cukrem.</li><li>Přidej vejce a rozpuštěnou vychladlou čokoládu. Vše prošlehej a plň ještě zatepla.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Krém</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Krém"><table class="trn-table"><colgroup><col class="trn-input"><col span="2"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="2">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">máslo<small>125 g</small></th><td class="trn-step" rowspan="2">Našlehat měkké máslo s moučkovým cukrem.</td><td class="trn-step" rowspan="4">Přidat vejce a rozpuštěnou vychladlou čokoládu. Vše prošlehat a plnit ještě zatepla.<strong>Čokoládový krém</strong></td></tr><tr><th scope="row">moučkový cukr<small>35 g</small></th></tr><tr><th scope="row">vejce (velké)<small>1 ks</small></th><td class="trn-empty"></td></tr><tr><th scope="row">čokoláda (druh neuveden)<small>150 g</small></th><td class="trn-empty"></td></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>Ručně dopsaná náplň u kornoutků. Na okraji je upozornění nenechat náplň moc ztuhnout.</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Čokoládový krém ke kornoutkům
+
+Výborná náplň ke kornoutkům: 125 g měkkého másla, našlehat, 35 g moučkového cukru, 1 velké vejce, 150 g rozpuštěné a vychladlé čokolády. Vše prošlehat a naplnit kornoutky ještě zatepla. Nenechat náplň moc ztuhnout.</pre>
+          <a class="no-print" href="src/PXL_20261206_133531088.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-cokoladove-trojhranky" hidden>
+        <header class="recipe-heading">
+          <h1>Čokoládové trojhránky</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Těsto</h3><ul class="ingredient-list"><li><span>hladká mouka</span><strong>300 g</strong></li><li><span>prášek do pečiva</span><strong>špetka</strong></li><li><span>cukr (druh neuveden)</span><strong>150 g</strong></li><li><span>máslo</span><strong>150 g</strong></li><li><span>žloutek</span><strong>3 ks</strong></li><li><span>čokoláda (druh neuveden)</span><strong>120 g</strong></li><li><span>citronová kůra</span><strong>množství neuvedeno</strong></li><li><span>skořice</span><strong>množství neuvedeno</strong></li></ul><ol class="method"><li>Vypracuj těsto se strouhanou čokoládou, nech půl hodiny odpočinout a vykrajuj trojhránky.</li><li>Upeč trojhránky. Čas a teplota nejsou v předloze. <small class="annotation">část kroku doplněna</small></li></ol></section><section class="recipe-section"><h3>Zdobení</h3><ul class="ingredient-list"><li><span>čokoláda (druh neuveden)</span><strong>na zdobení</strong></li><li><span>mandle</span><strong>na zdobení</strong></li></ul><ol class="method"><li>Ozdob čokoládou a oloupanou mandlí.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Těsto</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Těsto"><table class="trn-table"><colgroup><col class="trn-input"><col span="2"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="2">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">hladká mouka<small>300 g</small></th><td class="trn-step" rowspan="8">Vypracovat těsto se strouhanou čokoládou, nechat půl hodiny odpočinout a vykrajovat trojhránky.</td><td class="trn-step" rowspan="8">Upéct (čas a teplota neuvedeny).<small class="annotation">část kroku doplněna</small><strong>Trojhránky</strong></td></tr><tr><th scope="row">prášek do pečiva<small>špetka</small></th></tr><tr><th scope="row">cukr (druh neuveden)<small>150 g</small></th></tr><tr><th scope="row">máslo<small>150 g</small></th></tr><tr><th scope="row">žloutek<small>3 ks</small></th></tr><tr><th scope="row">čokoláda (druh neuveden)<small>120 g</small></th></tr><tr><th scope="row">citronová kůra<small>množství neuvedeno</small></th></tr><tr><th scope="row">skořice<small>množství neuvedeno</small></th></tr></tbody></table></div></section><section class="trn-section"><h3>Zdobení</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Zdobení"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">Trojhránky<small>z předchozí části</small></th><td class="trn-step" rowspan="3">Ozdobit čokoládou a oloupanou mandlí.<strong>Čokoládové trojhránky</strong></td></tr><tr><th scope="row">čokoláda (druh neuveden)<small>na zdobení</small></th></tr><tr><th scope="row">mandle<small>na zdobení</small></th></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>Ruční poznámka v horním rohu je příliš nevýrazná pro spolehlivý přepis.</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Čokoládové trojhránky
+
+30 dkg hl. mouky, špetka prášku do pečiva, 15 dkg cukru, 15 dkg másla, 3 žloutky, 12 dkg strouhané čokolády, citr. kůra, skořice. Vypracovat těsto, nechat 1/2 h odpočinout, vykrajovat trojhránky, zdobíme čokoládou a oloupanou mandlí.</pre>
+          <a class="no-print" href="src/PXL_20261206_133534222.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-vosi-hnizda-orechova" hidden>
+        <header class="recipe-heading">
+          <h1>Vosí hnízda ořechová</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Těsto</h3><ul class="ingredient-list"><li><span>ořechy (druh neuveden)</span><strong>200 g</strong></li><li><span>cukr (druh neuveden)</span><strong>200 g</strong></li><li><span>skořice</span><strong>množství neuvedeno</strong></li><li><span>vejce</span><strong>1 ks</strong></li><li><span>citronová šťáva</span><strong>množství neuvedeno</strong></li></ul><ol class="method"><li>Zpracuj suroviny s mletými ořechy a vytvaruj hnízda. <small class="annotation">část kroku doplněna</small></li></ol></section><section class="recipe-section"><h3>Dokončení</h3><ul class="ingredient-list"><li><span>linecká kolečka</span><strong>spodky podle počtu hnízd</strong></li></ul><ol class="method"><li>Předloha uvádí spodky z lineckého těsta.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Těsto</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Těsto"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">ořechy (druh neuveden)<small>200 g</small></th><td class="trn-step" rowspan="5">Zpracovat a vytvarovat hnízda.<small class="annotation">část kroku doplněna</small><strong>Vytvarovaná hnízda</strong></td></tr><tr><th scope="row">cukr (druh neuveden)<small>200 g</small></th></tr><tr><th scope="row">skořice<small>množství neuvedeno</small></th></tr><tr><th scope="row">vejce<small>1 ks</small></th></tr><tr><th scope="row">citronová šťáva<small>množství neuvedeno</small></th></tr></tbody></table></div></section><section class="trn-section"><h3>Dokončení</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Dokončení"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">Vytvarovaná hnízda<small>z předchozí části</small></th><td class="trn-step" rowspan="2">Použít spodky z lineckého těsta.<strong>Vosí hnízda ořechová</strong></td></tr><tr><th scope="row">linecká kolečka<small>spodky podle počtu hnízd</small></th></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>Předloha nepopisuje postup ani náplň.</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Vosí hnízda ořechová
+
+20 dkg mletých ořechů, 20 dkg cukru, skořice, 1 celé vejce, citr. šťáva. Spodky z lineckého těsta.</pre>
+          <a class="no-print" href="src/PXL_20261206_133534222.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-vosi-hnizda-kokosova" hidden>
+        <header class="recipe-heading">
+          <h1>Vosí hnízda kokosová</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Těsto</h3><ul class="ingredient-list"><li><span>cukr (druh neuveden)</span><strong>0,5 kg</strong></li><li><span>kokos</span><strong>150 g</strong></li><li><span>bílek</span><strong>1 ks</strong></li><li><span>rum</span><strong>3 lžíce</strong></li><li><span>vanilkový cukr</span><strong>množství neuvedeno</strong></li><li><span>máslo</span><strong>70 g</strong></li><li><span>sušené mléko</span><strong>množství neuvedeno</strong></li></ul><ol class="method"><li>Zpracuj suroviny a vytvaruj hnízda. <small class="annotation">část kroku doplněna</small></li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Těsto</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Těsto"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">cukr (druh neuveden)<small>0,5 kg</small></th><td class="trn-step" rowspan="7">Zpracovat a vytvarovat hnízda.<small class="annotation">část kroku doplněna</small><strong>Vosí hnízda kokosová</strong></td></tr><tr><th scope="row">kokos<small>150 g</small></th></tr><tr><th scope="row">bílek<small>1 ks</small></th></tr><tr><th scope="row">rum<small>3 lžíce</small></th></tr><tr><th scope="row">vanilkový cukr<small>množství neuvedeno</small></th></tr><tr><th scope="row">máslo<small>70 g</small></th></tr><tr><th scope="row">sušené mléko<small>množství neuvedeno</small></th></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>Předloha má jen suroviny a ilustrační fotku. Náplň a spodky nepopisuje.</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Vosí hnízda kokosová
+
+1/2 kg cukru, 15 dkg kokosu, 1 bílek, 3 lžíce rumu, vanilkový cukr, 7 dkg másla, sušené mléko.</pre>
+          <a class="no-print" href="src/PXL_20261206_133534222.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-vosi-hnizda-kakaova-napln-2" hidden>
+        <header class="recipe-heading">
+          <h1>Vosí hnízda kakaová · náplň č. 2</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Těsto a tvarování</h3><ul class="ingredient-list"><li><span>dětské piškoty</span><strong>250 g</strong></li><li><span>máslo</span><strong>140 g</strong></li><li><span>cukr (druh neuveden)</span><strong>240 g</strong></li><li><span>kakao</span><strong>30 g</strong></li><li><span>slazené kondenzované mléko</span><strong>4 lžíce</strong></li><li><span>rum</span><strong>2 lžíce</strong></li><li><span>cukr (druh neuveden)</span><strong>na obalení</strong></li></ul><ol class="method"><li>Utři máslo s cukrem.</li><li>Přidej ostatní, mleté piškoty nakonec. Vytvoř kuličky.</li><li>Obal v cukru, vtlač do formičky a vařečkou udělej důlky.</li></ol></section><section class="recipe-section"><h3>Náplň č. 2</h3><ul class="ingredient-list"><li><span>máslo</span><strong>60 g</strong></li><li><span>cukr (druh neuveden)</span><strong>50 g</strong></li><li><span>žloutek</span><strong>1 ks</strong></li><li><span>rum</span><strong>1 lžíce</strong></li></ul><ol class="method"><li>Utři ingredience do krému. <small class="annotation">část kroku doplněna</small></li></ol></section><section class="recipe-section"><h3>Dokončení</h3><ul class="ingredient-list"><li><span>linecká kolečka</span><strong>podle počtu hnízd</strong></li></ul><ol class="method"><li>Naplň a přiklop lineckým kolečkem.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Těsto a tvarování</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Těsto a tvarování"><table class="trn-table"><colgroup><col class="trn-input"><col span="3"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="3">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">máslo<small>140 g</small></th><td class="trn-step" rowspan="2">Utřít máslo s cukrem.</td><td class="trn-step" rowspan="6">Přidat ostatní suroviny, mleté piškoty nakonec. Vytvořit kuličky.</td><td class="trn-step" rowspan="7">Obalit v cukru, vtlačit do formičky a vařečkou udělat důlky.<strong>Vytvarovaná hnízda</strong></td></tr><tr><th scope="row">cukr (druh neuveden)<small>240 g</small></th></tr><tr><th scope="row">kakao<small>30 g</small></th><td class="trn-empty"></td></tr><tr><th scope="row">slazené kondenzované mléko<small>4 lžíce</small></th><td class="trn-empty"></td></tr><tr><th scope="row">rum<small>2 lžíce</small></th><td class="trn-empty"></td></tr><tr><th scope="row">dětské piškoty<small>250 g</small></th><td class="trn-empty"></td></tr><tr><th scope="row">cukr (druh neuveden)<small>na obalení</small></th><td class="trn-empty"></td><td class="trn-empty"></td></tr></tbody></table></div></section><section class="trn-section"><h3>Náplň č. 2</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Náplň č. 2"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">máslo<small>60 g</small></th><td class="trn-step" rowspan="4">Utřít krém.<small class="annotation">část kroku doplněna</small><strong>Náplň č. 2</strong></td></tr><tr><th scope="row">cukr (druh neuveden)<small>50 g</small></th></tr><tr><th scope="row">žloutek<small>1 ks</small></th></tr><tr><th scope="row">rum<small>1 lžíce</small></th></tr></tbody></table></div></section><section class="trn-section"><h3>Dokončení</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Dokončení"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">Vytvarovaná hnízda<small>z předchozí části</small></th><td class="trn-step" rowspan="3">Naplnit a přiklopit lineckým kolečkem.<strong>Vosí hnízda</strong></td></tr><tr><th scope="row">Náplň č. 2<small>z předchozí části</small></th></tr><tr><th scope="row">linecká kolečka<small>podle počtu hnízd</small></th></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>Ručně dopsaná náplň č. 2 je odškrtnutá. Tištěná náplň č. 1 je v druhé kartě téhož receptu.</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Vosí hnízda kakaová · náplň č. 2
+
+25 dkg dětských piškotů, 14 dkg másla, 24 dkg cukru, 3 dkg kakaa, 4 lžíce slaz. kondenz. mléka, 2 lžíce rumu. Máslo utřeme s cukrem, přidáme ostatní, nakonec mleté piškoty. Tvoříme kuličky, obalujeme v cukru a vtlačíme do formičky, vařečkou děláme důlky, plníme náplní, přiklopíme lineckým kolečkem.
+
+[Ručně: Náplň č. 2: 6 dkg másla, 5 dkg cukru, 1 žloutek + 1 lžíce rumu.]</pre>
+          <a class="no-print" href="src/PXL_20261206_133534222.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-vosi-hnizda-kakaova-napln-1" hidden>
+        <header class="recipe-heading">
+          <h1>Vosí hnízda kakaová · náplň č. 1</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Těsto a tvarování</h3><ul class="ingredient-list"><li><span>dětské piškoty</span><strong>250 g</strong></li><li><span>máslo</span><strong>140 g</strong></li><li><span>cukr (druh neuveden)</span><strong>240 g</strong></li><li><span>kakao</span><strong>30 g</strong></li><li><span>slazené kondenzované mléko</span><strong>4 lžíce</strong></li><li><span>rum</span><strong>2 lžíce</strong></li><li><span>cukr (druh neuveden)</span><strong>na obalení</strong></li></ul><ol class="method"><li>Utři máslo s cukrem.</li><li>Přidej ostatní, mleté piškoty nakonec. Vytvoř kuličky.</li><li>Obal v cukru, vtlač do formičky a vařečkou udělej důlky.</li></ol></section><section class="recipe-section"><h3>Náplň č. 1</h3><ul class="ingredient-list"><li><span>vejce</span><strong>2 ks</strong></li><li><span>máslo</span><strong>150 g</strong></li><li><span>cukr (druh neuveden)</span><strong>140 g</strong></li><li><span>rum</span><strong>4 lžíce</strong></li></ul><ol class="method"><li>Odděl bílky a žloutky. Bílky, půlku cukru a rum ušlehej ve vodní lázni do husté pěny. Zbytek utři a přidej bílkový krém.</li></ol></section><section class="recipe-section"><h3>Dokončení</h3><ul class="ingredient-list"><li><span>linecká kolečka</span><strong>podle počtu hnízd</strong></li></ul><ol class="method"><li>Naplň a přiklop lineckým kolečkem.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Těsto a tvarování</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Těsto a tvarování"><table class="trn-table"><colgroup><col class="trn-input"><col span="3"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="3">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">máslo<small>140 g</small></th><td class="trn-step" rowspan="2">Utřít máslo s cukrem.</td><td class="trn-step" rowspan="6">Přidat ostatní suroviny, mleté piškoty nakonec. Vytvořit kuličky.</td><td class="trn-step" rowspan="7">Obalit v cukru, vtlačit do formičky a vařečkou udělat důlky.<strong>Vytvarovaná hnízda</strong></td></tr><tr><th scope="row">cukr (druh neuveden)<small>240 g</small></th></tr><tr><th scope="row">kakao<small>30 g</small></th><td class="trn-empty"></td></tr><tr><th scope="row">slazené kondenzované mléko<small>4 lžíce</small></th><td class="trn-empty"></td></tr><tr><th scope="row">rum<small>2 lžíce</small></th><td class="trn-empty"></td></tr><tr><th scope="row">dětské piškoty<small>250 g</small></th><td class="trn-empty"></td></tr><tr><th scope="row">cukr (druh neuveden)<small>na obalení</small></th><td class="trn-empty"></td><td class="trn-empty"></td></tr></tbody></table></div></section><section class="trn-section"><h3>Náplň č. 1</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Náplň č. 1"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">vejce<small>2 ks</small></th><td class="trn-step" rowspan="4">Bílky, ½ cukru a rum šlehat v lázni. Ostatní utřít, spojit.<strong>Náplň č. 1</strong></td></tr><tr><th scope="row">máslo<small>150 g</small></th></tr><tr><th scope="row">cukr (druh neuveden)<small>140 g</small></th></tr><tr><th scope="row">rum<small>4 lžíce</small></th></tr></tbody></table></div></section><section class="trn-section"><h3>Dokončení</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Dokončení"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">Vytvarovaná hnízda<small>z předchozí části</small></th><td class="trn-step" rowspan="3">Naplnit a přiklopit lineckým kolečkem.<strong>Vosí hnízda</strong></td></tr><tr><th scope="row">Náplň č. 1<small>z předchozí části</small></th></tr><tr><th scope="row">linecká kolečka<small>podle počtu hnízd</small></th></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>Jde o tištěnou náplň. Ručně dopsaná náplň č. 2 je v druhé kartě téhož receptu.</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Vosí hnízda kakaová · náplň č. 1
+
+25 dkg dětských piškotů, 14 dkg másla, 24 dkg cukru, 3 dkg kakaa, 4 lžíce slaz. kondenz. mléka, 2 lžíce rumu. Máslo utřeme s cukrem, přidáme ostatní, nakonec mleté piškoty. Tvoříme kuličky, obalujeme v cukru a vtlačíme do formičky, vařečkou děláme důlky, plníme náplní, přiklopíme lineckým kolečkem.
+
+Náplň č. 1: 2 vejce, 15 dkg másla, 14 dkg cukru, 4 lžíce rumu. Bílky, 1/2 cukru, rum ušleháme ve vod. lázni do husté pěny. Ost. utřeme a přidáme bílk. krém.</pre>
+          <a class="no-print" href="src/PXL_20261206_133534222.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-hrozinkove-cukrovi" hidden>
+        <header class="recipe-heading">
+          <h1>Hrozinkové cukroví</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <p class="recipe-yield"><strong>Výtěžnost na dávku</strong> asi 36 kousků</p>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Těsto a pečení</h3><ul class="ingredient-list"><li><span>hladká mouka</span><strong>40 g</strong></li><li><span>cukr (druh neuveden)</span><strong>140 g</strong></li><li><span>citronová kůra</span><strong>množství neuvedeno</strong></li><li><span>hřebíček</span><strong>počet v poznámce je nejasný</strong></li><li><span>skořice</span><strong>trocha</strong></li><li><span>mandle</span><strong>140 g</strong></li><li><span>rozinky</span><strong>70 g</strong></li><li><span>žloutek</span><strong>2 ks</strong></li><li><span>vejce (volitelně)</span><strong>1 ks</strong></li></ul><ol class="method"><li>Zpracuj těsto s nasekanými mandlemi a rozinkami. Ruční poznámka připouští vejce navíc.</li><li>Tvaruj velmi malé kousky, protože se rozlijí. Ruční údaj se čte asi 180 °C a 10-15 minut.</li></ol></section><section class="recipe-section"><h3>Poleva</h3><ul class="ingredient-list"><li><span>citronová poleva</span><strong>na potření</strong></li></ul><ol class="method"><li>Upečené cukroví potři citronovou polevou.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Těsto a pečení</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Těsto a pečení"><table class="trn-table"><colgroup><col class="trn-input"><col span="2"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="2">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">hladká mouka<small>40 g</small></th><td class="trn-step" rowspan="9">Zpracovat těsto s nasekanými mandlemi a rozinkami. Podle ruční poznámky případně přidat vejce navíc.</td><td class="trn-step" rowspan="9">Tvarovat velmi malé kousky, protože se při pečení rozlijí. Péct asi 10–15 minut při 180 °C (hůř čitelný údaj v rukopisu).<strong>Upečené cukroví</strong></td></tr><tr><th scope="row">cukr (druh neuveden)<small>140 g</small></th></tr><tr><th scope="row">citronová kůra<small>množství neuvedeno</small></th></tr><tr><th scope="row">hřebíček<small>počet v poznámce je nejasný</small></th></tr><tr><th scope="row">skořice<small>trocha</small></th></tr><tr><th scope="row">mandle<small>140 g</small></th></tr><tr><th scope="row">rozinky<small>70 g</small></th></tr><tr><th scope="row">žloutek<small>2 ks</small></th></tr><tr><th scope="row">vejce (volitelně)<small>1 ks</small></th></tr></tbody></table></div></section><section class="trn-section"><h3>Poleva</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Poleva"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">Upečené cukroví<small>z předchozí části</small></th><td class="trn-step" rowspan="2">Upečené cukroví potřít citronovou polevou.<strong>Hrozinkové cukroví</strong></td></tr><tr><th scope="row">citronová poleva<small>na potření</small></th></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>Ruční poznámka doporučuje dvojnásobnou dávku a opravdu malé placaté hromádky. Podmínka u vejce navíc je hůř čitelná.</li><li>Číslo před hřebíčkem je přepsané a nelze je spolehlivě přečíst. Čas a teplota jsou ruční a částečně neostré.</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Hrozinkové cukroví
+
+4 dkg hl. mouky, 14 dkg cukru, citr. kůra, [přepsaný počet] roztlučeného hřebíčku, trocha skořice, 14 dkg sekaných mandlí, 7 dkg sekaných rozinek, 2 žloutky. Vypracujeme těsto, vykrajujeme různé tvary, pečeme v mírné troubě, upečené potíráme citronovou polevou.
+
+[Ručně: cca 36 kousků. Doporučuji 2× tolik. Dělat malé kousky, rozlijí se. +1 vejce, podmínka hůř čitelná. Pečeme zřejmě na 180 °C cca 10-15 min.]</pre>
+          <a class="no-print" href="src/PXL_20261206_133544841.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-zloutkovy-krem" hidden>
+        <header class="recipe-heading">
+          <h1>Žloutkový krém</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Vařený základ</h3><ul class="ingredient-list"><li><span>mléko</span><strong>0,25 l</strong></li><li><span>hrubá mouka</span><strong>40 g</strong></li></ul><ol class="method"><li>Svař za stálého míchání na hustou kaši a nech vychladnout.</li></ol></section><section class="recipe-section"><h3>Dokončení</h3><ul class="ingredient-list"><li><span>máslo</span><strong>150 g</strong></li><li><span>žloutek</span><strong>1 ks</strong></li><li><span>cukr (druh neuveden)</span><strong>100 g</strong></li><li><span>rum</span><strong>množství neuvedeno</strong></li></ul><ol class="method"><li>Utři do pěny.</li><li>Přidávej po lžících do studené kaše a přidej rum.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Vařený základ</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Vařený základ"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">mléko<small>0,25 l</small></th><td class="trn-step" rowspan="2">Svařit za stálého míchání na hustou kaši a nechat vychladnout.<strong>Studená kaše</strong></td></tr><tr><th scope="row">hrubá mouka<small>40 g</small></th></tr></tbody></table></div></section><section class="trn-section"><h3>Dokončení</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Dokončení"><table class="trn-table"><colgroup><col class="trn-input"><col span="2"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="2">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">máslo<small>150 g</small></th><td class="trn-step" rowspan="3">Utřít do pěny.</td><td class="trn-step" rowspan="5">Přidávat po lžících do studené kaše a přidat rum.<strong>Žloutkový krém</strong></td></tr><tr><th scope="row">žloutek<small>1 ks</small></th></tr><tr><th scope="row">cukr (druh neuveden)<small>100 g</small></th></tr><tr><th scope="row">Studená kaše<small>z předchozí části</small></th><td class="trn-empty"></td></tr><tr><th scope="row">rum<small>množství neuvedeno</small></th><td class="trn-empty"></td></tr></tbody></table></div></section></div>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Žloutkový krém
+
+1/4 l mléka, 4 dkg hrubé mouky svaříme za stálého míchání v hustou kaši. 15 dkg másla, 1 žloutek, 10 dkg cukru utřeme do pěny a přidáme po lžících do studené kaše. Přidáme rum.</pre>
+          <a class="no-print" href="src/PXL_20261206_133544841.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-kosicky-1" hidden>
+        <header class="recipe-heading">
+          <h1>Košíčky 1</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Těsto</h3><ul class="ingredient-list"><li><span>hladká mouka</span><strong>420 g</strong></li><li><span>máslo</span><strong>250 g</strong></li><li><span>cukr (druh neuveden)</span><strong>140 g</strong></li><li><span>žloutek</span><strong>2 ks</strong></li><li><span>citronová kůra</span><strong>množství neuvedeno</strong></li><li><span>citronová šťáva</span><strong>množství neuvedeno</strong></li></ul><ol class="method"><li>Předloha uvádí suroviny na košíčky. Postup a teplota chybí.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Těsto</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Těsto"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">hladká mouka<small>420 g</small></th><td class="trn-step" rowspan="6">Připravit suroviny na těsto (postup neuveden).<strong>Suroviny na košíčky</strong></td></tr><tr><th scope="row">máslo<small>250 g</small></th></tr><tr><th scope="row">cukr (druh neuveden)<small>140 g</small></th></tr><tr><th scope="row">žloutek<small>2 ks</small></th></tr><tr><th scope="row">citronová kůra<small>množství neuvedeno</small></th></tr><tr><th scope="row">citronová šťáva<small>množství neuvedeno</small></th></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>K receptu je na stejné fotce ručně zapsaný vanilkový krém vedený jako samostatný recept.</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Košíčky 1
+
+42 dkg hl. mouky, 25 dkg másla, 14 dkg cukru, 2 žloutky, citr. kůra, šťáva z citronu.</pre>
+          <a class="no-print" href="src/PXL_20261206_133544841.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-kosicky-2" hidden>
+        <header class="recipe-heading">
+          <h1>Košíčky 2</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Těsto</h3><ul class="ingredient-list"><li><span>máslo</span><strong>200 g</strong></li><li><span>hladká mouka</span><strong>200 g</strong></li><li><span>vejce</span><strong>1 ks</strong></li><li><span>cukr (druh neuveden)</span><strong>70 g</strong></li><li><span>ořechy (druh neuveden)</span><strong>hrst mletých</strong></li></ul><ol class="method"><li>Předloha uvádí suroviny na košíčky. Postup a teplota chybí.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Těsto</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Těsto"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">máslo<small>200 g</small></th><td class="trn-step" rowspan="5">Připravit suroviny na těsto (postup neuveden).<strong>Suroviny na košíčky</strong></td></tr><tr><th scope="row">hladká mouka<small>200 g</small></th></tr><tr><th scope="row">vejce<small>1 ks</small></th></tr><tr><th scope="row">cukr (druh neuveden)<small>70 g</small></th></tr><tr><th scope="row">ořechy (druh neuveden)<small>hrst mletých</small></th></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>Mouky může být podle předlohy potřeba víc.</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Košíčky 2
+
+20 dkg másla, 20 dkg hl. mouky (i více), 1 vejce, 7 dkg cukru, hrst mletých ořechů.</pre>
+          <a class="no-print" href="src/PXL_20261206_133544841.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-vanilkovy-krem" hidden>
+        <header class="recipe-heading">
+          <h1>Vanilkový krém</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Krém</h3><ul class="ingredient-list"><li><span>máslo</span><strong>250 g</strong></li><li><span>cukr (druh neuveden)</span><strong>100 g</strong></li><li><span>žloutek</span><strong>2 ks</strong></li><li><span>vanilkový cukr</span><strong>1–2 sáčky</strong></li><li><span>vanilkový pudink (uvařený)</span><strong>množství neuvedeno</strong></li></ul><ol class="method"><li>Předloha uvádí suroviny a uvařený vychladlý pudink. Způsob smíchání není popsaný.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Krém</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Krém"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">máslo<small>250 g</small></th><td class="trn-step" rowspan="5">Připravit suroviny na krém včetně uvařeného a vychladlého pudinku.<strong>Suroviny na vanilkový krém</strong></td></tr><tr><th scope="row">cukr (druh neuveden)<small>100 g</small></th></tr><tr><th scope="row">žloutek<small>2 ks</small></th></tr><tr><th scope="row">vanilkový cukr<small>1–2 sáčky</small></th></tr><tr><th scope="row">vanilkový pudink (uvařený)<small>množství neuvedeno</small></th></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>Ručně zapsaný recept. U vanilkového cukru je dopsáno „1 nebo 2“, v seznamu vyloženo jako sáčky.</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Vanilkový krém
+
+25 dkg másla, 10 dkg cukru, 2 žloutky, vanilkový cukr (1 nebo 2) + uvařený a vychladlý vanilkový pudink.</pre>
+          <a class="no-print" href="src/PXL_20261206_133544841.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-nastavba-1" hidden>
+        <header class="recipe-heading">
+          <h1>Nástavba do nádivek 1</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Vařený základ</h3><ul class="ingredient-list"><li><span>mléko</span><strong>0,25 l</strong></li><li><span>hladká mouka</span><strong>30 g</strong></li><li><span>žloutek</span><strong>1 ks</strong></li><li><span>50 g čokolády nebo 30 g kakaa</span></li><li><span>cukr (druh neuveden)</span><strong>50 g</strong></li></ul><ol class="method"><li>V páře míchej do zhoustnutí a nech vychladnout.</li></ol></section><section class="recipe-section"><h3>Dokončení</h3><ul class="ingredient-list"><li><span>máslo</span><strong>200 g</strong></li><li><span>cukr (druh neuveden)</span><strong>100 g</strong></li></ul><ol class="method"><li>Utři máslo s cukrem.</li><li>Přidávej vychladlou kaši.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Vařený základ</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Vařený základ"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">mléko<small>0,25 l</small></th><td class="trn-step" rowspan="5">V páře míchat do zhoustnutí a nechat vychladnout.<strong>Vychladlá kaše</strong></td></tr><tr><th scope="row">hladká mouka<small>30 g</small></th></tr><tr><th scope="row">žloutek<small>1 ks</small></th></tr><tr><th scope="row">50 g čokolády nebo 30 g kakaa</th></tr><tr><th scope="row">cukr (druh neuveden)<small>50 g</small></th></tr></tbody></table></div></section><section class="trn-section"><h3>Dokončení</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Dokončení"><table class="trn-table"><colgroup><col class="trn-input"><col span="2"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="2">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">máslo<small>200 g</small></th><td class="trn-step" rowspan="2">Utřít máslo s cukrem.</td><td class="trn-step" rowspan="3">Přidávat vychladlou kaši.<strong>Nástavba 1</strong></td></tr><tr><th scope="row">cukr (druh neuveden)<small>100 g</small></th></tr><tr><th scope="row">Vychladlá kaše<small>z předchozí části</small></th><td class="trn-empty"></td></tr></tbody></table></div></section></div>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Nástavba do nádivek 1
+
+1/4 l mléka, 3 dkg hl. mouky, 1 žloutek, 5 dkg čokolády nebo 3 dkg kakaa, 5 dkg cukru. Míchat v páře do zhoustnutí. 20 dkg másla, 10 dkg cukru utřít a přidávat vychladlou kaši.</pre>
+          <a class="no-print" href="src/PXL_20261206_133548391.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-nastavba-2" hidden>
+        <header class="recipe-heading">
+          <h1>Nástavba do nádivek 2</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Vařený základ</h3><ul class="ingredient-list"><li><span>máslo</span><strong>30 g</strong></li><li><span>hladká mouka</span><strong>50 g</strong></li><li><span>mléko</span><strong>200 ml</strong></li></ul><ol class="method"><li>Máslo s moukou nech zpěnit.</li><li>Zalij 2 dl mléka a nech vychladnout.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Vařený základ</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Vařený základ"><table class="trn-table"><colgroup><col class="trn-input"><col span="2"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="2">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">máslo<small>30 g</small></th><td class="trn-step" rowspan="2">Máslo s moukou nechat zpěnit.</td><td class="trn-step" rowspan="3">Zalít 2 dl mléka a nechat vychladnout.<strong>Nástavba 2</strong></td></tr><tr><th scope="row">hladká mouka<small>50 g</small></th></tr><tr><th scope="row">mléko<small>200 ml</small></th><td class="trn-empty"></td></tr></tbody></table></div></section></div>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Nástavba do nádivek 2
+
+3 dkg másla, 5 dkg hl. mouky. Nechat zpěnit a zalít 2 dc mléka. Nechat vychladnout.</pre>
+          <a class="no-print" href="src/PXL_20261206_133548391.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-parizske-bomby" hidden>
+        <header class="recipe-heading">
+          <h1>Pařížské bomby</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Hmota</h3><ul class="ingredient-list"><li><span>bílý tuk (Iva)</span><strong>250 g</strong></li><li><span>cukr (druh neuveden)</span><strong>100 g</strong></li><li><span>vejce (menší)</span><strong>3 ks</strong></li><li><span>čokoláda (druh neuveden)</span><strong>3,5 žebírka</strong></li><li><span>rum</span><strong>trocha</strong></li><li><span>pomerančová kůra</span><strong>množství neuvedeno</strong></li><li><span>ořechy (druh neuveden)</span><strong>sekané, množství neuvedeno</strong></li></ul><ol class="method"><li>Zašlehej vejce do změklého tuku s cukrem.</li><li>Přidej čokoládu, rum, pomerančovou kůru a sekané ořechy. Tvaruj kuličky.</li></ol></section><section class="recipe-section"><h3>Obalení a zdobení</h3><ul class="ingredient-list"><li><span>cukr (druh neuveden)</span><strong>na obalení</strong></li><li><span>čokoládová poleva</span><strong>na obalení</strong></li><li><span>mandle</span><strong>pražené, na posypání</strong></li></ul><ol class="method"><li>Obal v cukru a nech ztuhnout.</li><li>Obal v čokoládě a posyp praženými mandlemi nastrouhanými nahrubo.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Hmota</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Hmota"><table class="trn-table"><colgroup><col class="trn-input"><col span="2"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="2">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">bílý tuk (Iva)<small>250 g</small></th><td class="trn-step" rowspan="3">Zašlehat vejce do změklého tuku s cukrem.</td><td class="trn-step" rowspan="7">Přidat čokoládu, rum, pomerančovou kůru a sekané ořechy. Tvarovat kuličky.<strong>Kuličky</strong></td></tr><tr><th scope="row">cukr (druh neuveden)<small>100 g</small></th></tr><tr><th scope="row">vejce (menší)<small>3 ks</small></th></tr><tr><th scope="row">čokoláda (druh neuveden)<small>3,5 žebírka</small></th><td class="trn-empty"></td></tr><tr><th scope="row">rum<small>trocha</small></th><td class="trn-empty"></td></tr><tr><th scope="row">pomerančová kůra<small>množství neuvedeno</small></th><td class="trn-empty"></td></tr><tr><th scope="row">ořechy (druh neuveden)<small>sekané, množství neuvedeno</small></th><td class="trn-empty"></td></tr></tbody></table></div></section><section class="trn-section"><h3>Obalení a zdobení</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Obalení a zdobení"><table class="trn-table"><colgroup><col class="trn-input"><col span="2"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="2">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">Kuličky<small>z předchozí části</small></th><td class="trn-step" rowspan="2">Obalit v cukru a nechat ztuhnout.</td><td class="trn-step" rowspan="4">Obalit v čokoládě a posypat praženými mandlemi nastrouhanými nahrubo.<strong>Pařížské bomby</strong></td></tr><tr><th scope="row">cukr (druh neuveden)<small>na obalení</small></th></tr><tr><th scope="row">čokoládová poleva<small>na obalení</small></th><td class="trn-empty"></td></tr><tr><th scope="row">mandle<small>pražené, na posypání</small></th><td class="trn-empty"></td></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>Při tvarování se hmota podle zápisu lepí. Gramáž žebírka v předloze není.</li><li>Ruční poznámka doporučuje koupenou polevu. Dvě přeškrtnuté domácí polevy jsou uchované jako samostatné zápisy.</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Pařížské bomby
+
+25 dkg bíl. tuku (Iva) změklé, 10 dkg cukru, 3 menší vejce zašlehat a přidat: 3,5 žebírka čokolády, trocha rumu, pomeranč. kůru, sekané ořechy. Děláme kuličky (paple se to!), obalovat v cukru a nechat ztuhnout, potom obalovat v čokoládě a posypat praženými mandlemi nastrouhanými na hrubém struhadle.
+
+[Ručně: nejlepší je polevu koupit. Doma udělaná není tak hladká a lesklá jako v obchodě.]</pre>
+          <a class="no-print" href="src/PXL_20261206_133548391.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-poleva-dle-tety" hidden>
+        <header class="recipe-heading">
+          <h1>Poleva dle tety</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Poleva</h3><ul class="ingredient-list"><li><span>100% tuk</span><strong>80 g</strong></li><li><span>mléko</span><strong>3 lžíce</strong></li><li><span>kakao</span><strong>3 lžíce</strong></li><li><span>bramborový škrob</span><strong>1 lžíce</strong></li><li><span>cukr (druh neuveden)</span><strong>100 g</strong></li></ul><ol class="method"><li>Rozpusť tuk.</li><li>Přidej mléko, kakao a cukr.</li><li>Bramborový škrob přidej nakonec.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Poleva</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Poleva"><table class="trn-table"><colgroup><col class="trn-input"><col span="3"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="3">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">100% tuk<small>80 g</small></th><td class="trn-step" rowspan="1">Rozpustit tuk.</td><td class="trn-step" rowspan="4">Přidat mléko, kakao a cukr.</td><td class="trn-step" rowspan="5">Bramborový škrob přidat nakonec.<strong>Poleva dle tety</strong></td></tr><tr><th scope="row">mléko<small>3 lžíce</small></th><td class="trn-empty"></td></tr><tr><th scope="row">kakao<small>3 lžíce</small></th><td class="trn-empty"></td></tr><tr><th scope="row">cukr (druh neuveden)<small>100 g</small></th><td class="trn-empty"></td></tr><tr><th scope="row">bramborový škrob<small>1 lžíce</small></th><td class="trn-empty"></td><td class="trn-empty"></td></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>Domácí poleva je v předloze přeškrtnutá. Vedle ní je doporučená koupená poleva.</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Poleva dle tety
+
+[Přeškrtnuto] 8 dkg 100% tuku, 3 pol. lžíce mléka, 3 pol. lžíce kakaa, 1 lžíce bramborové moučky, 10 dkg cukru. Rozpustit tuk, přidat ostatní, bram. moučku nakonec.</pre>
+          <a class="no-print" href="src/PXL_20261206_133548391.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-poleva-dle-babicky" hidden>
+        <header class="recipe-heading">
+          <h1>Poleva dle babičky</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Poleva</h3><ul class="ingredient-list"><li><span>tuk (druh neuveden)</span><strong>50 g</strong></li><li><span>cukr (druh neuveden)</span><strong>50 g</strong></li><li><span>kakao</span><strong>1 lžíce</strong></li><li><span>mléko</span><strong>1 lžíce</strong></li><li><span>bramborový škrob</span><strong>1 lžíce</strong></li></ul><ol class="method"><li>Míchej tuk s cukrem, až se spojí.</li><li>Smíchej s ostatním a nech přejít varem.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Poleva</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Poleva"><table class="trn-table"><colgroup><col class="trn-input"><col span="2"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="2">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">tuk (druh neuveden)<small>50 g</small></th><td class="trn-step" rowspan="2">Míchat tuk s cukrem, až se spojí.</td><td class="trn-step" rowspan="5">Smíchat s ostatním a nechat přejít varem.<strong>Poleva dle babičky</strong></td></tr><tr><th scope="row">cukr (druh neuveden)<small>50 g</small></th></tr><tr><th scope="row">kakao<small>1 lžíce</small></th><td class="trn-empty"></td></tr><tr><th scope="row">mléko<small>1 lžíce</small></th><td class="trn-empty"></td></tr><tr><th scope="row">bramborový škrob<small>1 lžíce</small></th><td class="trn-empty"></td></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>Ručně zapsaná a přeškrtnutá varianta polevy. Závěr postupu je hůř čitelný.</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Poleva dle babičky
+
+[Přeškrtnuto] 5 dkg tuku, 5 dkg cukru, 1 lžíce kakaa, 1 lžíce mléka, 1 lžíce brambor. moučky. Míchat až se spojí, smíchat kašičku, nechat přejít varem [nejisté čtení].</pre>
+          <a class="no-print" href="src/PXL_20261206_133548391.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-cerne-trubicky" hidden>
+        <header class="recipe-heading">
+          <h1>Černé trubičky</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <p class="recipe-yield"><strong>Výtěžnost na dávku</strong> asi 90 kusů</p>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Těsto a pečení</h3><ul class="ingredient-list"><li><span>hladká mouka</span><strong>350 g</strong></li><li><span>cukr (druh neuveden)</span><strong>150 g</strong></li><li><span>máslo</span><strong>180 g</strong></li><li><span>ořechy (druh neuveden)</span><strong>70 g</strong></li><li><span>vejce</span><strong>1 ks</strong></li><li><span>žloutek</span><strong>1 ks</strong></li><li><span>kakao</span><strong>1 lžíce</strong></li></ul><ol class="method"><li>Zpracuj těsto s mletými ořechy a vytvaruj trubičky. <small class="annotation">část kroku doplněna</small></li><li>Peč asi 10 minut.</li></ol></section><section class="recipe-section"><h3>Zdobení</h3><ul class="ingredient-list"><li><span>bílková poleva (volitelně)</span><strong>zbylá z perníčků, podle množství</strong></li></ul><ol class="method"><li>Po vychladnutí můžeš ozdobit zbylou bílkovou polevou z perníčků.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Těsto a pečení</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Těsto a pečení"><table class="trn-table"><colgroup><col class="trn-input"><col span="2"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="2">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">hladká mouka<small>350 g</small></th><td class="trn-step" rowspan="7">Zpracovat těsto a vytvarovat trubičky.<small class="annotation">část kroku doplněna</small></td><td class="trn-step" rowspan="7">Péct asi 10 minut.<strong>Upečené trubičky</strong></td></tr><tr><th scope="row">cukr (druh neuveden)<small>150 g</small></th></tr><tr><th scope="row">máslo<small>180 g</small></th></tr><tr><th scope="row">ořechy (druh neuveden)<small>70 g</small></th></tr><tr><th scope="row">vejce<small>1 ks</small></th></tr><tr><th scope="row">žloutek<small>1 ks</small></th></tr><tr><th scope="row">kakao<small>1 lžíce</small></th></tr></tbody></table></div></section><section class="trn-section"><h3>Zdobení</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Zdobení"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">Upečené trubičky<small>z předchozí části</small></th><td class="trn-step" rowspan="2">Po vychladnutí případně ozdobit zbylou bílkovou polevou z perníčků.<strong>Černé trubičky</strong></td></tr><tr><th scope="row">bílková poleva (volitelně)<small>zbylá z perníčků, podle množství</small></th></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>Teplota a způsob tvarování nejsou uvedené. Žloutkový krém z téže fotky má ruční poznámku „nepovedl se“ a je uvedený samostatně.</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Černé trubičky
+
+35 dkg hl. mouky, 15 dkg cukru, 18 dkg másla, 7 dkg mletých ořechů, 1 celé vejce, 1 žloutek, 1 lžíce kakaa. Péct asi 10 min. Asi 90 ks. [Ručně: možno po upečení zdobit zbylou bílkovou polevou z perníčků.]</pre>
+          <a class="no-print" href="src/PXL_20261206_133556748.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-zloutkovy-krem-do-trubicek" hidden>
+        <header class="recipe-heading">
+          <h1>Žloutkový krém do černých trubiček</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Šlehaný základ</h3><ul class="ingredient-list"><li><span>cukr (druh neuveden)</span><strong>200 g</strong></li><li><span>vejce</span><strong>3 ks</strong></li></ul><ol class="method"><li>Šlehej cukr s celými vejci v páře asi 25 minut a nech vychladnout.</li></ol></section><section class="recipe-section"><h3>Dokončení</h3><ul class="ingredient-list"><li><span>máslo</span><strong>0,25 kg</strong></li><li><span>vanilkový cukr</span><strong>množství neuvedeno</strong></li><li><span>rum</span><strong>množství neuvedeno</strong></li></ul><ol class="method"><li>Utři máslo s vanilkovým cukrem a rumem.</li><li>Přidej do vychladlé vaječné směsi.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Šlehaný základ</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Šlehaný základ"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">cukr (druh neuveden)<small>200 g</small></th><td class="trn-step" rowspan="2">Šlehat cukr s celými vejci v páře asi 25 minut a nechat vychladnout.<strong>Vychladlý šlehaný základ</strong></td></tr><tr><th scope="row">vejce<small>3 ks</small></th></tr></tbody></table></div></section><section class="trn-section"><h3>Dokončení</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Dokončení"><table class="trn-table"><colgroup><col class="trn-input"><col span="2"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="2">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">máslo<small>0,25 kg</small></th><td class="trn-step" rowspan="3">Utřít máslo s vanilkovým cukrem a rumem.</td><td class="trn-step" rowspan="4">Přidat do vychladlé vaječné směsi.<strong>Krém do trubiček</strong></td></tr><tr><th scope="row">vanilkový cukr<small>množství neuvedeno</small></th></tr><tr><th scope="row">rum<small>množství neuvedeno</small></th></tr><tr><th scope="row">Vychladlý šlehaný základ<small>z předchozí části</small></th><td class="trn-empty"></td></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>Ručně dopsáno „nepovedl se“. Přestože se v názvu píše žloutkový, v seznamu jsou tři celá vejce.</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Žloutkový krém do černých trubiček
+
+20 dkg cukru, 3 celá vejce šlehat v páře asi 25 min. 1/4 kg másla, vanilkový cukr, rum utřeme a přidáme do vychladlého ušlehaného cukru. [Ručně: nepovedl se.]</pre>
+          <a class="no-print" href="src/PXL_20261206_133556748.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-iselske-dorticky-babicka" hidden>
+        <header class="recipe-heading">
+          <h1>Išelské dortíčky · nádivka dle babičky</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Těsto a pečení</h3><ul class="ingredient-list"><li><span>hladká mouka</span><strong>210 g</strong></li><li><span>kakao</span><strong>20 g</strong></li><li><span>cukr (druh neuveden)</span><strong>70 g</strong></li><li><span>vanilka</span><strong>množství neuvedeno</strong></li><li><span>citronová kůra</span><strong>množství neuvedeno</strong></li><li><span>ořechy (druh neuveden)</span><strong>40 g</strong></li><li><span>skořice</span><strong>množství neuvedeno</strong></li><li><span>máslo</span><strong>140 g</strong></li><li><span>vejce</span><strong>1 ks</strong></li></ul><ol class="method"><li>Zpracuj těsto s mletými oříšky a nech půl hodiny odpočinout.</li><li>Vykrajuj kolečka a upeč v horké troubě.</li></ol></section><section class="recipe-section"><h3>Nádivka dle babičky</h3><ul class="ingredient-list"><li><span>mléko</span><strong>0,0625 l</strong></li><li><span>cukr (druh neuveden)</span><strong>100 g</strong></li><li><span>máslo</span><strong>200 g</strong></li><li><span>kakao</span><strong>množství neuvedeno</strong></li><li><span>rum</span><strong>množství neuvedeno</strong></li></ul><ol class="method"><li>Svař mléko s cukrem do počátku houstnutí a nech vychladnout.</li><li>Smíchej s máslem, kakaem a rumem.</li></ol></section><section class="recipe-section"><h3>Slepení a zdobení</h3><ul class="ingredient-list"><li><span>čokoládová poleva</span><strong>množství neuvedeno</strong></li><li><span>ořechy (druh neuveden)</span><strong>na ozdobu</strong></li></ul><ol class="method"><li>Kolečka slep náplní, polij čokoládovou polevou a ozdob ořechem.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Těsto a pečení</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Těsto a pečení"><table class="trn-table"><colgroup><col class="trn-input"><col span="2"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="2">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">hladká mouka<small>210 g</small></th><td class="trn-step" rowspan="9">Zpracovat těsto s mletými oříšky a nechat půl hodiny odpočinout.</td><td class="trn-step" rowspan="9">Vykrajovat kolečka a upéct v horké troubě.<strong>Upečená kolečka</strong></td></tr><tr><th scope="row">kakao<small>20 g</small></th></tr><tr><th scope="row">cukr (druh neuveden)<small>70 g</small></th></tr><tr><th scope="row">vanilka<small>množství neuvedeno</small></th></tr><tr><th scope="row">citronová kůra<small>množství neuvedeno</small></th></tr><tr><th scope="row">ořechy (druh neuveden)<small>40 g</small></th></tr><tr><th scope="row">skořice<small>množství neuvedeno</small></th></tr><tr><th scope="row">máslo<small>140 g</small></th></tr><tr><th scope="row">vejce<small>1 ks</small></th></tr></tbody></table></div></section><section class="trn-section"><h3>Nádivka dle babičky</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Nádivka dle babičky"><table class="trn-table"><colgroup><col class="trn-input"><col span="2"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="2">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">mléko<small>0,0625 l</small></th><td class="trn-step" rowspan="2">Svařit mléko s cukrem do počátku houstnutí a nechat vychladnout.</td><td class="trn-step" rowspan="5">Smíchat s máslem, kakaem a rumem.<strong>Nádivka dle babičky</strong></td></tr><tr><th scope="row">cukr (druh neuveden)<small>100 g</small></th></tr><tr><th scope="row">máslo<small>200 g</small></th><td class="trn-empty"></td></tr><tr><th scope="row">kakao<small>množství neuvedeno</small></th><td class="trn-empty"></td></tr><tr><th scope="row">rum<small>množství neuvedeno</small></th><td class="trn-empty"></td></tr></tbody></table></div></section><section class="trn-section"><h3>Slepení a zdobení</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Slepení a zdobení"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">Upečená kolečka<small>z předchozí části</small></th><td class="trn-step" rowspan="4">Kolečka slepit náplní, polít čokoládovou polevou a ozdobit ořechem.<strong>Išelské dortíčky</strong></td></tr><tr><th scope="row">Nádivka dle babičky<small>z předchozí části</small></th></tr><tr><th scope="row">čokoládová poleva<small>množství neuvedeno</small></th></tr><tr><th scope="row">ořechy (druh neuveden)<small>na ozdobu</small></th></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>Tato nádivka je ručně dopsaná se šipkou „lepší“. Mléko jsem přepsal jako 1/16 litru. V zápisu u těsta je „cukru“ u množství odpovídajícího 140 g přeškrtnuto a opraveno na „másla“.</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Išelské dortíčky · nádivka dle babičky
+
+21 dkg hl. mouky, 2 dkg kakaa, 7 dkg cukru, vanilka, citr. kůra, 4 dkg ml. oříšků, skořice, 14 dkg [přeškrtnuto: cukru, dopsáno: másla], [dopsáno: 1 vejce]. Zpracujeme a necháme 1/2 hod odpočinout, vykrajovat kolečka, péct v horké troubě.
+
+[Ručně: Nádivka dle babičky (lepší): 1/16 mléka, 10 dkg cukru svaříme do začátku houstnutí. Necháme vychladnout a smícháme s ostatním: 20 dkg másla, kakao, rum.]</pre>
+          <a class="no-print" href="src/PXL_20261206_133556748.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-iselske-dorticky-teta" hidden>
+        <header class="recipe-heading">
+          <h1>Išelské dortíčky · nádivka dle tety</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Těsto a pečení</h3><ul class="ingredient-list"><li><span>hladká mouka</span><strong>210 g</strong></li><li><span>kakao</span><strong>20 g</strong></li><li><span>cukr (druh neuveden)</span><strong>70 g</strong></li><li><span>vanilka</span><strong>množství neuvedeno</strong></li><li><span>citronová kůra</span><strong>množství neuvedeno</strong></li><li><span>ořechy (druh neuveden)</span><strong>40 g</strong></li><li><span>skořice</span><strong>množství neuvedeno</strong></li><li><span>máslo</span><strong>140 g</strong></li><li><span>vejce</span><strong>1 ks</strong></li></ul><ol class="method"><li>Zpracuj těsto s mletými oříšky a nech půl hodiny odpočinout.</li><li>Vykrajuj kolečka a upeč v horké troubě.</li></ol></section><section class="recipe-section"><h3>Nádivka dle tety</h3><ul class="ingredient-list"><li><span>cukr (druh neuveden)</span><strong>100 g</strong></li><li><span>žloutek</span><strong>3 ks</strong></li><li><span>vanilka</span><strong>množství neuvedeno</strong></li><li><span>rum</span><strong>1 lžíce</strong></li><li><span>rybízová marmeláda</span><strong>20 g</strong></li><li><span>ořechy (druh neuveden)</span><strong>100 g</strong></li></ul><ol class="method"><li>Cukr, žloutky a vanilku tři 10 minut.</li><li>Přidej rum, rybízovou marmeládu a mleté ořechy. Promíchej.</li></ol></section><section class="recipe-section"><h3>Slepení a zdobení</h3><ul class="ingredient-list"><li><span>čokoládová poleva</span><strong>množství neuvedeno</strong></li><li><span>ořechy (druh neuveden)</span><strong>na ozdobu</strong></li></ul><ol class="method"><li>Kolečka slep náplní, polij čokoládovou polevou a ozdob ořechem.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Těsto a pečení</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Těsto a pečení"><table class="trn-table"><colgroup><col class="trn-input"><col span="2"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="2">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">hladká mouka<small>210 g</small></th><td class="trn-step" rowspan="9">Zpracovat těsto s mletými oříšky a nechat půl hodiny odpočinout.</td><td class="trn-step" rowspan="9">Vykrajovat kolečka a upéct v horké troubě.<strong>Upečená kolečka</strong></td></tr><tr><th scope="row">kakao<small>20 g</small></th></tr><tr><th scope="row">cukr (druh neuveden)<small>70 g</small></th></tr><tr><th scope="row">vanilka<small>množství neuvedeno</small></th></tr><tr><th scope="row">citronová kůra<small>množství neuvedeno</small></th></tr><tr><th scope="row">ořechy (druh neuveden)<small>40 g</small></th></tr><tr><th scope="row">skořice<small>množství neuvedeno</small></th></tr><tr><th scope="row">máslo<small>140 g</small></th></tr><tr><th scope="row">vejce<small>1 ks</small></th></tr></tbody></table></div></section><section class="trn-section"><h3>Nádivka dle tety</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Nádivka dle tety"><table class="trn-table"><colgroup><col class="trn-input"><col span="2"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="2">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">cukr (druh neuveden)<small>100 g</small></th><td class="trn-step" rowspan="3">Cukr, žloutky a vanilku třít 10 minut.</td><td class="trn-step" rowspan="6">Přidat rum, rybízovou marmeládu a mleté ořechy. Promíchat.<strong>Nádivka dle tety</strong></td></tr><tr><th scope="row">žloutek<small>3 ks</small></th></tr><tr><th scope="row">vanilka<small>množství neuvedeno</small></th></tr><tr><th scope="row">rum<small>1 lžíce</small></th><td class="trn-empty"></td></tr><tr><th scope="row">rybízová marmeláda<small>20 g</small></th><td class="trn-empty"></td></tr><tr><th scope="row">ořechy (druh neuveden)<small>100 g</small></th><td class="trn-empty"></td></tr></tbody></table></div></section><section class="trn-section"><h3>Slepení a zdobení</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Slepení a zdobení"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">Upečená kolečka<small>z předchozí části</small></th><td class="trn-step" rowspan="4">Kolečka slepit náplní, polít čokoládovou polevou a ozdobit ořechem.<strong>Išelské dortíčky</strong></td></tr><tr><th scope="row">Nádivka dle tety<small>z předchozí části</small></th></tr><tr><th scope="row">čokoládová poleva<small>množství neuvedeno</small></th></tr><tr><th scope="row">ořechy (druh neuveden)<small>na ozdobu</small></th></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>Ručně dopsaná nádivka dle babičky je vedená v druhé kartě. U těsta je „cukru“ u množství odpovídajícího 140 g přeškrtnuto a opraveno na „másla“.</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Išelské dortíčky · nádivka dle tety
+
+21 dkg hl. mouky, 2 dkg kakaa, 7 dkg cukru, vanilka, citr. kůra, 4 dkg ml. oříšků, skořice, 14 dkg [přeškrtnuto: cukru, dopsáno: másla], [dopsáno: 1 vejce]. Zpracujeme a necháme 1/2 hod odpočinout, vykrajovat kolečka, péct v horké troubě.
+
+Nádivka dle tety: 10 dkg cukru, 3 žloutky, vanilka, třeme 10 min. Přidáme 1 lžíci rumu, 2 dkg rybíz. marmelády, 10 dkg mletých ořechů. Vše promíchat a slepovat kolečka, která polejeme čokoládovou polevou, ozdobíme ořechem.</pre>
+          <a class="no-print" href="src/PXL_20261206_133556748.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-kokosove-koule" hidden>
+        <header class="recipe-heading">
+          <h1>Kokosové koule</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Hmota</h3><ul class="ingredient-list"><li><span>cukr (druh neuveden)</span><strong>0,25 kg</strong></li><li><span>máslo</span><strong>120 g</strong></li><li><span>kokos</span><strong>120 g</strong></li><li><span>kakao</span><strong>2 lžíce</strong></li></ul><ol class="method"><li>Spoj suroviny a vytvaruj koule.</li></ol></section><section class="recipe-section"><h3>Obalení</h3><ul class="ingredient-list"><li><span>kokos</span><strong>na obalení</strong></li></ul><ol class="method"><li>Obal v kokosu.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Hmota</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Hmota"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">cukr (druh neuveden)<small>0,25 kg</small></th><td class="trn-step" rowspan="4">Spojit suroviny a vytvarovat koule.<strong>Koule</strong></td></tr><tr><th scope="row">máslo<small>120 g</small></th></tr><tr><th scope="row">kokos<small>120 g</small></th></tr><tr><th scope="row">kakao<small>2 lžíce</small></th></tr></tbody></table></div></section><section class="trn-section"><h3>Obalení</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Obalení"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">Koule<small>z předchozí části</small></th><td class="trn-step" rowspan="2">Obalit v kokosu.<strong>Kokosové koule</strong></td></tr><tr><th scope="row">kokos<small>na obalení</small></th></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>Kokos na obalení je dopsaný i v ruční poznámce. Jeho množství není uvedené.</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Kokosové koule
+
+1/4 kg cukru, 12 dkg másla, 12 dkg kokosu, 2 lžíce kakaa. Vše se spojí, udělají koule, obaluje v kokosu. [Ručně: + kokos na obalení.]</pre>
+          <a class="no-print" href="src/PXL_20261206_133559612.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-kakaove-koule" hidden>
+        <header class="recipe-heading">
+          <h1>Kakaové koule</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Hmota</h3><ul class="ingredient-list"><li><span>ořechy (druh neuveden)</span><strong>300 g</strong></li><li><span>cukr (druh neuveden)</span><strong>300 g</strong></li><li><span>máslo</span><strong>80 g</strong></li><li><span>rum</span><strong>2 lžíce</strong></li><li><span>citronová šťáva</span><strong>1 lžíce</strong></li></ul><ol class="method"><li>Utři cukr s máslem.</li><li>Přidej mleté oříšky, citronovou šťávu a rum. Vytvaruj kuličky.</li></ol></section><section class="recipe-section"><h3>Obalení</h3><ul class="ingredient-list"><li><span>kakao</span><strong>na obalení</strong></li></ul><ol class="method"><li>Obal v kakau a podle poznámky nech ztuhnout v mrazáku.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Hmota</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Hmota"><table class="trn-table"><colgroup><col class="trn-input"><col span="2"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="2">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">cukr (druh neuveden)<small>300 g</small></th><td class="trn-step" rowspan="2">Utřít cukr s máslem.</td><td class="trn-step" rowspan="5">Přidat mleté oříšky, citronovou šťávu a rum. Vytvarovat kuličky.<strong>Kuličky</strong></td></tr><tr><th scope="row">máslo<small>80 g</small></th></tr><tr><th scope="row">ořechy (druh neuveden)<small>300 g</small></th><td class="trn-empty"></td></tr><tr><th scope="row">citronová šťáva<small>1 lžíce</small></th><td class="trn-empty"></td></tr><tr><th scope="row">rum<small>2 lžíce</small></th><td class="trn-empty"></td></tr></tbody></table></div></section><section class="trn-section"><h3>Obalení</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Obalení"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">Kuličky<small>z předchozí části</small></th><td class="trn-step" rowspan="2">Obalit v kakau a podle poznámky nechat ztuhnout v mrazáku.<strong>Kakaové koule</strong></td></tr><tr><th scope="row">kakao<small>na obalení</small></th></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>Množství ořechů, cukru a rumu jsou podle posledních ručních oprav (300 g, 300 g a 2 lžíce).</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Kakaové koule
+
+[Poslední ruční opravy] 30 dkg mletých oříšků, 30 dkg cukru, 8 dkg másla, 2 lžíce rumu, 1 lžíce citronové šťávy, kakao na obalení. Třeme cukr s máslem, přidáme ořechy, citron a rum, kuličky balíme v kakaovém prášku. [Ručně: následně nechat ztuhnout v mrazáku.]</pre>
+          <a class="no-print" href="src/PXL_20261206_133559612.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-den-a-noc" hidden>
+        <header class="recipe-heading">
+          <h1>Den a noc</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Žluté těsto</h3><ul class="ingredient-list"><li><span>máslo</span><strong>200 g</strong></li><li><span>cukr (druh neuveden)</span><strong>200 g</strong></li><li><span>žloutek</span><strong>8 ks</strong></li><li><span>hladká mouka</span><strong>200 g</strong></li><li><span>prášek do pečiva</span><strong>špetka</strong></li><li><span>tuk na vymazání plechu</span><strong>množství neuvedeno</strong></li><li><span>na vysypání plechu</span><strong>druh a množství neuvedeny</strong></li></ul><ol class="method"><li>Utři máslo s cukrem, zamíchej žloutky a míchej půl hodiny.</li><li>Přidej mouku a prášek do pečiva. Zamíchej a rozetři na vymazaný a vysypaný plech.</li></ol></section><section class="recipe-section"><h3>Ořechová vrstva</h3><ul class="ingredient-list"><li><span>bílek</span><strong>8 ks</strong></li><li><span>cukr (druh neuveden)</span><strong>300 g</strong></li><li><span>ořechy (druh neuveden)</span><strong>300 g</strong></li></ul><ol class="method"><li>Ušlehej tuhý sníh.</li><li>Zašlehej cukr a vmíchej ořechy.</li></ol></section><section class="recipe-section"><h3>Pečení a zdobení</h3><ul class="ingredient-list"><li><span>čokoláda (druh neuveden)</span><strong>na přelití</strong></li></ul><ol class="method"><li>Ořechovou hmotu nalij na žluté těsto a zvolna peč.</li><li>Vychladlý moučník polij čokoládou.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Žluté těsto</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Žluté těsto"><table class="trn-table"><colgroup><col class="trn-input"><col span="2"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="2">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">máslo<small>200 g</small></th><td class="trn-step" rowspan="3">Utřít máslo s cukrem, zamíchat žloutky a míchat půl hodiny.</td><td class="trn-step" rowspan="7">Přidat mouku a prášek do pečiva. Zamíchat a rozetřít na vymazaný a vysypaný plech.<strong>Žluté těsto</strong></td></tr><tr><th scope="row">cukr (druh neuveden)<small>200 g</small></th></tr><tr><th scope="row">žloutek<small>8 ks</small></th></tr><tr><th scope="row">hladká mouka<small>200 g</small></th><td class="trn-empty"></td></tr><tr><th scope="row">prášek do pečiva<small>špetka</small></th><td class="trn-empty"></td></tr><tr><th scope="row">tuk na vymazání plechu<small>množství neuvedeno</small></th><td class="trn-empty"></td></tr><tr><th scope="row">na vysypání plechu<small>druh a množství neuvedeny</small></th><td class="trn-empty"></td></tr></tbody></table></div></section><section class="trn-section"><h3>Ořechová vrstva</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Ořechová vrstva"><table class="trn-table"><colgroup><col class="trn-input"><col span="2"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="2">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">bílek<small>8 ks</small></th><td class="trn-step" rowspan="1">Ušlehat tuhý sníh.</td><td class="trn-step" rowspan="3">Zašlehat cukr a vmíchat ořechy.<strong>Ořechová hmota</strong></td></tr><tr><th scope="row">cukr (druh neuveden)<small>300 g</small></th><td class="trn-empty"></td></tr><tr><th scope="row">ořechy (druh neuveden)<small>300 g</small></th><td class="trn-empty"></td></tr></tbody></table></div></section><section class="trn-section"><h3>Pečení a zdobení</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Pečení a zdobení"><table class="trn-table"><colgroup><col class="trn-input"><col span="2"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="2">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">Žluté těsto<small>z předchozí části</small></th><td class="trn-step" rowspan="2">Ořechovou hmotu nalít na žluté těsto a zvolna péct.</td><td class="trn-step" rowspan="3">Vychladlý moučník polít čokoládou.<strong>Den a noc</strong></td></tr><tr><th scope="row">Ořechová hmota<small>z předchozí části</small></th></tr><tr><th scope="row">čokoláda (druh neuveden)<small>na přelití</small></th><td class="trn-empty"></td></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>Předloha říká „vychladlé polejeme čokoládou na žluté těsto“. Konkrétní manipulaci s upečeným plátem nepopisuje.</li><li>Žloutky a bílky lze získat ze stejných osmi vajec. V součtu se zobrazují samostatně podle zápisu.</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Den a noc
+
+20 dkg másla, 20 dkg cukru, 8 žloutků, 20 dkg hl. mouky, špetka prášku do pečiva. Utřít cukr s máslem a potom zamíchat žloutky, míchat 1/2 hod. Potom přidat ostatní, zamíchat a rozetřít na vymazaný a vysypaný plech.
+
+8 bílků, 30 dkg cukru, 30 dkg ořechů. Z bílků ušlehat tuhý sníh, zašlehat cukr a zamíchat ořechy. Tuto hmotu nalejeme na žluté těsto a zvolna pečeme. Vychladlé polejeme čokoládou na žluté těsto.</pre>
+          <a class="no-print" href="src/PXL_20261206_133559612.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+        </details>
+      </article>
+
+      <article class="recipe-sheet" id="recipe-orechove-satecky" hidden>
+        <header class="recipe-heading">
+          <h1>Ořechové šátečky</h1>
+          <div class="recipe-actions">
+            <button type="button" class="button secondary add-recipe">Přidat do nákupu</button>
+            <button type="button" class="button secondary copy-recipe">Kopírovat</button>
+            <button type="button" class="button primary print-recipe">Vytisknout</button>
+          </div>
+        </header>
+        <div class="view-switch no-print" role="group" aria-label="Podoba receptu">
+          <button type="button" data-mode="classic" aria-pressed="true">Klasický recept</button>
+          <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
+        </div>
+        <div class="recipe-view classic-view"><section class="recipe-section"><h3>Nádivka</h3><ul class="ingredient-list"><li><span>ořechy (druh neuveden)</span><strong>100 g</strong></li><li><span>cukr (druh neuveden)</span><strong>100 g</strong></li><li><span>vanilkový cukr</span><strong>0,5 sáčku</strong></li><li><span>vejce</span><strong>1 ks</strong></li><li><span>žloutek</span><strong>1 ks</strong></li></ul><ol class="method"><li>Smíchej mleté ořechy, cukr, vanilkový cukr, vejce a žloutek.</li></ol></section><section class="recipe-section"><h3>Tvarování a pečení</h3><ul class="ingredient-list"><li><span>listové těsto</span><strong>1 balení</strong></li><li><span>bílek</span><strong>na potření</strong></li></ul><ol class="method"><li>Rozválej těsto a nakrájej čtverečky.</li><li>Naplň a spoj rohy do šátečků.</li><li>Potři bílkem a peč na nevymazaném a nevysypaném plechu.</li></ol></section></div>
+        <div class="recipe-view trn-view" hidden><section class="trn-section"><h3>Nádivka</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Nádivka"><table class="trn-table"><colgroup><col class="trn-input"><col span="1"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="1">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">ořechy (druh neuveden)<small>100 g</small></th><td class="trn-step" rowspan="5">Smíchat mleté ořechy, cukr, vanilkový cukr, vejce a žloutek.<strong>Ořechová nádivka</strong></td></tr><tr><th scope="row">cukr (druh neuveden)<small>100 g</small></th></tr><tr><th scope="row">vanilkový cukr<small>0,5 sáčku</small></th></tr><tr><th scope="row">vejce<small>1 ks</small></th></tr><tr><th scope="row">žloutek<small>1 ks</small></th></tr></tbody></table></div></section><section class="trn-section"><h3>Tvarování a pečení</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Tvarování a pečení"><table class="trn-table"><colgroup><col class="trn-input"><col span="3"></colgroup><thead><tr><th scope="col">Suroviny a vstupy</th><th scope="colgroup" colspan="3">Postup zleva doprava</th></tr></thead><tbody><tr><th scope="row">listové těsto<small>1 balení</small></th><td class="trn-step" rowspan="1">Rozválet těsto a nakrájet čtverečky.</td><td class="trn-step" rowspan="2">Naplnit a spojit rohy do šátečků.</td><td class="trn-step" rowspan="3">Potřít bílkem a péct na nevymazaném a nevysypaném plechu.<strong>Ořechové šátečky</strong></td></tr><tr><th scope="row">Ořechová nádivka<small>z předchozí části</small></th><td class="trn-empty"></td></tr><tr><th scope="row">bílek<small>na potření</small></th><td class="trn-empty"></td><td class="trn-empty"></td></tr></tbody></table></div></section></div>
+        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul><li>„1 listové těsto“ a „půlka vanilkového cukru“ jsou vyložené jako jedno balení těsta a půl sáčku cukru. Bílek na potření je uvedený v postupu.</li></ul></section>
+        <details class="transcript">
+          <summary>Přepis původního zápisu</summary>
+          <pre>Ořechové šátečky
+
+1 listové těsto, 10 dkg mletých ořechů, 10 dkg cukru, půlka vanilkového cukru, 1 vejce, 1 žloutek. Listové těsto rozválíme a rozkrájíme na čtverečky, ty naplníme nádivkou z ostatních přísad a rožky čtverečku spojíme až vzniknou šátečky. Potíráme bílkem, pečeme na nevymazaném a nevysypaném plechu.</pre>
+          <a class="no-print" href="src/PXL_20261206_133559612.MP.jpg" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
         </details>
       </article>
 
@@ -517,7 +1362,9 @@ Na 1 bílek 10 dkg mouč. cukru. Bílky vyšleháme na max. rychlost, co to jde,
           <h2 id="plan-heading">Co budeš péct?</h2>
           <fieldset id="planner">
             <legend class="sr-only">Recepty a počet dávek</legend>
-            
+            <details class="recipe-group" open>
+  <summary>Ověřeno</summary>
+  <div class="recipe-group-items">
       <div class="planner-row" data-recipe="pernicky">
         <label class="planner-recipe"><input type="checkbox" class="include"> <span>Perníčky s polevou</span></label>
         <label class="batch-count"><span>Dávek</span>
@@ -582,7 +1429,232 @@ Na 1 bílek 10 dkg mouč. cukru. Bílky vyšleháme na max. rychlost, co to jde,
           <input type="number" class="batches" aria-label="Počet dávek · Sněhové pusinky" min="0.25" step="0.25" value="1" disabled>
         </label>
       </div>
+  </div>
+</details>
+            <details class="recipe-group">
+  <summary>Čeká na ověření</summary>
+  <div class="recipe-group-items">
+      <div class="planner-row" data-recipe="pernicky-s-praskem">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Perníčky s práškem do perníku</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Perníčky s práškem do perníku" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
 
+      <div class="planner-row" data-recipe="mravenecnik">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Mravenečník</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Mravenečník" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+
+      <div class="planner-row" data-recipe="placicky-z-bilku">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Placičky z bílků</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Placičky z bílků" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+
+      <div class="planner-row" data-recipe="cokoladove-kulicky">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Čokoládové kuličky</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Čokoládové kuličky" min="0.25" step="0.25" value="1" disabled>
+        </label>
+        <select data-option="cokolada_nebo_kakao" aria-label="Varianta suroviny · Čokoládové kuličky"><option value="0">160 g strouhané čokolády</option><option value="1">160 g kakaa</option></select>
+        <select data-option="obal" aria-label="Varianta suroviny · Čokoládové kuličky"><option value="0">kokos na obalení</option><option value="1">kakao na obalení</option></select>
+      </div>
+
+      <div class="planner-row" data-recipe="kornoutky">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Kornoutky</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Kornoutky" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+
+      <div class="planner-row" data-recipe="mocca">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Mocca</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Mocca" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+
+      <div class="planner-row" data-recipe="kavova-nadivka">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Kávová nádivka</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Kávová nádivka" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+
+      <div class="planner-row" data-recipe="cokoladovy-krem-ke-kornoutkum">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Čokoládový krém ke kornoutkům</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Čokoládový krém ke kornoutkům" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+
+      <div class="planner-row" data-recipe="cokoladove-trojhranky">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Čokoládové trojhránky</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Čokoládové trojhránky" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+
+      <div class="planner-row" data-recipe="vosi-hnizda-orechova">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Vosí hnízda ořechová</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Vosí hnízda ořechová" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+
+      <div class="planner-row" data-recipe="vosi-hnizda-kokosova">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Vosí hnízda kokosová</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Vosí hnízda kokosová" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+
+      <div class="planner-row" data-recipe="vosi-hnizda-kakaova-napln-2">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Vosí hnízda kakaová · náplň č. 2</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Vosí hnízda kakaová · náplň č. 2" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+
+      <div class="planner-row" data-recipe="vosi-hnizda-kakaova-napln-1">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Vosí hnízda kakaová · náplň č. 1</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Vosí hnízda kakaová · náplň č. 1" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+
+      <div class="planner-row" data-recipe="hrozinkove-cukrovi">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Hrozinkové cukroví</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Hrozinkové cukroví" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+
+      <div class="planner-row" data-recipe="zloutkovy-krem">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Žloutkový krém</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Žloutkový krém" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+
+      <div class="planner-row" data-recipe="kosicky-1">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Košíčky 1</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Košíčky 1" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+
+      <div class="planner-row" data-recipe="kosicky-2">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Košíčky 2</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Košíčky 2" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+
+      <div class="planner-row" data-recipe="vanilkovy-krem">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Vanilkový krém</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Vanilkový krém" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+
+      <div class="planner-row" data-recipe="nastavba-1">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Nástavba do nádivek 1</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Nástavba do nádivek 1" min="0.25" step="0.25" value="1" disabled>
+        </label>
+        <select data-option="coko_nebo_kakao" aria-label="Varianta suroviny · Nástavba do nádivek 1"><option value="0">50 g čokolády</option><option value="1">30 g kakaa</option></select>
+      </div>
+
+      <div class="planner-row" data-recipe="nastavba-2">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Nástavba do nádivek 2</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Nástavba do nádivek 2" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+
+      <div class="planner-row" data-recipe="parizske-bomby">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Pařížské bomby</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Pařížské bomby" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+
+      <div class="planner-row" data-recipe="poleva-dle-tety">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Poleva dle tety</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Poleva dle tety" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+
+      <div class="planner-row" data-recipe="poleva-dle-babicky">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Poleva dle babičky</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Poleva dle babičky" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+
+      <div class="planner-row" data-recipe="cerne-trubicky">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Černé trubičky</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Černé trubičky" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+
+      <div class="planner-row" data-recipe="zloutkovy-krem-do-trubicek">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Žloutkový krém do černých trubiček</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Žloutkový krém do černých trubiček" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+
+      <div class="planner-row" data-recipe="iselske-dorticky-babicka">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Išelské dortíčky · nádivka dle babičky</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Išelské dortíčky · nádivka dle babičky" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+
+      <div class="planner-row" data-recipe="iselske-dorticky-teta">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Išelské dortíčky · nádivka dle tety</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Išelské dortíčky · nádivka dle tety" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+
+      <div class="planner-row" data-recipe="kokosove-koule">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Kokosové koule</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Kokosové koule" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+
+      <div class="planner-row" data-recipe="kakaove-koule">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Kakaové koule</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Kakaové koule" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+
+      <div class="planner-row" data-recipe="den-a-noc">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Den a noc</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Den a noc" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+
+      <div class="planner-row" data-recipe="orechove-satecky">
+        <label class="planner-recipe"><input type="checkbox" class="include"> <span>Ořechové šátečky</span></label>
+        <label class="batch-count"><span>Dávek</span>
+          <input type="number" class="batches" aria-label="Počet dávek · Ořechové šátečky" min="0.25" step="0.25" value="1" disabled>
+        </label>
+      </div>
+  </div>
+</details>
           </fieldset>
         </section>
         <section class="shop-panel" aria-labelledby="total-heading">
@@ -609,7 +1681,7 @@ Na 1 bílek 10 dkg mouč. cukru. Bílky vyšleháme na max. rychlost, co to jde,
     <textarea id="copy-text" readonly rows="10"></textarea>
     <form method="dialog"><button class="button primary">Zavřít</button></form>
   </dialog>
-  <script type="application/json" id="recipe-data">{"recipes": {"pernicky": {"maslo": {"amount": 150, "unit": "g", "name": "máslo"}, "krupice": {"amount": 250, "unit": "g", "name": "cukr krupice"}, "vejce": {"amount": 3, "unit": "ks", "name": "vejce"}, "hrebicek": {"amount": 6, "unit": "ks", "name": "hřebíček"}, "anyz": {"name": "anýz", "measure": "trochu"}, "skorice": {"measure": "na špičku nože", "name": "skořice"}, "polohruba": {"amount": 400, "unit": "g", "name": "polohrubá mouka"}, "soda": {"name": "jedlá soda", "amount": 1, "unit": "kavova_lzicka"}, "med": {"amount": 3, "unit": "lzice", "name": "med"}, "bilek": {"amount": 1, "unit": "ks", "name": "bílek"}, "moucka": {"amount": [140, 170], "unit": "g", "name": "moučkový cukr"}, "citron": {"amount": 1, "unit": "lzicka", "name": "citronová šťáva"}, "potreni": {"measure": "množství neuvedeno", "name": "vejce na potření"}}, "linecke": {"hladka": {"amount": 300, "unit": "g", "name": "hladká mouka"}, "maslo": {"amount": 200, "unit": "g", "name": "máslo"}, "cukr": {"amount": 100, "unit": "g", "name": "cukr krupice"}, "vanilka": {"amount": 1, "unit": "sacek", "name": "vanilkový cukr"}, "vejce": {"options": [{"amount": 2, "unit": "ks", "label": "2 celá vejce", "name": "vejce"}, {"amount": 4, "unit": "ks", "label": "4 žloutky (původní recept)", "name": "žloutek"}]}, "kakao": {"measure": "pár lžiček dle chuti", "optional": true, "name": "kakao"}}, "vanilkove-rohlicky": {"hladka": {"amount": 210, "unit": "g", "name": "hladká mouka"}, "maslo": {"amount": 200, "unit": "g", "name": "máslo"}, "orechy": {"amount": 100, "unit": "g", "name": "ořechy vlašské"}, "cukr": {"amount": 70, "unit": "g", "name": "cukr moučka"}, "zloutek": {"amount": 1, "unit": "ks", "name": "žloutek"}, "van_cukr": {"amount": 1, "unit": "sacek", "name": "vanilkový cukr"}, "ovan": {"amount": 1, "unit": "sacek", "description": "na obalení", "name": "vanilkový cukr"}}, "medvedi-tlapky": {"hladka": {"amount": 140, "unit": "g", "name": "hladká mouka"}, "cukr": {"amount": 120, "unit": "g", "name": "cukr moučka"}, "orechy": {"amount": 80, "unit": "g", "name": "ořechy vlašské"}, "maslo": {"amount": 150, "unit": "g", "name": "máslo"}, "vejce": {"amount": 1, "unit": "ks", "name": "vejce"}, "skorice": {"measure": "špetka či dvě", "name": "skořice"}, "hrebicek": {"measure": "2-3 kousky", "name": "hřebíček"}, "kura": {"measure": "množství neuvedeno", "name": "citronová kůra"}, "kakao": {"amount": 30, "unit": "g", "name": "kakao"}, "olej": {"name": "olej ve spreji", "measure": "na vystříkání formiček"}}, "cokoladove-mesicky": {"maslo": {"amount": 140, "unit": "g", "name": "máslo"}, "cukr": {"amount": 140, "unit": "g", "name": "cukr moučka"}, "cokolada": {"amount": 140, "unit": "g", "name": "čokoláda na vaření"}, "zloutek": {"amount": 4, "unit": "ks", "name": "žloutek"}, "hladka": {"amount": 140, "unit": "g", "name": "hladká mouka"}, "bilek": {"amount": 1, "unit": "ks", "name": "bílek"}, "cukr2": {"amount": 140, "unit": "g", "name": "cukr moučka"}, "citron": {"amount": 1, "unit": "lzice", "name": "citronová šťáva"}, "marmelada": {"measure": "na potření", "name": "marmeláda"}}, "kokosova-rolada": {"piskoty": {"amount": 0.5, "unit": "kg", "name": "dětské piškoty"}, "cukr": {"amount": 200, "unit": "g", "name": "cukr moučka"}, "kakao": {"amount": 2, "unit": "lzice", "name": "kakao"}, "rum": {"measure": "množství neuvedeno", "name": "rum"}, "mleko": {"measure": "asi do ¼ l", "name": "mléko"}, "maslo": {"amount": 200, "unit": "g", "name": "máslo"}, "cukr2": {"amount": 200, "unit": "g", "name": "cukr moučka"}, "kokos": {"amount": 150, "unit": "g", "name": "kokos"}}, "sadlove-kolacky": {"hladka": {"amount": 180, "unit": "g", "name": "hladká mouka"}, "coko": {"amount": 200, "unit": "g", "name": "čokoláda na vaření"}, "orechy": {"amount": 50, "unit": "g", "name": "ořechy vlašské"}, "cukr": {"amount": 180, "unit": "g", "name": "cukr moučka"}, "sadlo": {"name": "sádlo", "amount": 150, "unit": "g"}, "marmelada": {"measure": "na naplnění důlků", "name": "marmeláda"}}, "parizske-tycinky": {"orechy_nebo_mandle": {"options": [{"amount": 200, "unit": "g", "label": "200 g mletých ořechů", "name": "ořechy vlašské"}, {"amount": 200, "unit": "g", "label": "200 g mletých mandlí", "name": "mandle"}]}, "cukr": {"amount": 200, "unit": "g", "name": "cukr krupice"}, "zloutek": {"amount": 2, "unit": "ks", "name": "žloutek"}, "hladka": {"amount": 100, "unit": "g", "name": "hladká mouka"}, "maslo": {"amount": 100, "unit": "g", "name": "máslo"}, "voda": {"name": "voda", "amount": 2, "unit": "lzicka"}, "bilek": {"amount": 2, "unit": "ks", "name": "bílek"}, "cukr2": {"amount": 150, "unit": "g", "name": "cukr moučka"}, "citron": {"measure": "množství neuvedeno", "name": "citronová šťáva"}}, "pusinky": {"bilek": {"amount": 1, "unit": "ks", "name": "bílek"}, "moucka": {"amount": 100, "unit": "g", "name": "moučkový cukr"}, "sul": {"name": "sůl", "measure": "špetka"}}}, "units": {"g": {"label": "g", "whole": [], "decimal": "g", "convert": null}, "kg": {"label": "kg", "whole": [], "decimal": "kg", "convert": ["g", 1000]}, "ml": {"label": "ml", "whole": [], "decimal": "ml", "convert": null}, "l": {"label": "l", "whole": [], "decimal": "l", "convert": ["ml", 1000]}, "ks": {"label": "ks", "whole": [], "decimal": "ks", "convert": null}, "baleni": {"label": "balení", "whole": [], "decimal": "balení", "convert": null}, "sacek": {"label": "sáček", "whole": [[5, "sáčků"], [2, "sáčky"], [1, "sáček"], [0, "sáčků"]], "decimal": "sáčku", "convert": null}, "lzice": {"label": "lžíce", "whole": [[5, "lžic"], [2, "lžíce"], [1, "lžíce"], [0, "lžic"]], "decimal": "lžíce", "convert": null}, "lzicka": {"label": "lžička", "whole": [[5, "lžiček"], [2, "lžičky"], [1, "lžička"], [0, "lžiček"]], "decimal": "lžičky", "convert": null}, "kavova_lzicka": {"label": "káv. lžička", "whole": [[5, "káv. lžiček"], [2, "káv. lžičky"], [1, "káv. lžička"], [0, "káv. lžiček"]], "decimal": "káv. lžičky", "convert": null}, "tabulka": {"label": "tabulka", "whole": [[5, "tabulek"], [2, "tabulky"], [1, "tabulka"], [0, "tabulek"]], "decimal": "tabulky", "convert": null}, "zebirko": {"label": "žebírko", "whole": [[5, "žebírek"], [2, "žebírka"], [1, "žebírko"], [0, "žebírek"]], "decimal": "žebírka", "convert": null}}}</script>
+  <script type="application/json" id="recipe-data">{"recipes": {"pernicky": {"maslo": {"amount": 150, "unit": "g", "name": "máslo"}, "krupice": {"amount": 250, "unit": "g", "name": "cukr krupice"}, "vejce": {"amount": 3, "unit": "ks", "name": "vejce"}, "hrebicek": {"amount": 6, "unit": "ks", "name": "hřebíček"}, "anyz": {"name": "anýz", "measure": "trochu"}, "skorice": {"measure": "na špičku nože", "name": "skořice"}, "polohruba": {"amount": 400, "unit": "g", "name": "polohrubá mouka"}, "soda": {"name": "jedlá soda", "amount": 1, "unit": "kavova_lzicka"}, "med": {"amount": 3, "unit": "lzice", "name": "med"}, "bilek": {"amount": 1, "unit": "ks", "name": "bílek"}, "moucka": {"amount": [140, 170], "unit": "g", "name": "moučkový cukr"}, "citron": {"amount": 1, "unit": "lzicka", "name": "citronová šťáva"}, "potreni": {"measure": "množství neuvedeno", "name": "vejce na potření"}}, "linecke": {"hladka": {"amount": 300, "unit": "g", "name": "hladká mouka"}, "maslo": {"amount": 200, "unit": "g", "name": "máslo"}, "cukr": {"amount": 100, "unit": "g", "name": "cukr krupice"}, "vanilka": {"amount": 1, "unit": "sacek", "name": "vanilkový cukr"}, "vejce": {"options": [{"amount": 2, "unit": "ks", "label": "2 celá vejce", "name": "vejce"}, {"amount": 4, "unit": "ks", "label": "4 žloutky (původní recept)", "name": "žloutek"}]}, "kakao": {"measure": "pár lžiček dle chuti", "optional": true, "name": "kakao"}}, "vanilkove-rohlicky": {"hladka": {"amount": 210, "unit": "g", "name": "hladká mouka"}, "maslo": {"amount": 200, "unit": "g", "name": "máslo"}, "orechy": {"amount": 100, "unit": "g", "name": "ořechy vlašské"}, "cukr": {"amount": 70, "unit": "g", "name": "cukr moučka"}, "zloutek": {"amount": 1, "unit": "ks", "name": "žloutek"}, "van_cukr": {"amount": 1, "unit": "sacek", "name": "vanilkový cukr"}, "ovan": {"amount": 1, "unit": "sacek", "description": "na obalení", "name": "vanilkový cukr"}}, "medvedi-tlapky": {"hladka": {"amount": 140, "unit": "g", "name": "hladká mouka"}, "cukr": {"amount": 120, "unit": "g", "name": "cukr moučka"}, "orechy": {"amount": 80, "unit": "g", "name": "ořechy vlašské"}, "maslo": {"amount": 150, "unit": "g", "name": "máslo"}, "vejce": {"amount": 1, "unit": "ks", "name": "vejce"}, "skorice": {"measure": "špetka či dvě", "name": "skořice"}, "hrebicek": {"measure": "2-3 kousky", "name": "hřebíček"}, "kura": {"measure": "množství neuvedeno", "name": "citronová kůra"}, "kakao": {"amount": 30, "unit": "g", "name": "kakao"}, "olej": {"name": "olej ve spreji", "measure": "na vystříkání formiček"}}, "cokoladove-mesicky": {"maslo": {"amount": 140, "unit": "g", "name": "máslo"}, "cukr": {"amount": 140, "unit": "g", "name": "cukr moučka"}, "cokolada": {"amount": 140, "unit": "g", "name": "čokoláda na vaření"}, "zloutek": {"amount": 4, "unit": "ks", "name": "žloutek"}, "hladka": {"amount": 140, "unit": "g", "name": "hladká mouka"}, "bilek": {"amount": 1, "unit": "ks", "name": "bílek"}, "cukr2": {"amount": 140, "unit": "g", "name": "cukr moučka"}, "citron": {"amount": 1, "unit": "lzice", "name": "citronová šťáva"}, "marmelada": {"measure": "na potření", "name": "marmeláda"}}, "kokosova-rolada": {"piskoty": {"amount": 0.5, "unit": "kg", "name": "dětské piškoty"}, "cukr": {"amount": 200, "unit": "g", "name": "cukr moučka"}, "kakao": {"amount": 2, "unit": "lzice", "name": "kakao"}, "rum": {"measure": "množství neuvedeno", "name": "rum"}, "mleko": {"measure": "asi do ¼ l", "name": "mléko"}, "maslo": {"amount": 200, "unit": "g", "name": "máslo"}, "cukr2": {"amount": 200, "unit": "g", "name": "cukr moučka"}, "kokos": {"amount": 150, "unit": "g", "name": "kokos"}}, "sadlove-kolacky": {"hladka": {"amount": 180, "unit": "g", "name": "hladká mouka"}, "coko": {"amount": 200, "unit": "g", "name": "čokoláda na vaření"}, "orechy": {"amount": 50, "unit": "g", "name": "ořechy vlašské"}, "cukr": {"amount": 180, "unit": "g", "name": "cukr moučka"}, "sadlo": {"name": "sádlo", "amount": 150, "unit": "g"}, "marmelada": {"measure": "na naplnění důlků", "name": "marmeláda"}}, "parizske-tycinky": {"orechy_nebo_mandle": {"options": [{"amount": 200, "unit": "g", "label": "200 g mletých ořechů", "name": "ořechy vlašské"}, {"amount": 200, "unit": "g", "label": "200 g mletých mandlí", "name": "mandle"}]}, "cukr": {"amount": 200, "unit": "g", "name": "cukr krupice"}, "zloutek": {"amount": 2, "unit": "ks", "name": "žloutek"}, "hladka": {"amount": 100, "unit": "g", "name": "hladká mouka"}, "maslo": {"amount": 100, "unit": "g", "name": "máslo"}, "voda": {"name": "voda", "amount": 2, "unit": "lzicka"}, "bilek": {"amount": 2, "unit": "ks", "name": "bílek"}, "cukr2": {"amount": 150, "unit": "g", "name": "cukr moučka"}, "citron": {"measure": "množství neuvedeno", "name": "citronová šťáva"}}, "pusinky": {"bilek": {"amount": 1, "unit": "ks", "name": "bílek"}, "moucka": {"amount": 100, "unit": "g", "name": "moučkový cukr"}, "sul": {"name": "sůl", "measure": "špetka"}}, "pernicky-s-praskem": {"hladka": {"amount": 560, "unit": "g", "name": "hladká mouka"}, "cukr": {"amount": 280, "unit": "g", "name": "cukr (druh neuveden)"}, "vejce": {"amount": 4, "unit": "ks", "name": "vejce"}, "med": {"amount": 4, "unit": "lzice", "name": "med"}, "maslo": {"amount": 100, "unit": "g", "name": "máslo"}, "koreni": {"name": "anýz, fenykl, hřebíček a skořice", "measure": "špetka"}, "kura": {"measure": "množství neuvedeno", "name": "citronová kůra"}, "prasek_pernik": {"name": "prášek do perníku", "amount": 1, "unit": "sacek"}, "kakao": {"measure": "trocha", "name": "kakao"}, "bilek": {"amount": 1, "unit": "ks", "name": "bílek"}, "cukr2": {"measure": "množství neuvedeno", "name": "cukr (druh neuveden)"}, "citron": {"measure": "množství neuvedeno", "name": "citronová šťáva"}, "potreni": {"measure": "množství neuvedeno", "name": "vejce na potření"}}, "mravenecnik": {"vejce": {"amount": 5, "unit": "ks", "name": "vejce"}, "cukr1": {"name": "pískový cukr", "amount": 150, "unit": "g"}, "polohruba": {"amount": 150, "unit": "g", "name": "polohrubá mouka"}, "vymazani": {"measure": "množství neuvedeno", "name": "tuk na vymazání plechu"}, "vysypani": {"measure": "druh a množství neuvedeny", "name": "na vysypání plechu"}, "mleko": {"amount": 0.5, "unit": "l", "name": "mléko"}, "maslo": {"amount": 120, "unit": "g", "name": "máslo"}, "tuk": {"amount": 250, "unit": "g", "name": "bílý tuk (Iva)"}, "cukr": {"amount": 50, "unit": "g", "name": "cukr (druh neuveden)"}, "van_cukr": {"amount": 1, "unit": "sacek", "name": "vanilkový cukr"}, "zloutek": {"amount": 1, "unit": "ks", "name": "žloutek"}, "rum": {"measure": "na pokapání", "optional": true, "name": "rum"}, "rybiz": {"measure": "množství neuvedeno", "name": "rybízová marmeláda"}, "ovoce": {"name": "ovoce", "measure": "množství neuvedeno", "optional": true}, "cokolada": {"measure": "na nastrouhání", "name": "čokoláda (druh neuveden)"}}, "placicky-z-bilku": {"bilek": {"amount": 5, "unit": "ks", "name": "bílek"}, "cukr": {"amount": 170, "unit": "g", "name": "cukr (druh neuveden)"}, "hruba": {"amount": 50, "unit": "g", "name": "hrubá mouka"}, "maslo": {"amount": 35, "unit": "g", "name": "máslo"}, "orechy": {"amount": 100, "unit": "g", "name": "ořechy (druh neuveden)"}, "napln": {"name": "nádivka", "measure": "druh a množství neuvedeny"}}, "cokoladove-kulicky": {"tuk": {"amount": 0.5, "unit": "kg", "name": "bílý tuk (Iva)"}, "cukr": {"amount": 300, "unit": "g", "name": "cukr (druh neuveden)"}, "cokolada_nebo_kakao": {"options": [{"amount": 160, "unit": "g", "label": "160 g strouhané čokolády", "name": "čokoláda (druh neuveden)"}, {"amount": 160, "unit": "g", "label": "160 g kakaa", "name": "kakao"}]}, "skrob": {"amount": 2, "unit": "lzice", "name": "bramborový škrob"}, "vejce": {"amount": 6, "unit": "ks", "name": "vejce"}, "kokos": {"measure": "trochu", "name": "kokos"}, "obal": {"options": [{"measure": "na obalení", "label": "kokos na obalení", "name": "kokos"}, {"measure": "na obalení", "label": "kakao na obalení", "name": "kakao"}]}}, "kornoutky": {"vejce": {"amount": 2, "unit": "ks", "name": "vejce"}, "cukr": {"amount": 120, "unit": "g", "name": "cukr (druh neuveden)"}, "hladka": {"amount": 60, "unit": "g", "name": "hladká mouka"}, "maslo": {"measure": "na potření papíru", "name": "máslo"}, "krem": {"name": "krém", "measure": "druh a množství neuvedeny"}}, "mocca": {"hladka": {"amount": 300, "unit": "g", "name": "hladká mouka"}, "cukr": {"amount": 100, "unit": "g", "name": "cukr (druh neuveden)"}, "tuk_neurceny": {"amount": 200, "unit": "g", "name": "tuk (druh neuveden)"}, "zloutek": {"amount": 2, "unit": "ks", "name": "žloutek"}, "zrnka": {"name": "zrnková káva", "measure": "trocha"}}, "kavova-nadivka": {"zloutek": {"amount": 4, "unit": "ks", "name": "žloutek"}, "cukr": {"amount": 120, "unit": "g", "name": "cukr (druh neuveden)"}, "hladka": {"amount": 1, "unit": "kavova_lzicka", "name": "hladká mouka"}, "kava": {"name": "černá káva", "amount": 0.125, "unit": "l"}, "maslo": {"amount": 150, "unit": "g", "name": "máslo"}}, "cokoladovy-krem-ke-kornoutkum": {"maslo": {"amount": 125, "unit": "g", "name": "máslo"}, "moucka": {"amount": 35, "unit": "g", "name": "moučkový cukr"}, "vejce": {"name": "vejce (velké)", "amount": 1, "unit": "ks"}, "cokolada": {"amount": 150, "unit": "g", "name": "čokoláda (druh neuveden)"}}, "cokoladove-trojhranky": {"hladka": {"amount": 300, "unit": "g", "name": "hladká mouka"}, "prasek": {"measure": "špetka", "name": "prášek do pečiva"}, "cukr": {"amount": 150, "unit": "g", "name": "cukr (druh neuveden)"}, "maslo": {"amount": 150, "unit": "g", "name": "máslo"}, "zloutek": {"amount": 3, "unit": "ks", "name": "žloutek"}, "cokolada": {"amount": 120, "unit": "g", "name": "čokoláda (druh neuveden)"}, "kura": {"measure": "množství neuvedeno", "name": "citronová kůra"}, "skorice": {"measure": "množství neuvedeno", "name": "skořice"}, "cokolada2": {"measure": "na zdobení", "name": "čokoláda (druh neuveden)"}, "mandle": {"measure": "na zdobení", "name": "mandle"}}, "vosi-hnizda-orechova": {"orechy": {"amount": 200, "unit": "g", "name": "ořechy (druh neuveden)"}, "cukr": {"amount": 200, "unit": "g", "name": "cukr (druh neuveden)"}, "skorice": {"measure": "množství neuvedeno", "name": "skořice"}, "vejce": {"amount": 1, "unit": "ks", "name": "vejce"}, "citron": {"measure": "množství neuvedeno", "name": "citronová šťáva"}, "kolecka": {"measure": "spodky podle počtu hnízd", "name": "linecká kolečka"}}, "vosi-hnizda-kokosova": {"cukr": {"amount": 0.5, "unit": "kg", "name": "cukr (druh neuveden)"}, "kokos": {"amount": 150, "unit": "g", "name": "kokos"}, "bilek": {"amount": 1, "unit": "ks", "name": "bílek"}, "rum": {"amount": 3, "unit": "lzice", "name": "rum"}, "van_cukr": {"measure": "množství neuvedeno", "name": "vanilkový cukr"}, "maslo": {"amount": 70, "unit": "g", "name": "máslo"}, "susene": {"name": "sušené mléko", "measure": "množství neuvedeno"}}, "vosi-hnizda-kakaova-napln-2": {"piskoty": {"amount": 250, "unit": "g", "name": "dětské piškoty"}, "maslo": {"amount": 140, "unit": "g", "name": "máslo"}, "cukr": {"amount": 240, "unit": "g", "name": "cukr (druh neuveden)"}, "kakao": {"amount": 30, "unit": "g", "name": "kakao"}, "salko": {"amount": 4, "unit": "lzice", "name": "slazené kondenzované mléko"}, "rum": {"amount": 2, "unit": "lzice", "name": "rum"}, "ocukr": {"measure": "na obalení", "name": "cukr (druh neuveden)"}, "maslo2": {"amount": 60, "unit": "g", "name": "máslo"}, "cukr2": {"amount": 50, "unit": "g", "name": "cukr (druh neuveden)"}, "zloutek": {"amount": 1, "unit": "ks", "name": "žloutek"}, "rum2": {"amount": 1, "unit": "lzice", "name": "rum"}, "kolecka": {"measure": "podle počtu hnízd", "name": "linecká kolečka"}}, "vosi-hnizda-kakaova-napln-1": {"piskoty": {"amount": 250, "unit": "g", "name": "dětské piškoty"}, "maslo": {"amount": 140, "unit": "g", "name": "máslo"}, "cukr": {"amount": 240, "unit": "g", "name": "cukr (druh neuveden)"}, "kakao": {"amount": 30, "unit": "g", "name": "kakao"}, "salko": {"amount": 4, "unit": "lzice", "name": "slazené kondenzované mléko"}, "rum": {"amount": 2, "unit": "lzice", "name": "rum"}, "ocukr": {"measure": "na obalení", "name": "cukr (druh neuveden)"}, "vejce": {"amount": 2, "unit": "ks", "name": "vejce"}, "maslo2": {"amount": 150, "unit": "g", "name": "máslo"}, "cukr2": {"amount": 140, "unit": "g", "name": "cukr (druh neuveden)"}, "rum2": {"amount": 4, "unit": "lzice", "name": "rum"}, "kolecka": {"measure": "podle počtu hnízd", "name": "linecká kolečka"}}, "hrozinkove-cukrovi": {"hladka": {"amount": 40, "unit": "g", "name": "hladká mouka"}, "cukr": {"amount": 140, "unit": "g", "name": "cukr (druh neuveden)"}, "kura": {"measure": "množství neuvedeno", "name": "citronová kůra"}, "hrebicek": {"measure": "počet v poznámce je nejasný", "name": "hřebíček"}, "skorice": {"measure": "trocha", "name": "skořice"}, "mandle": {"amount": 140, "unit": "g", "name": "mandle"}, "rozinky": {"name": "rozinky", "amount": 70, "unit": "g"}, "zloutek": {"amount": 2, "unit": "ks", "name": "žloutek"}, "vejce": {"amount": 1, "unit": "ks", "optional": true, "name": "vejce"}, "poleva_citron": {"name": "citronová poleva", "measure": "na potření"}}, "zloutkovy-krem": {"mleko": {"amount": 0.25, "unit": "l", "name": "mléko"}, "hruba": {"amount": 40, "unit": "g", "name": "hrubá mouka"}, "maslo": {"amount": 150, "unit": "g", "name": "máslo"}, "zloutek": {"amount": 1, "unit": "ks", "name": "žloutek"}, "cukr": {"amount": 100, "unit": "g", "name": "cukr (druh neuveden)"}, "rum": {"measure": "množství neuvedeno", "name": "rum"}}, "kosicky-1": {"hladka": {"amount": 420, "unit": "g", "name": "hladká mouka"}, "maslo": {"amount": 250, "unit": "g", "name": "máslo"}, "cukr": {"amount": 140, "unit": "g", "name": "cukr (druh neuveden)"}, "zloutek": {"amount": 2, "unit": "ks", "name": "žloutek"}, "kura": {"measure": "množství neuvedeno", "name": "citronová kůra"}, "citron": {"measure": "množství neuvedeno", "name": "citronová šťáva"}}, "kosicky-2": {"maslo": {"amount": 200, "unit": "g", "name": "máslo"}, "hladka": {"amount": 200, "unit": "g", "name": "hladká mouka"}, "vejce": {"amount": 1, "unit": "ks", "name": "vejce"}, "cukr": {"amount": 70, "unit": "g", "name": "cukr (druh neuveden)"}, "orechy": {"measure": "hrst mletých", "name": "ořechy (druh neuveden)"}}, "vanilkovy-krem": {"maslo": {"amount": 250, "unit": "g", "name": "máslo"}, "cukr": {"amount": 100, "unit": "g", "name": "cukr (druh neuveden)"}, "zloutek": {"amount": 2, "unit": "ks", "name": "žloutek"}, "van_cukr": {"amount": [1, 2], "unit": "sacek", "name": "vanilkový cukr"}, "pudink": {"name": "vanilkový pudink (uvařený)", "measure": "množství neuvedeno"}}, "nastavba-1": {"mleko": {"amount": 0.25, "unit": "l", "name": "mléko"}, "hladka": {"amount": 30, "unit": "g", "name": "hladká mouka"}, "zloutek": {"amount": 1, "unit": "ks", "name": "žloutek"}, "coko_nebo_kakao": {"options": [{"amount": 50, "unit": "g", "label": "50 g čokolády", "name": "čokoláda (druh neuveden)"}, {"amount": 30, "unit": "g", "label": "30 g kakaa", "name": "kakao"}]}, "cukr": {"amount": 50, "unit": "g", "name": "cukr (druh neuveden)"}, "maslo": {"amount": 200, "unit": "g", "name": "máslo"}, "cukr2": {"amount": 100, "unit": "g", "name": "cukr (druh neuveden)"}}, "nastavba-2": {"maslo": {"amount": 30, "unit": "g", "name": "máslo"}, "hladka": {"amount": 50, "unit": "g", "name": "hladká mouka"}, "mleko": {"amount": 200, "unit": "ml", "name": "mléko"}}, "parizske-bomby": {"tuk": {"amount": 250, "unit": "g", "name": "bílý tuk (Iva)"}, "cukr": {"amount": 100, "unit": "g", "name": "cukr (druh neuveden)"}, "vejce": {"name": "vejce (menší)", "amount": 3, "unit": "ks"}, "cokolada": {"amount": 3.5, "unit": "zebirko", "name": "čokoláda (druh neuveden)"}, "rum": {"measure": "trocha", "name": "rum"}, "pomeranc": {"name": "pomerančová kůra", "measure": "množství neuvedeno"}, "orechy": {"measure": "sekané, množství neuvedeno", "name": "ořechy (druh neuveden)"}, "cukr2": {"measure": "na obalení", "name": "cukr (druh neuveden)"}, "poleva_coko": {"measure": "na obalení", "name": "čokoládová poleva"}, "mandle": {"measure": "pražené, na posypání", "name": "mandle"}}, "poleva-dle-tety": {"tuk": {"name": "100% tuk", "amount": 80, "unit": "g"}, "mleko": {"amount": 3, "unit": "lzice", "name": "mléko"}, "kakao": {"amount": 3, "unit": "lzice", "name": "kakao"}, "skrob": {"amount": 1, "unit": "lzice", "name": "bramborový škrob"}, "cukr": {"amount": 100, "unit": "g", "name": "cukr (druh neuveden)"}}, "poleva-dle-babicky": {"tuk_neurceny": {"amount": 50, "unit": "g", "name": "tuk (druh neuveden)"}, "cukr": {"amount": 50, "unit": "g", "name": "cukr (druh neuveden)"}, "kakao": {"amount": 1, "unit": "lzice", "name": "kakao"}, "mleko": {"amount": 1, "unit": "lzice", "name": "mléko"}, "skrob": {"amount": 1, "unit": "lzice", "name": "bramborový škrob"}}, "cerne-trubicky": {"hladka": {"amount": 350, "unit": "g", "name": "hladká mouka"}, "cukr": {"amount": 150, "unit": "g", "name": "cukr (druh neuveden)"}, "maslo": {"amount": 180, "unit": "g", "name": "máslo"}, "orechy": {"amount": 70, "unit": "g", "name": "ořechy (druh neuveden)"}, "vejce": {"amount": 1, "unit": "ks", "name": "vejce"}, "zloutek": {"amount": 1, "unit": "ks", "name": "žloutek"}, "kakao": {"amount": 1, "unit": "lzice", "name": "kakao"}, "bilkova": {"name": "bílková poleva", "measure": "zbylá z perníčků, podle množství", "optional": true}}, "zloutkovy-krem-do-trubicek": {"cukr": {"amount": 200, "unit": "g", "name": "cukr (druh neuveden)"}, "vejce": {"amount": 3, "unit": "ks", "name": "vejce"}, "maslo": {"amount": 0.25, "unit": "kg", "name": "máslo"}, "van_cukr": {"measure": "množství neuvedeno", "name": "vanilkový cukr"}, "rum": {"measure": "množství neuvedeno", "name": "rum"}}, "iselske-dorticky-babicka": {"hladka": {"amount": 210, "unit": "g", "name": "hladká mouka"}, "kakao": {"amount": 20, "unit": "g", "name": "kakao"}, "cukr": {"amount": 70, "unit": "g", "name": "cukr (druh neuveden)"}, "vanilka": {"measure": "množství neuvedeno", "name": "vanilka"}, "kura": {"measure": "množství neuvedeno", "name": "citronová kůra"}, "orechy": {"amount": 40, "unit": "g", "name": "ořechy (druh neuveden)"}, "skorice": {"measure": "množství neuvedeno", "name": "skořice"}, "maslo": {"amount": 140, "unit": "g", "name": "máslo"}, "vejce": {"amount": 1, "unit": "ks", "name": "vejce"}, "mleko": {"amount": 0.0625, "unit": "l", "name": "mléko"}, "cukr2": {"amount": 100, "unit": "g", "name": "cukr (druh neuveden)"}, "maslo2": {"amount": 200, "unit": "g", "name": "máslo"}, "kakao2": {"measure": "množství neuvedeno", "name": "kakao"}, "rum": {"measure": "množství neuvedeno", "name": "rum"}, "poleva_coko": {"measure": "množství neuvedeno", "name": "čokoládová poleva"}, "orechy3": {"measure": "na ozdobu", "name": "ořechy (druh neuveden)"}}, "iselske-dorticky-teta": {"hladka": {"amount": 210, "unit": "g", "name": "hladká mouka"}, "kakao": {"amount": 20, "unit": "g", "name": "kakao"}, "cukr": {"amount": 70, "unit": "g", "name": "cukr (druh neuveden)"}, "vanilka": {"measure": "množství neuvedeno", "name": "vanilka"}, "kura": {"measure": "množství neuvedeno", "name": "citronová kůra"}, "orechy": {"amount": 40, "unit": "g", "name": "ořechy (druh neuveden)"}, "skorice": {"measure": "množství neuvedeno", "name": "skořice"}, "maslo": {"amount": 140, "unit": "g", "name": "máslo"}, "vejce": {"amount": 1, "unit": "ks", "name": "vejce"}, "cukr2": {"amount": 100, "unit": "g", "name": "cukr (druh neuveden)"}, "zloutek": {"amount": 3, "unit": "ks", "name": "žloutek"}, "vanilka2": {"measure": "množství neuvedeno", "name": "vanilka"}, "rum": {"amount": 1, "unit": "lzice", "name": "rum"}, "rybiz": {"amount": 20, "unit": "g", "name": "rybízová marmeláda"}, "orechy2": {"amount": 100, "unit": "g", "name": "ořechy (druh neuveden)"}, "poleva_coko": {"measure": "množství neuvedeno", "name": "čokoládová poleva"}, "orechy3": {"measure": "na ozdobu", "name": "ořechy (druh neuveden)"}}, "kokosove-koule": {"cukr": {"amount": 0.25, "unit": "kg", "name": "cukr (druh neuveden)"}, "maslo": {"amount": 120, "unit": "g", "name": "máslo"}, "kokos": {"amount": 120, "unit": "g", "name": "kokos"}, "kakao": {"amount": 2, "unit": "lzice", "name": "kakao"}, "kokos2": {"measure": "na obalení", "name": "kokos"}}, "kakaove-koule": {"orechy": {"amount": 300, "unit": "g", "name": "ořechy (druh neuveden)"}, "cukr": {"amount": 300, "unit": "g", "name": "cukr (druh neuveden)"}, "maslo": {"amount": 80, "unit": "g", "name": "máslo"}, "rum": {"amount": 2, "unit": "lzice", "name": "rum"}, "citron": {"amount": 1, "unit": "lzice", "name": "citronová šťáva"}, "kakao": {"measure": "na obalení", "name": "kakao"}}, "den-a-noc": {"maslo": {"amount": 200, "unit": "g", "name": "máslo"}, "cukr": {"amount": 200, "unit": "g", "name": "cukr (druh neuveden)"}, "zloutek": {"amount": 8, "unit": "ks", "name": "žloutek"}, "hladka": {"amount": 200, "unit": "g", "name": "hladká mouka"}, "prasek": {"measure": "špetka", "name": "prášek do pečiva"}, "vymazani": {"measure": "množství neuvedeno", "name": "tuk na vymazání plechu"}, "vysypani": {"measure": "druh a množství neuvedeny", "name": "na vysypání plechu"}, "bilek": {"amount": 8, "unit": "ks", "name": "bílek"}, "cukr2": {"amount": 300, "unit": "g", "name": "cukr (druh neuveden)"}, "orechy": {"amount": 300, "unit": "g", "name": "ořechy (druh neuveden)"}, "cokolada": {"measure": "na přelití", "name": "čokoláda (druh neuveden)"}}, "orechove-satecky": {"orechy": {"amount": 100, "unit": "g", "name": "ořechy (druh neuveden)"}, "cukr": {"amount": 100, "unit": "g", "name": "cukr (druh neuveden)"}, "van_cukr": {"amount": 0.5, "unit": "sacek", "name": "vanilkový cukr"}, "vejce": {"amount": 1, "unit": "ks", "name": "vejce"}, "zloutek": {"amount": 1, "unit": "ks", "name": "žloutek"}, "listove": {"name": "listové těsto", "amount": 1, "unit": "baleni"}, "bilek": {"measure": "na potření", "name": "bílek"}}}, "units": {"g": {"label": "g", "whole": [], "decimal": "g", "convert": null}, "kg": {"label": "kg", "whole": [], "decimal": "kg", "convert": ["g", 1000]}, "ml": {"label": "ml", "whole": [], "decimal": "ml", "convert": null}, "l": {"label": "l", "whole": [], "decimal": "l", "convert": ["ml", 1000]}, "ks": {"label": "ks", "whole": [], "decimal": "ks", "convert": null}, "baleni": {"label": "balení", "whole": [], "decimal": "balení", "convert": null}, "sacek": {"label": "sáček", "whole": [[5, "sáčků"], [2, "sáčky"], [1, "sáček"], [0, "sáčků"]], "decimal": "sáčku", "convert": null}, "lzice": {"label": "lžíce", "whole": [[5, "lžic"], [2, "lžíce"], [1, "lžíce"], [0, "lžic"]], "decimal": "lžíce", "convert": null}, "lzicka": {"label": "lžička", "whole": [[5, "lžiček"], [2, "lžičky"], [1, "lžička"], [0, "lžiček"]], "decimal": "lžičky", "convert": null}, "kavova_lzicka": {"label": "káv. lžička", "whole": [[5, "káv. lžiček"], [2, "káv. lžičky"], [1, "káv. lžička"], [0, "káv. lžiček"]], "decimal": "káv. lžičky", "convert": null}, "tabulka": {"label": "tabulka", "whole": [[5, "tabulek"], [2, "tabulky"], [1, "tabulka"], [0, "tabulek"]], "decimal": "tabulky", "convert": null}, "zebirko": {"label": "žebírko", "whole": [[5, "žebírek"], [2, "žebírka"], [1, "žebírko"], [0, "žebírek"]], "decimal": "žebírka", "convert": null}}}</script>
   <script>
 "use strict";
 
@@ -621,8 +1693,10 @@ const screens = {
 };
 const recipeList = document.querySelector(".recipe-list");
 const recipeButtons = Array.from(recipeList.querySelectorAll("[data-target]"));
-const recipeSeparator = recipeList.querySelector(".recipe-separator");
-const reviewBoundary = recipeButtons.indexOf(recipeSeparator?.nextElementSibling);
+const recipeGroups = Array.from(recipeList.querySelectorAll(".recipe-group"), (group) => ({
+  group,
+  buttons: group.querySelectorAll("[data-target]"),
+}));
 const planner = document.querySelector("#planner");
 const plannerRows = Array.from(planner.querySelectorAll(".planner-row"));
 const results = document.querySelector("#shopping-results");
@@ -642,11 +1716,14 @@ function showScreen(screen) {
 }
 
 function showRecipe(key) {
-  showMode(document.getElementById("recipe-" + key), recipeMode);
+  const recipe = document.getElementById("recipe-" + key);
+  showMode(recipe, recipeMode);
   for (const id of Object.keys(recipes)) document.getElementById("recipe-" + id).hidden = id !== key;
   recipeButtons.forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.target === key));
   });
+  const { top, bottom } = recipe.querySelector(".recipe-heading").getBoundingClientRect();
+  if (top < 0 || bottom > window.innerHeight) recipe.scrollIntoView({ block: "start" });
 }
 
 function storedRecipeMode() {
@@ -899,21 +1976,38 @@ document.querySelector(".wordmark").addEventListener("click", (event) => {
   event.preventDefault();
   showScreen("recipes");
 });
-for (const button of recipeButtons) {
-  button.addEventListener("click", () => showRecipe(button.dataset.target));
-}
 const recipeSearch = document.querySelector("#recipe-search");
+const noRecipeMatch = document.querySelector("#no-recipe-match");
+let groupsOpenBeforeSearch = null;
+for (const button of recipeButtons) {
+  button.addEventListener("click", () => {
+    groupsOpenBeforeSearch?.add(button.closest(".recipe-group"));
+    showRecipe(button.dataset.target);
+  });
+}
 function searchKey(value) {
   return value.toLocaleLowerCase("cs").normalize("NFD").replace(/\p{M}/gu, "");
 }
 recipeSearch.addEventListener("input", () => {
   const query = searchKey(recipeSearch.value.trim());
-  for (const button of recipeButtons) button.hidden = !searchKey(button.textContent).includes(query);
-  document.querySelector("#no-recipe-match").hidden = recipeButtons.some((button) => !button.hidden);
-  if (recipeSeparator) {
-    recipeSeparator.hidden = !recipeButtons.slice(0, reviewBoundary).some((button) => !button.hidden)
-      || !recipeButtons.slice(reviewBoundary).some((button) => !button.hidden);
+  if (query && groupsOpenBeforeSearch === null) {
+    groupsOpenBeforeSearch = new Set(recipeGroups.map(({ group }) => group).filter((group) => group.open));
   }
+  let hasResults = false;
+  for (const { group, buttons } of recipeGroups) {
+    let hasMatches = false;
+    for (const button of buttons) {
+      button.hidden = !searchKey(button.textContent).includes(query);
+      hasMatches ||= !button.hidden;
+    }
+    group.hidden = !hasMatches;
+    if (groupsOpenBeforeSearch) {
+      group.open = query ? hasMatches : groupsOpenBeforeSearch.has(group);
+    }
+    hasResults ||= hasMatches;
+  }
+  if (!query) groupsOpenBeforeSearch = null;
+  noRecipeMatch.hidden = hasResults;
 });
 for (const recipe of document.querySelectorAll(".recipe-sheet")) {
   if (!recipe.hidden) showMode(recipe, recipeMode);
@@ -931,6 +2025,7 @@ for (const recipe of document.querySelectorAll(".recipe-sheet")) {
   recipe.querySelector(".add-recipe").addEventListener("click", () => {
     const row = plannerRows.find((candidate) => "recipe-" + candidate.dataset.recipe === recipe.id);
     row.querySelector(".include").checked = true;
+    row.closest(".recipe-group").open = true;
     updateShopping();
     announce("Přidáno do nákupního seznamu");
   });

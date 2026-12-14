@@ -177,7 +177,10 @@ def recipe_article(recipe, index, units):
         f'\n        <p class="recipe-yield"><strong>Výtěžnost na dávku</strong> {h(yield_text)}</p>'
         if yield_text else ""
     )
-    notes_block = f'<section class="recipe-notes"><h2>Poznámky k předloze</h2><ul>{notes}</ul></section>' if notes else ""
+    notes_block = (
+        f'\n        <section class="recipe-notes"><h2>Poznámky k předloze</h2><ul>{notes}</ul></section>'
+        if notes else ""
+    )
     visibility = " hidden" if index else ""
     return f'''
       <article class="recipe-sheet" id="recipe-{h(recipe["id"])}"{visibility}>
@@ -194,8 +197,7 @@ def recipe_article(recipe, index, units):
           <button type="button" data-mode="trn" aria-pressed="false">Tabular Recipe Notation</button>
         </div>
         <div class="recipe-view classic-view">{classic}</div>
-        <div class="recipe-view trn-view" hidden>{tables}</div>
-        {notes_block}
+        <div class="recipe-view trn-view" hidden>{tables}</div>{notes_block}
         <details class="transcript">
           <summary>Přepis původního zápisu</summary>
           <pre>{h(recipe["transcript"].rstrip())}</pre>
@@ -223,34 +225,60 @@ def planner_row(recipe):
 '''
 
 
+def recipe_group(title, contents, open_by_default):
+    expanded = " open" if open_by_default else ""
+    return (
+        f'<details class="recipe-group"{expanded}>\n'
+        f'  <summary>{h(title)}</summary>\n'
+        f'  <div class="recipe-group-items">\n{contents}\n  </div>\n'
+        '</details>'
+    )
+
+
 def main():
     definitions = yaml.safe_load((ROOT / "definitions.yaml").read_text(encoding="utf-8"))
     units, unit_ids = load_units(definitions["units"])
     recipes = [yaml.safe_load(path.read_text(encoding="utf-8")) for path in sorted((ROOT / "recipes").glob("*.yaml"))]
     if not recipes or len({recipe["id"] for recipe in recipes}) != len(recipes):
         raise ValueError("Receptář potřebuje recepty s jedinečnými ID")
-    recipes.sort(key=lambda recipe: recipe.get("needs_review") is True)
-    reviewed_count = sum(recipe.get("needs_review") is not True for recipe in recipes)
-    separator = '<hr class="recipe-separator" role="separator" aria-label="Nezkontrolované recepty">'
-    picker = []
-    planner = []
-    for index, recipe in enumerate(recipes):
+    sections = definitions["recipe_sections"]
+    grouped_recipes = {section["id"]: [] for section in sections}
+    if not sections or len(grouped_recipes) != len(sections):
+        raise ValueError("Receptář potřebuje sekce s jedinečnými ID")
+    for recipe in recipes:
+        default_section = "ceka-na-overeni" if recipe.get("needs_review") is True else "overeno"
+        section_id = recipe.get("section", default_section)
+        if not isinstance(section_id, str) or section_id not in grouped_recipes:
+            raise ValueError(f"{recipe['id']}: neznámá sekce receptu {section_id!r}")
+        grouped_recipes[section_id].append(recipe)
         recipe["ingredients"] = {
             key: resolve_ingredient(entry, definitions["ingredients"], unit_ids, f"{recipe['id']}/{key}")
             for key, entry in recipe["ingredients"].items()
         }
-        if index == reviewed_count and index > 0:
-            picker.append(separator)
-            planner.append(separator)
-        picker.append(
-            f'<button type="button" data-target="{h(recipe["id"])}" aria-pressed="{str(index == 0).lower()}">{h(recipe["title"])}</button>'
-        )
-        planner.append(planner_row(recipe))
+
+    picker = []
+    planner = []
+    recipes = []
+    for section in sections:
+        group = grouped_recipes[section["id"]]
+        if not group:
+            continue
+        first_group = not recipes
+        buttons = []
+        for index, recipe in enumerate(group):
+            selected = str(first_group and index == 0).lower()
+            buttons.append(
+                f'<button type="button" data-target="{h(recipe["id"])}" aria-pressed="{selected}">{h(recipe["title"])}</button>'
+            )
+        picker.append(recipe_group(section["title"], "\n".join(buttons), first_group))
+        planner.append(recipe_group(section["title"], "".join(planner_row(recipe) for recipe in group).strip("\n"), first_group))
+        recipes.extend(group)
+
     shopping_data = {recipe["id"]: recipe["ingredients"] for recipe in recipes}
     substitutions = {
         "PICKER": "\n          ".join(picker),
         "RECIPES": "".join(recipe_article(recipe, index, units) for index, recipe in enumerate(recipes)),
-        "PLANNER": "".join(planner),
+        "PLANNER": "\n            ".join(planner),
         "DATA": json.dumps({"recipes": shopping_data, "units": units}, ensure_ascii=False).replace("<", "\\u003c"),
         "STYLE": (ROOT / "web_src" / "recepty.css").read_text(encoding="utf-8"),
         "SCRIPT": (ROOT / "web_src" / "recepty.js").read_text(encoding="utf-8"),

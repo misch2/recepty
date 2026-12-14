@@ -1,6 +1,6 @@
 id: placicky-z-bilku
-title: "Placičky z bílků 🚧"
-needs_review: true
+title: "Placičky z bílků"
+section: ceka-na-overeni
 source: src/PXL_20261206_133526302.MP.jpg
 ingredients:
   bilek: {"ingredient":"bilek","amount":5,"unit":"ks"}

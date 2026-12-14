@@ -1,6 +1,6 @@
 id: vosi-hnizda-kokosova
-title: "Vosí hnízda kokosová 🚧"
-needs_review: true
+title: "Vosí hnízda kokosová"
+section: ceka-na-overeni
 source: src/PXL_20261206_133534222.MP.jpg
 ingredients:
   cukr: {"ingredient":"cukr","amount":0.5,"unit":"kg"}

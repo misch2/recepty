@@ -1,6 +1,6 @@
 id: pernicky-s-praskem
-title: "Perníčky s práškem do perníku 🚧"
-needs_review: true
+title: "Perníčky s práškem do perníku"
+section: ceka-na-overeni
 source: src/PXL_20261206_133521265.MP.jpg
 ingredients:
   hladka: {"ingredient":"hladka_mouka","amount":560,"unit":"g"}

@@ -1,6 +1,6 @@
 id: parizske-bomby
-title: "Pařížské bomby 🚧"
-needs_review: true
+title: "Pařížské bomby"
+section: ceka-na-overeni
 source: src/PXL_20261206_133548391.MP.jpg
 ingredients:
   tuk: {"ingredient":"iva","amount":250,"unit":"g"}

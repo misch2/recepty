@@ -1,6 +1,6 @@
 id: kornoutky
-title: "Kornoutky 🚧"
-needs_review: true
+title: "Kornoutky"
+section: ceka-na-overeni
 source: src/PXL_20261206_133531088.MP.jpg
 ingredients:
   vejce: {"ingredient":"vejce","amount":2,"unit":"ks"}

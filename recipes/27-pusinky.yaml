@@ -1,5 +1,6 @@
 id: pusinky
 title: "Sněhové pusinky"
+section: overeno
 source: src/PXL_20261206_133544841.MP.jpg
 ingredients:
   bilek: {"ingredient":"bilek","amount":1,"unit":"ks"}

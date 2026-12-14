@@ -1,6 +1,6 @@
 id: orechove-satecky
-title: "Ořechové šátečky 🚧"
-needs_review: true
+title: "Ořechové šátečky"
+section: ceka-na-overeni
 source: src/PXL_20261206_133559612.MP.jpg
 ingredients:
   orechy: {"ingredient":"orechy","amount":100,"unit":"g"}

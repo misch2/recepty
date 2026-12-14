@@ -1,6 +1,6 @@
 id: zloutkovy-krem
-title: "Žloutkový krém 🚧"
-needs_review: true
+title: "Žloutkový krém"
+section: ceka-na-overeni
 source: src/PXL_20261206_133544841.MP.jpg
 ingredients:
   mleko: {"ingredient":"mleko","amount":0.25,"unit":"l"}

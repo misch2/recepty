@@ -1,5 +1,6 @@
 id: pernicky
 title: Perníčky s polevou
+section: overeno
 source: src/PXL_20261206_133503601.MP.jpg
 ingredients:
   maslo: {ingredient: maslo, amount: 150, unit: g}

@@ -1,6 +1,6 @@
 id: kakaove-koule
-title: "Kakaové koule 🚧"
-needs_review: true
+title: "Kakaové koule"
+section: ceka-na-overeni
 source: src/PXL_20261206_133559612.MP.jpg
 ingredients:
   orechy: {"ingredient":"orechy","amount":300,"unit":"g"}
