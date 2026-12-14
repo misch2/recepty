@@ -4,8 +4,8 @@ needs_review: true
 source: src/PXL_20261206_133559612.MP.jpg
 ingredients:
   cukr: {"ingredient":"cukr","amount":0.25,"unit":"kg"}
-  maslo: {"ingredient":"maslo","amount":12,"unit":"dkg"}
-  kokos: {"ingredient":"kokos","amount":12,"unit":"dkg"}
+  maslo: {"ingredient":"maslo","amount":120,"unit":"g"}
+  kokos: {"ingredient":"kokos","amount":120,"unit":"g"}
   kakao: {"ingredient":"kakao","amount":2,"unit":"lzice"}
   kokos2: {"ingredient":"kokos","measure":"na obalení"}
 sections:

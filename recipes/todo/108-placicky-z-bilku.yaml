@@ -4,10 +4,10 @@ needs_review: true
 source: src/PXL_20261206_133526302.MP.jpg
 ingredients:
   bilek: {"ingredient":"bilek","amount":5,"unit":"ks"}
-  cukr: {"ingredient":"cukr","amount":17,"unit":"dkg"}
-  hruba: {"ingredient":"hruba_mouka","amount":5,"unit":"dkg"}
-  maslo: {"ingredient":"maslo","amount":3.5,"unit":"dkg"}
-  orechy: {"ingredient":"orechy","amount":10,"unit":"dkg"}
+  cukr: {"ingredient":"cukr","amount":170,"unit":"g"}
+  hruba: {"ingredient":"hruba_mouka","amount":50,"unit":"g"}
+  maslo: {"ingredient":"maslo","amount":35,"unit":"g"}
+  orechy: {"ingredient":"orechy","amount":100,"unit":"g"}
   napln: {"name":"nádivka","measure":"druh a množství neuvedeny"}
 sections:
   - title: "Placičky"

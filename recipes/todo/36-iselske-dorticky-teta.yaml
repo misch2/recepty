@@ -3,21 +3,21 @@ title: "Išelské dortíčky · nádivka dle tety 🚧"
 needs_review: true
 source: src/PXL_20261206_133556748.MP.jpg
 ingredients:
-  hladka: {"ingredient":"hladka_mouka","amount":21,"unit":"dkg"}
-  kakao: {"ingredient":"kakao","amount":2,"unit":"dkg"}
-  cukr: {"ingredient":"cukr","amount":7,"unit":"dkg"}
+  hladka: {"ingredient":"hladka_mouka","amount":210,"unit":"g"}
+  kakao: {"ingredient":"kakao","amount":20,"unit":"g"}
+  cukr: {"ingredient":"cukr","amount":70,"unit":"g"}
   vanilka: {"ingredient":"vanilka","measure":"množství neuvedeno"}
   kura: {"ingredient":"citronova_kura","measure":"množství neuvedeno"}
-  orechy: {"ingredient":"orechy","amount":4,"unit":"dkg"}
+  orechy: {"ingredient":"orechy","amount":40,"unit":"g"}
   skorice: {"ingredient":"skorice","measure":"množství neuvedeno"}
-  maslo: {"ingredient":"maslo","amount":14,"unit":"dkg"}
+  maslo: {"ingredient":"maslo","amount":140,"unit":"g"}
   vejce: {"ingredient":"vejce","amount":1,"unit":"ks"}
-  cukr2: {"ingredient":"cukr","amount":10,"unit":"dkg"}
+  cukr2: {"ingredient":"cukr","amount":100,"unit":"g"}
   zloutek: {"ingredient":"zloutek","amount":3,"unit":"ks"}
   vanilka2: {"ingredient":"vanilka","measure":"množství neuvedeno"}
   rum: {"ingredient":"rum","amount":1,"unit":"lzice"}
-  rybiz: {"ingredient":"rybizova_marmelada","amount":2,"unit":"dkg"}
-  orechy2: {"ingredient":"orechy","amount":10,"unit":"dkg"}
+  rybiz: {"ingredient":"rybizova_marmelada","amount":20,"unit":"g"}
+  orechy2: {"ingredient":"orechy","amount":100,"unit":"g"}
   poleva_coko: {"ingredient":"cokoladova_poleva","measure":"množství neuvedeno"}
   orechy3: {"ingredient":"orechy","measure":"na ozdobu"}
 sections:
@@ -54,7 +54,7 @@ sections:
         short: "Kolečka slepit náplní, polít čokoládovou polevou a ozdobit ořechem."
         result: "Išelské dortíčky"
 notes:
-  - "Ručně dopsaná nádivka dle babičky je vedená v druhé kartě. U těsta je „cukru“ u 14 dkg přeškrtnuto a opraveno na „másla“."
+  - "Ručně dopsaná nádivka dle babičky je vedená v druhé kartě. U těsta je „cukru“ u množství odpovídajícího 140 g přeškrtnuto a opraveno na „másla“."
 transcript: |
   Išelské dortíčky · nádivka dle tety
 

@@ -8,25 +8,25 @@ ingredients:
         [
           {
             "ingredient": "orechy",
-            "amount": 20,
-            "unit": "dkg",
-            "label": "20 dkg mletých ořechů",
+            "amount": 200,
+            "unit": "g",
+            "label": "200 g mletých ořechů",
           },
           {
             "ingredient": "mandle",
-            "amount": 20,
-            "unit": "dkg",
-            "label": "20 dkg mletých mandlí",
+            "amount": 200,
+            "unit": "g",
+            "label": "200 g mletých mandlí",
           },
         ],
     }
-  cukr: { "ingredient": "cukr_krupice", "amount": 20, "unit": "dkg" }
+  cukr: { "ingredient": "cukr_krupice", "amount": 200, "unit": "g" }
   zloutek: { "ingredient": "zloutek", "amount": 2, "unit": "ks" }
-  hladka: { "ingredient": "hladka_mouka", "amount": 10, "unit": "dkg" }
-  maslo: { "ingredient": "maslo", "amount": 10, "unit": "dkg" }
+  hladka: { "ingredient": "hladka_mouka", "amount": 100, "unit": "g" }
+  maslo: { "ingredient": "maslo", "amount": 100, "unit": "g" }
   voda: { "name": "voda", "amount": 2, "unit": "lzicka" }
   bilek: { "ingredient": "bilek", "amount": 2, "unit": "ks" }
-  cukr2: { "ingredient": "cukr_moucka", "amount": 15, "unit": "dkg" }
+  cukr2: { "ingredient": "cukr_moucka", "amount": 150, "unit": "g" }
   citron: { "ingredient": "citronova_stava", "measure": "množství neuvedeno" }
 sections:
   - title: "Těsto"
@@ -71,7 +71,7 @@ sections:
         short: "Polevou potřít až po upečení."
         result: "Pařížské tyčinky"
 notes:
-  - "U 10 hladké mouky a 10 másla je jednotka vyložená jako dkg podle okolních zápisů. U polevy je „15 dkg (i více)“. Pravý okraj poznámky je částečně mimo záběr."
+  - "Množství hladké mouky a másla vychází po přepočtu na 100 g u každé suroviny. Jednotka je odvozená z okolních zápisů. U polevy vychází po přepočtu 150 g cukru, případně i více. Pravý okraj poznámky je částečně mimo záběr."
 transcript: |
   Pařížské tyčinky ořechové
 

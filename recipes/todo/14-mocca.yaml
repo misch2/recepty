@@ -3,9 +3,9 @@ title: "Mocca 🚧"
 needs_review: true
 source: src/PXL_20261206_133531088.MP.jpg
 ingredients:
-  hladka: {"ingredient":"hladka_mouka","amount":30,"unit":"dkg"}
-  cukr: {"ingredient":"cukr","amount":10,"unit":"dkg"}
-  tuk_neurceny: {"ingredient":"tuk","amount":20,"unit":"dkg"}
+  hladka: {"ingredient":"hladka_mouka","amount":300,"unit":"g"}
+  cukr: {"ingredient":"cukr","amount":100,"unit":"g"}
+  tuk_neurceny: {"ingredient":"tuk","amount":200,"unit":"g"}
   zloutek: {"ingredient":"zloutek","amount":2,"unit":"ks"}
   zrnka: {"name":"zrnková káva","measure":"trocha"}
 sections:

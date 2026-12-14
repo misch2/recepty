@@ -1,6 +1,5 @@
 units:
   g: {}
-  dkg: {convert: [g, 10]}
   kg: {convert: [g, 1000]}
   ml: {}
   l: {convert: [ml, 1000]}

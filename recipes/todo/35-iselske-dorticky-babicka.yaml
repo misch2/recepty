@@ -3,18 +3,18 @@ title: "Išelské dortíčky · nádivka dle babičky 🚧"
 needs_review: true
 source: src/PXL_20261206_133556748.MP.jpg
 ingredients:
-  hladka: {"ingredient":"hladka_mouka","amount":21,"unit":"dkg"}
-  kakao: {"ingredient":"kakao","amount":2,"unit":"dkg"}
-  cukr: {"ingredient":"cukr","amount":7,"unit":"dkg"}
+  hladka: {"ingredient":"hladka_mouka","amount":210,"unit":"g"}
+  kakao: {"ingredient":"kakao","amount":20,"unit":"g"}
+  cukr: {"ingredient":"cukr","amount":70,"unit":"g"}
   vanilka: {"ingredient":"vanilka","measure":"množství neuvedeno"}
   kura: {"ingredient":"citronova_kura","measure":"množství neuvedeno"}
-  orechy: {"ingredient":"orechy","amount":4,"unit":"dkg"}
+  orechy: {"ingredient":"orechy","amount":40,"unit":"g"}
   skorice: {"ingredient":"skorice","measure":"množství neuvedeno"}
-  maslo: {"ingredient":"maslo","amount":14,"unit":"dkg"}
+  maslo: {"ingredient":"maslo","amount":140,"unit":"g"}
   vejce: {"ingredient":"vejce","amount":1,"unit":"ks"}
   mleko: {"ingredient":"mleko","amount":0.0625,"unit":"l"}
-  cukr2: {"ingredient":"cukr","amount":10,"unit":"dkg"}
-  maslo2: {"ingredient":"maslo","amount":20,"unit":"dkg"}
+  cukr2: {"ingredient":"cukr","amount":100,"unit":"g"}
+  maslo2: {"ingredient":"maslo","amount":200,"unit":"g"}
   kakao2: {"ingredient":"kakao","measure":"množství neuvedeno"}
   rum: {"ingredient":"rum","measure":"množství neuvedeno"}
   poleva_coko: {"ingredient":"cokoladova_poleva","measure":"množství neuvedeno"}
@@ -53,7 +53,7 @@ sections:
         short: "Kolečka slepit náplní, polít čokoládovou polevou a ozdobit ořechem."
         result: "Išelské dortíčky"
 notes:
-  - "Tato nádivka je ručně dopsaná se šipkou „lepší“. Mléko jsem přepsal jako 1/16 litru. V zápisu u těsta je „cukru“ u 14 dkg přeškrtnuto a opraveno na „másla“."
+  - "Tato nádivka je ručně dopsaná se šipkou „lepší“. Mléko jsem přepsal jako 1/16 litru. V zápisu u těsta je „cukru“ u množství odpovídajícího 140 g přeškrtnuto a opraveno na „másla“."
 transcript: |
   Išelské dortíčky · nádivka dle babičky
 

@@ -3,10 +3,10 @@ title: "Vanilkové rohlíčky"
 source: src/PXL_20261206_133515172.MP.jpg
 yield: "4 plechy"
 ingredients:
-  hladka: { "ingredient": "hladka_mouka", "amount": 21, "unit": "dkg" }
-  maslo: { "ingredient": "maslo", "amount": 20, "unit": "dkg" }
-  orechy: { "ingredient": "orechy_vlasske", "amount": 10, "unit": "dkg" }
-  cukr: { "ingredient": "cukr_moucka", "amount": 7, "unit": "dkg" }
+  hladka: { "ingredient": "hladka_mouka", "amount": 210, "unit": "g" }
+  maslo: { "ingredient": "maslo", "amount": 200, "unit": "g" }
+  orechy: { "ingredient": "orechy_vlasske", "amount": 100, "unit": "g" }
+  cukr: { "ingredient": "cukr_moucka", "amount": 70, "unit": "g" }
   zloutek: { "ingredient": "zloutek", "amount": 1, "unit": "ks" }
   van_cukr: { "ingredient": "van_cukr", "amount": 1, "unit": "sacek" }
   ovan: { "ingredient": "van_cukr", "amount": 1, "unit": "sacek", description: "na obalení" }

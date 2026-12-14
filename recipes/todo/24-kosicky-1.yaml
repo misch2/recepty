@@ -3,9 +3,9 @@ title: "Košíčky 1 🚧"
 needs_review: true
 source: src/PXL_20261206_133544841.MP.jpg
 ingredients:
-  hladka: {"ingredient":"hladka_mouka","amount":42,"unit":"dkg"}
-  maslo: {"ingredient":"maslo","amount":25,"unit":"dkg"}
-  cukr: {"ingredient":"cukr","amount":14,"unit":"dkg"}
+  hladka: {"ingredient":"hladka_mouka","amount":420,"unit":"g"}
+  maslo: {"ingredient":"maslo","amount":250,"unit":"g"}
+  cukr: {"ingredient":"cukr","amount":140,"unit":"g"}
   zloutek: {"ingredient":"zloutek","amount":2,"unit":"ks"}
   kura: {"ingredient":"citronova_kura","measure":"množství neuvedeno"}
   citron: {"ingredient":"citronova_stava","measure":"množství neuvedeno"}

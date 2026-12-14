@@ -4,10 +4,10 @@ needs_review: true
 source: src/PXL_20261206_133544841.MP.jpg
 ingredients:
   mleko: {"ingredient":"mleko","amount":0.25,"unit":"l"}
-  hruba: {"ingredient":"hruba_mouka","amount":4,"unit":"dkg"}
-  maslo: {"ingredient":"maslo","amount":15,"unit":"dkg"}
+  hruba: {"ingredient":"hruba_mouka","amount":40,"unit":"g"}
+  maslo: {"ingredient":"maslo","amount":150,"unit":"g"}
   zloutek: {"ingredient":"zloutek","amount":1,"unit":"ks"}
-  cukr: {"ingredient":"cukr","amount":10,"unit":"dkg"}
+  cukr: {"ingredient":"cukr","amount":100,"unit":"g"}
   rum: {"ingredient":"rum","measure":"množství neuvedeno"}
 sections:
   - title: "Vařený základ"

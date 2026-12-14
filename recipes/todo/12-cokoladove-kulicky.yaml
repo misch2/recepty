@@ -4,8 +4,8 @@ needs_review: true
 source: src/PXL_20261206_133531088.MP.jpg
 ingredients:
   tuk: {"ingredient":"iva","amount":0.5,"unit":"kg"}
-  cukr: {"ingredient":"cukr","amount":30,"unit":"dkg"}
-  cokolada_nebo_kakao: {"options":[{"ingredient":"cokolada","amount":16,"unit":"dkg","label":"16 dkg strouhané čokolády"},{"ingredient":"kakao","amount":16,"unit":"dkg","label":"16 dkg kakaa"}]}
+  cukr: {"ingredient":"cukr","amount":300,"unit":"g"}
+  cokolada_nebo_kakao: {"options":[{"ingredient":"cokolada","amount":160,"unit":"g","label":"160 g strouhané čokolády"},{"ingredient":"kakao","amount":160,"unit":"g","label":"160 g kakaa"}]}
   skrob: {"ingredient":"skrob","amount":2,"unit":"lzice"}
   vejce: {"ingredient":"vejce","amount":6,"unit":"ks"}
   kokos: {"ingredient":"kokos","measure":"trochu"}
@@ -40,7 +40,7 @@ sections:
         short: "Obalit v kokosu nebo kakau."
         result: "Čokoládové kuličky"
 notes:
-  - "U čokolády nebo kakaa je v předloze společný údaj 16 dkg."
+  - "Společný údaj pro čokoládu nebo kakao odpovídá po přepočtu 160 g."
 transcript: |
   Čokoládové kuličky
 

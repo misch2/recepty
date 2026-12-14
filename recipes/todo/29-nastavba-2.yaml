@@ -3,8 +3,8 @@ title: "Nástavba do nádivek 2 🚧"
 needs_review: true
 source: src/PXL_20261206_133548391.MP.jpg
 ingredients:
-  maslo: {"ingredient":"maslo","amount":3,"unit":"dkg"}
-  hladka: {"ingredient":"hladka_mouka","amount":5,"unit":"dkg"}
+  maslo: {"ingredient":"maslo","amount":30,"unit":"g"}
+  hladka: {"ingredient":"hladka_mouka","amount":50,"unit":"g"}
   mleko: {"ingredient":"mleko","amount":200,"unit":"ml"}
 sections:
   - title: "Vařený základ"

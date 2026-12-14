@@ -4,14 +4,14 @@ needs_review: true
 source: src/PXL_20261206_133515172.MP.jpg
 ingredients:
   vejce: {"ingredient":"vejce","amount":5,"unit":"ks"}
-  cukr1: {"name":"pískový cukr","amount":15,"unit":"dkg"}
-  polohruba: {"ingredient":"polohruba_mouka","amount":15,"unit":"dkg"}
+  cukr1: {"name":"pískový cukr","amount":150,"unit":"g"}
+  polohruba: {"ingredient":"polohruba_mouka","amount":150,"unit":"g"}
   vymazani: {"ingredient":"tuk_na_vymazani","measure":"množství neuvedeno"}
   vysypani: {"ingredient":"vysypani_plechu","measure":"druh a množství neuvedeny"}
   mleko: {"ingredient":"mleko","amount":0.5,"unit":"l"}
-  maslo: {"ingredient":"maslo","amount":12,"unit":"dkg"}
-  tuk: {"ingredient":"iva","amount":25,"unit":"dkg"}
-  cukr: {"ingredient":"cukr","amount":5,"unit":"dkg"}
+  maslo: {"ingredient":"maslo","amount":120,"unit":"g"}
+  tuk: {"ingredient":"iva","amount":250,"unit":"g"}
+  cukr: {"ingredient":"cukr","amount":50,"unit":"g"}
   van_cukr: {"ingredient":"van_cukr","amount":1,"unit":"sacek"}
   zloutek: {"ingredient":"zloutek","amount":1,"unit":"ks"}
   rum: {"ingredient":"rum","measure":"na pokapání","optional":true}

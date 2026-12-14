@@ -3,13 +3,13 @@ title: "Čokoládové měsíčky"
 source: src/PXL_20261206_133521265.MP.jpg
 yield: "1 plech"
 ingredients:
-  maslo: { "ingredient": "maslo", "amount": 14, "unit": "dkg" }
-  cukr: { "ingredient": "cukr_moucka", "amount": 14, "unit": "dkg" }
-  cokolada: { "ingredient": "cokolada_na_vareni", "amount": 14, "unit": "dkg" }
+  maslo: { "ingredient": "maslo", "amount": 140, "unit": "g" }
+  cukr: { "ingredient": "cukr_moucka", "amount": 140, "unit": "g" }
+  cokolada: { "ingredient": "cokolada_na_vareni", "amount": 140, "unit": "g" }
   zloutek: { "ingredient": "zloutek", "amount": 4, "unit": "ks" }
-  hladka: { "ingredient": "hladka_mouka", "amount": 14, "unit": "dkg" }
+  hladka: { "ingredient": "hladka_mouka", "amount": 140, "unit": "g" }
   bilek: { "ingredient": "bilek", "amount": 1, "unit": "ks" }
-  cukr2: { "ingredient": "cukr_moucka", "amount": 14, "unit": "dkg" }
+  cukr2: { "ingredient": "cukr_moucka", "amount": 140, "unit": "g" }
   citron: { "ingredient": "citronova_stava", "amount": 1, "unit": "lzice" }
   marmelada: { "ingredient": "marmelada", "measure": "na potření" }
 sections:

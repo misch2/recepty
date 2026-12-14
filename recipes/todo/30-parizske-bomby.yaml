@@ -3,8 +3,8 @@ title: "Pařížské bomby 🚧"
 needs_review: true
 source: src/PXL_20261206_133548391.MP.jpg
 ingredients:
-  tuk: {"ingredient":"iva","amount":25,"unit":"dkg"}
-  cukr: {"ingredient":"cukr","amount":10,"unit":"dkg"}
+  tuk: {"ingredient":"iva","amount":250,"unit":"g"}
+  cukr: {"ingredient":"cukr","amount":100,"unit":"g"}
   vejce: {"name":"vejce (menší)","amount":3,"unit":"ks"}
   cokolada: {"ingredient":"cokolada","amount":3.5,"unit":"zebirko"}
   rum: {"ingredient":"rum","measure":"trocha"}

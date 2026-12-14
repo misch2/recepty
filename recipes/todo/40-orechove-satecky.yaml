@@ -3,8 +3,8 @@ title: "Ořechové šátečky 🚧"
 needs_review: true
 source: src/PXL_20261206_133559612.MP.jpg
 ingredients:
-  orechy: {"ingredient":"orechy","amount":10,"unit":"dkg"}
-  cukr: {"ingredient":"cukr","amount":10,"unit":"dkg"}
+  orechy: {"ingredient":"orechy","amount":100,"unit":"g"}
+  cukr: {"ingredient":"cukr","amount":100,"unit":"g"}
   van_cukr: {"ingredient":"van_cukr","amount":0.5,"unit":"sacek"}
   vejce: {"ingredient":"vejce","amount":1,"unit":"ks"}
   zloutek: {"ingredient":"zloutek","amount":1,"unit":"ks"}

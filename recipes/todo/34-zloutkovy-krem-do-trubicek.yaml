@@ -3,7 +3,7 @@ title: "Žloutkový krém do černých trubiček 🚧"
 needs_review: true
 source: src/PXL_20261206_133556748.MP.jpg
 ingredients:
-  cukr: {"ingredient":"cukr","amount":20,"unit":"dkg"}
+  cukr: {"ingredient":"cukr","amount":200,"unit":"g"}
   vejce: {"ingredient":"vejce","amount":3,"unit":"ks"}
   maslo: {"ingredient":"maslo","amount":0.25,"unit":"kg"}
   van_cukr: {"ingredient":"van_cukr","measure":"množství neuvedeno"}

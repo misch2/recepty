@@ -4,11 +4,11 @@ needs_review: true
 source: src/PXL_20261206_133534222.MP.jpg
 ingredients:
   cukr: {"ingredient":"cukr","amount":0.5,"unit":"kg"}
-  kokos: {"ingredient":"kokos","amount":15,"unit":"dkg"}
+  kokos: {"ingredient":"kokos","amount":150,"unit":"g"}
   bilek: {"ingredient":"bilek","amount":1,"unit":"ks"}
   rum: {"ingredient":"rum","amount":3,"unit":"lzice"}
   van_cukr: {"ingredient":"van_cukr","measure":"množství neuvedeno"}
-  maslo: {"ingredient":"maslo","amount":7,"unit":"dkg"}
+  maslo: {"ingredient":"maslo","amount":70,"unit":"g"}
   susene: {"name":"sušené mléko","measure":"množství neuvedeno"}
 sections:
   - title: "Těsto"

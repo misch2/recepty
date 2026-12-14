@@ -3,13 +3,13 @@ title: "Kokosová roláda"
 source: src/PXL_20261206_133526302.MP.jpg
 ingredients:
   piskoty: {"ingredient":"piskoty","amount":0.5,"unit":"kg"}
-  cukr: {"ingredient":"cukr_moucka","amount":20,"unit":"dkg"}
+  cukr: {"ingredient":"cukr_moucka","amount":200,"unit":"g"}
   kakao: {"ingredient":"kakao","amount":2,"unit":"lzice"}
   rum: {"ingredient":"rum","measure":"množství neuvedeno"}
   mleko: {"ingredient":"mleko","measure":"asi do ¼ l"}
-  maslo: {"ingredient":"maslo","amount":20,"unit":"dkg"}
-  cukr2: {"ingredient":"cukr_moucka","amount":20,"unit":"dkg"}
-  kokos: {"ingredient":"kokos","amount":15,"unit":"dkg"}
+  maslo: {"ingredient":"maslo","amount":200,"unit":"g"}
+  cukr2: {"ingredient":"cukr_moucka","amount":200,"unit":"g"}
+  kokos: {"ingredient":"kokos","amount":150,"unit":"g"}
 sections:
   - title: "Těsto"
     ingredients: ["piskoty","cukr","kakao","rum","mleko"]

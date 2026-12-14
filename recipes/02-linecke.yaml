@@ -2,9 +2,9 @@ id: linecke
 title: Linecké
 source: src/PXL_20261206_133515172.MP.jpg
 ingredients:
-  hladka: { ingredient: hladka_mouka, amount: 30, unit: dkg }
-  maslo: { ingredient: maslo, amount: 20, unit: dkg }
-  cukr: { ingredient: cukr_krupice, amount: 10, unit: dkg }
+  hladka: { ingredient: hladka_mouka, amount: 300, unit: g }
+  maslo: { ingredient: maslo, amount: 200, unit: g }
+  cukr: { ingredient: cukr_krupice, amount: 100, unit: g }
   vanilka: { ingredient: van_cukr, amount: 1, unit: sacek }
   vejce:
     options:

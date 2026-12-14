@@ -3,8 +3,8 @@ title: "Poleva dle babičky 🚧"
 needs_review: true
 source: src/PXL_20261206_133548391.MP.jpg
 ingredients:
-  tuk_neurceny: {"ingredient":"tuk","amount":5,"unit":"dkg"}
-  cukr: {"ingredient":"cukr","amount":5,"unit":"dkg"}
+  tuk_neurceny: {"ingredient":"tuk","amount":50,"unit":"g"}
+  cukr: {"ingredient":"cukr","amount":50,"unit":"g"}
   kakao: {"ingredient":"kakao","amount":1,"unit":"lzice"}
   mleko: {"ingredient":"mleko","amount":1,"unit":"lzice"}
   skrob: {"ingredient":"skrob","amount":1,"unit":"lzice"}

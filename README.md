@@ -23,7 +23,7 @@ V [`definitions.yaml`](definitions.yaml) jsou názvy surovin v části `ingredie
 
 ```yaml
 ingredients:
-  orechy: {ingredient: orechy_vlasske, amount: 10, unit: dkg}
+  orechy: {ingredient: orechy_vlasske, amount: 100, unit: g}
   van_cukr: {ingredient: van_cukr, amount: 2, unit: sacek}
   obal: {ingredient: van_cukr, measure: na obalení}
 ```
@@ -36,4 +36,4 @@ units:
     forms: {0: sáčků, 1: sáček, 2: sáčky, 5: sáčků, decimal: sáčku}
 ```
 
-V `unit` funguje klíč jednotky i kterýkoli z jejích tvarů. Další zápisy lze přidat do seznamu `aliases`. U neměnných jednotek stačí klíč nebo volitelné `label` pro zobrazený text. `convert: [g, 10]` přepočítá množství na uvedenou jednotku při sestavování nákupu. Jednotky bez definice se zobrazí tak, jak jsou zapsané v receptu.
+V `unit` funguje klíč jednotky i kterýkoli z jejích tvarů. Další zápisy lze přidat do seznamu `aliases`. U neměnných jednotek stačí klíč nebo volitelné `label` pro zobrazený text. `convert: [g, 1000]` přepočítá kilogramy na gramy při sestavování nákupu. Jednotky bez definice se zobrazí tak, jak jsou zapsané v receptu.

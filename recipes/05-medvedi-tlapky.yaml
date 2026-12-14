@@ -2,10 +2,10 @@ id: medvedi-tlapky
 title: "Medvědí tlapky"
 source: src/PXL_20261206_133521265.MP.jpg
 ingredients:
-  hladka: { "ingredient": "hladka_mouka", "amount": 14, "unit": "dkg" }
-  cukr: { "ingredient": "cukr_moucka", "amount": 12, "unit": "dkg" }
-  orechy: { "ingredient": "orechy_vlasske", "amount": 8, "unit": "dkg" }
-  maslo: { "ingredient": "maslo", "amount": 15, "unit": "dkg" }
+  hladka: { "ingredient": "hladka_mouka", "amount": 140, "unit": "g" }
+  cukr: { "ingredient": "cukr_moucka", "amount": 120, "unit": "g" }
+  orechy: { "ingredient": "orechy_vlasske", "amount": 80, "unit": "g" }
+  maslo: { "ingredient": "maslo", "amount": 150, "unit": "g" }
   vejce: { "ingredient": "vejce", "amount": 1, "unit": "ks" }
   skorice: { "ingredient": "skorice", "measure": "špetka či dvě" }
   hrebicek: { "ingredient": "hrebicek", "measure": "2-3 kousky" }

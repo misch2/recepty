@@ -3,11 +3,11 @@ title: "Perníčky s práškem do perníku 🚧"
 needs_review: true
 source: src/PXL_20261206_133521265.MP.jpg
 ingredients:
-  hladka: {"ingredient":"hladka_mouka","amount":56,"unit":"dkg"}
-  cukr: {"ingredient":"cukr","amount":28,"unit":"dkg"}
+  hladka: {"ingredient":"hladka_mouka","amount":560,"unit":"g"}
+  cukr: {"ingredient":"cukr","amount":280,"unit":"g"}
   vejce: {"ingredient":"vejce","amount":4,"unit":"ks"}
   med: {"ingredient":"med","amount":4,"unit":"lzice"}
-  maslo: {"ingredient":"maslo","amount":10,"unit":"dkg"}
+  maslo: {"ingredient":"maslo","amount":100,"unit":"g"}
   koreni: {"name":"anýz, fenykl, hřebíček a skořice","measure":"špetka"}
   kura: {"ingredient":"citronova_kura","measure":"množství neuvedeno"}
   prasek_pernik: {"name":"prášek do perníku","amount":1,"unit":"sacek"}

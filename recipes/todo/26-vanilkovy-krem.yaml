@@ -3,8 +3,8 @@ title: "Vanilkový krém 🚧"
 needs_review: true
 source: src/PXL_20261206_133544841.MP.jpg
 ingredients:
-  maslo: {"ingredient":"maslo","amount":25,"unit":"dkg"}
-  cukr: {"ingredient":"cukr","amount":10,"unit":"dkg"}
+  maslo: {"ingredient":"maslo","amount":250,"unit":"g"}
+  cukr: {"ingredient":"cukr","amount":100,"unit":"g"}
   zloutek: {"ingredient":"zloutek","amount":2,"unit":"ks"}
   van_cukr: {"ingredient":"van_cukr","amount":[1,2],"unit":"sacek"}
   pudink: {"name":"vanilkový pudink (uvařený)","measure":"množství neuvedeno"}

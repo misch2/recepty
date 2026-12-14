@@ -3,9 +3,9 @@ title: "Kakaové koule 🚧"
 needs_review: true
 source: src/PXL_20261206_133559612.MP.jpg
 ingredients:
-  orechy: {"ingredient":"orechy","amount":30,"unit":"dkg"}
-  cukr: {"ingredient":"cukr","amount":30,"unit":"dkg"}
-  maslo: {"ingredient":"maslo","amount":8,"unit":"dkg"}
+  orechy: {"ingredient":"orechy","amount":300,"unit":"g"}
+  cukr: {"ingredient":"cukr","amount":300,"unit":"g"}
+  maslo: {"ingredient":"maslo","amount":80,"unit":"g"}
   rum: {"ingredient":"rum","amount":2,"unit":"lzice"}
   citron: {"ingredient":"citronova_stava","amount":1,"unit":"lzice"}
   kakao: {"ingredient":"kakao","measure":"na obalení"}
@@ -31,7 +31,7 @@ sections:
         short: "Obalit v kakau a podle poznámky nechat ztuhnout v mrazáku."
         result: "Kakaové koule"
 notes:
-  - "Množství ořechů, cukru a rumu jsou podle posledních ručních oprav (30 dkg, 30 dkg a 2 lžíce)."
+  - "Množství ořechů, cukru a rumu jsou podle posledních ručních oprav (300 g, 300 g a 2 lžíce)."
 transcript: |
   Kakaové koule
 

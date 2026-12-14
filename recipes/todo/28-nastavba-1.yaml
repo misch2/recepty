@@ -4,12 +4,12 @@ needs_review: true
 source: src/PXL_20261206_133548391.MP.jpg
 ingredients:
   mleko: {"ingredient":"mleko","amount":0.25,"unit":"l"}
-  hladka: {"ingredient":"hladka_mouka","amount":3,"unit":"dkg"}
+  hladka: {"ingredient":"hladka_mouka","amount":30,"unit":"g"}
   zloutek: {"ingredient":"zloutek","amount":1,"unit":"ks"}
-  coko_nebo_kakao: {"options":[{"ingredient":"cokolada","amount":5,"unit":"dkg","label":"5 dkg čokolády"},{"ingredient":"kakao","amount":3,"unit":"dkg","label":"3 dkg kakaa"}]}
-  cukr: {"ingredient":"cukr","amount":5,"unit":"dkg"}
-  maslo: {"ingredient":"maslo","amount":20,"unit":"dkg"}
-  cukr2: {"ingredient":"cukr","amount":10,"unit":"dkg"}
+  coko_nebo_kakao: {"options":[{"ingredient":"cokolada","amount":50,"unit":"g","label":"50 g čokolády"},{"ingredient":"kakao","amount":30,"unit":"g","label":"30 g kakaa"}]}
+  cukr: {"ingredient":"cukr","amount":50,"unit":"g"}
+  maslo: {"ingredient":"maslo","amount":200,"unit":"g"}
+  cukr2: {"ingredient":"cukr","amount":100,"unit":"g"}
 sections:
   - title: "Vařený základ"
     ingredients: ["mleko","hladka","zloutek","coko_nebo_kakao","cukr"]

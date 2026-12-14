@@ -3,16 +3,16 @@ title: "Vosí hnízda kakaová · náplň č. 1 🚧"
 needs_review: true
 source: src/PXL_20261206_133534222.MP.jpg
 ingredients:
-  piskoty: {"ingredient":"piskoty","amount":25,"unit":"dkg"}
-  maslo: {"ingredient":"maslo","amount":14,"unit":"dkg"}
-  cukr: {"ingredient":"cukr","amount":24,"unit":"dkg"}
-  kakao: {"ingredient":"kakao","amount":3,"unit":"dkg"}
+  piskoty: {"ingredient":"piskoty","amount":250,"unit":"g"}
+  maslo: {"ingredient":"maslo","amount":140,"unit":"g"}
+  cukr: {"ingredient":"cukr","amount":240,"unit":"g"}
+  kakao: {"ingredient":"kakao","amount":30,"unit":"g"}
   salko: {"ingredient":"slazene_kondenzovane_mleko","amount":4,"unit":"lzice"}
   rum: {"ingredient":"rum","amount":2,"unit":"lzice"}
   ocukr: {"ingredient":"cukr","measure":"na obalení"}
   vejce: {"ingredient":"vejce","amount":2,"unit":"ks"}
-  maslo2: {"ingredient":"maslo","amount":15,"unit":"dkg"}
-  cukr2: {"ingredient":"cukr","amount":14,"unit":"dkg"}
+  maslo2: {"ingredient":"maslo","amount":150,"unit":"g"}
+  cukr2: {"ingredient":"cukr","amount":140,"unit":"g"}
   rum2: {"ingredient":"rum","amount":4,"unit":"lzice"}
   kolecka: {"ingredient":"linecka_kolecka","measure":"podle počtu hnízd"}
 sections:

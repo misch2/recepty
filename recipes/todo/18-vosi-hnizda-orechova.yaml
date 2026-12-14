@@ -3,8 +3,8 @@ title: "Vosí hnízda ořechová 🚧"
 needs_review: true
 source: src/PXL_20261206_133534222.MP.jpg
 ingredients:
-  orechy: {"ingredient":"orechy","amount":20,"unit":"dkg"}
-  cukr: {"ingredient":"cukr","amount":20,"unit":"dkg"}
+  orechy: {"ingredient":"orechy","amount":200,"unit":"g"}
+  cukr: {"ingredient":"cukr","amount":200,"unit":"g"}
   skorice: {"ingredient":"skorice","measure":"množství neuvedeno"}
   vejce: {"ingredient":"vejce","amount":1,"unit":"ks"}
   citron: {"ingredient":"citronova_stava","measure":"množství neuvedeno"}

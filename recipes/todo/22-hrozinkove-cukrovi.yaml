@@ -4,13 +4,13 @@ needs_review: true
 source: src/PXL_20261206_133544841.MP.jpg
 yield: "asi 36 kousků"
 ingredients:
-  hladka: {"ingredient":"hladka_mouka","amount":4,"unit":"dkg"}
-  cukr: {"ingredient":"cukr","amount":14,"unit":"dkg"}
+  hladka: {"ingredient":"hladka_mouka","amount":40,"unit":"g"}
+  cukr: {"ingredient":"cukr","amount":140,"unit":"g"}
   kura: {"ingredient":"citronova_kura","measure":"množství neuvedeno"}
   hrebicek: {"ingredient":"hrebicek","measure":"počet v poznámce je nejasný"}
   skorice: {"ingredient":"skorice","measure":"trocha"}
-  mandle: {"ingredient":"mandle","amount":14,"unit":"dkg"}
-  rozinky: {"name":"rozinky","amount":7,"unit":"dkg"}
+  mandle: {"ingredient":"mandle","amount":140,"unit":"g"}
+  rozinky: {"name":"rozinky","amount":70,"unit":"g"}
   zloutek: {"ingredient":"zloutek","amount":2,"unit":"ks"}
   vejce: {"ingredient":"vejce","amount":1,"unit":"ks","optional":true}
   poleva_citron: {"name":"citronová poleva","measure":"na potření"}

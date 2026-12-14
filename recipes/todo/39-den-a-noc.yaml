@@ -3,16 +3,16 @@ title: "Den a noc 🚧"
 needs_review: true
 source: src/PXL_20261206_133559612.MP.jpg
 ingredients:
-  maslo: {"ingredient":"maslo","amount":20,"unit":"dkg"}
-  cukr: {"ingredient":"cukr","amount":20,"unit":"dkg"}
+  maslo: {"ingredient":"maslo","amount":200,"unit":"g"}
+  cukr: {"ingredient":"cukr","amount":200,"unit":"g"}
   zloutek: {"ingredient":"zloutek","amount":8,"unit":"ks"}
-  hladka: {"ingredient":"hladka_mouka","amount":20,"unit":"dkg"}
+  hladka: {"ingredient":"hladka_mouka","amount":200,"unit":"g"}
   prasek: {"ingredient":"prasek_do_peciva","measure":"špetka"}
   vymazani: {"ingredient":"tuk_na_vymazani","measure":"množství neuvedeno"}
   vysypani: {"ingredient":"vysypani_plechu","measure":"druh a množství neuvedeny"}
   bilek: {"ingredient":"bilek","amount":8,"unit":"ks"}
-  cukr2: {"ingredient":"cukr","amount":30,"unit":"dkg"}
-  orechy: {"ingredient":"orechy","amount":30,"unit":"dkg"}
+  cukr2: {"ingredient":"cukr","amount":300,"unit":"g"}
+  orechy: {"ingredient":"orechy","amount":300,"unit":"g"}
   cokolada: {"ingredient":"cokolada","measure":"na přelití"}
 sections:
   - title: "Žluté těsto"
