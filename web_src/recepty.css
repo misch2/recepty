@@ -187,6 +187,9 @@ dialog label { display: block; margin-bottom: 8px; }
   .method li { margin-bottom: 3pt; }
   .recipe-notes { margin-top: 10pt; padding: 5pt 0 0; background: white; border-top: 1px solid var(--line); border-radius: 0; }
   .recipe-notes li + li { margin-top: 2pt; }
+  .transcript { margin-top: 10pt; }
+  .transcript summary { display: block; break-after: avoid; }
+  .transcript pre { margin: 4pt 0 0; overflow-wrap: anywhere; }
   .table-wrap { overflow: visible; }
   .trn-table { min-width: 0; font-size: 8.5pt; }
   .trn-table th, .trn-table td { padding: 2pt 4pt; border-color: #9c9c9c; }

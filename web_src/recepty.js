@@ -326,6 +326,22 @@ for (const recipe of document.querySelectorAll(".recipe-sheet")) {
   });
   recipe.querySelector(".print-recipe").addEventListener("click", () => window.print());
 }
+
+let transcriptOpenedForPrint = null;
+window.addEventListener("beforeprint", () => {
+  const transcript = document.querySelector("#recipes-screen:not([hidden]) .recipe-sheet:not([hidden]) .transcript:not([open])");
+  if (transcript) {
+    transcript.open = true;
+    transcriptOpenedForPrint = transcript;
+  }
+});
+window.addEventListener("afterprint", () => {
+  if (transcriptOpenedForPrint) {
+    transcriptOpenedForPrint.open = false;
+    transcriptOpenedForPrint = null;
+  }
+});
+
 planner.addEventListener("input", updateShopping);
 copyShop.addEventListener("click", () => copyParts([document.querySelector(".shop-heading h1"), results]));
 printShop.addEventListener("click", () => window.print());

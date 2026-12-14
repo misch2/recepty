@@ -196,10 +196,10 @@ def recipe_article(recipe, index, units):
         <div class="recipe-view classic-view">{classic}</div>
         <div class="recipe-view trn-view" hidden>{tables}</div>
         {notes_block}
-        <details class="transcript no-print">
+        <details class="transcript">
           <summary>Přepis původního zápisu</summary>
           <pre>{h(recipe["transcript"].rstrip())}</pre>
-          <a href="{h(recipe["source"])}" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
+          <a class="no-print" href="{h(recipe["source"])}" target="_blank" rel="noopener">Otevřít zdrojovou fotku</a>
         </details>
       </article>
 '''
