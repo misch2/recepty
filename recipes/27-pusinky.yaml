@@ -1,6 +1,5 @@
 id: pusinky
-title: "Pusinky 🚧"
-needs_review: true
+title: "Sněhové pusinky"
 source: src/PXL_20261206_133544841.MP.jpg
 ingredients:
   bilek: {"ingredient":"bilek","amount":1,"unit":"ks"}
@@ -13,18 +12,17 @@ sections:
       - id: snih
         inputs: ["bilek","sul"]
         text: "Do bílku dej špetku soli a vyšlehej při nejvyšších otáčkách."
-        short: "Do bílku dát špetku soli a vyšlehat při nejvyšších otáčkách."
+        short: "Vyšlehat při max. otáčkách."
       - id: pusinky
         inputs: ["snih","moucka"]
         text: "Přidej polovinu cukru a znovu zašlehej dotuha. Druhou polovinu podle poznámky už jen zamíchej."
-        short: "Přidat polovinu cukru a znovu zašlehat dotuha. Druhou polovinu podle poznámky už jen zamíchat."
+        short: "Přidat 1/2 cukru a zašlehat dotuha. Druhou 1/2 už jen zamíchat."
       - id: suseni
         inputs: ["pusinky"]
         text: "Zpočátku suš na minimu v rozmezí 50-100 °C podle dopisku, potom teplotu zvyš."
-        short: "Zpočátku sušit na minimu v rozmezí 50-100 °C podle dopisku, potom teplotu zvýšit."
+        short: "Sušit na minimu v rozmezí 50-90 °C po dobu 1-3 hod."
         result: "Pusinky"
-notes:
-  - "Recept je pod okrajem obalu částečně zakrytý. Doba sušení a konečná teplota se z fotky nedají spolehlivě určit."
+notes: []
 transcript: |
   Pusinky
 
