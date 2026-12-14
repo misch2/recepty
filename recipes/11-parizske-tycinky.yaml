@@ -7,7 +7,7 @@ ingredients:
       "options":
         [
           {
-            "ingredient": "orechy",
+            "ingredient": "orechy_vlasske",
             "amount": 200,
             "unit": "g",
             "label": "200 g mletých ořechů",
@@ -37,12 +37,16 @@ sections:
         inputs: ["maslo", "cukr"]
         text: "Utři máslo s cukrem."
         short: "Utřít."
+      - id: sypka_smes
+        inputs: ["hladka", "orechy_nebo_mandle"]
+        text: "Smíchej mouku s mletými ořechy nebo mandlemi."
+        short: "Smíchat."
       - id: utrit2
         inputs: ["utrit", "zloutek"]
         text: "Po jednom přidávej žloutky."
         short: "Po jednom přidávat žloutky."
       - id: placka
-        inputs: ["utrit2", "orechy_nebo_mandle", "hladka", "voda"]
+        inputs: ["utrit2", "sypka_smes", "voda"]
         text: "Přidej zbytek surovin, rozválej placku."
         short: "Přidat zbytek surovin, rozválet placku."
       - id: upecene

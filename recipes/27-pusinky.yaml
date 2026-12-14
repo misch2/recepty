@@ -13,14 +13,26 @@ sections:
         inputs: ["bilek","sul"]
         text: "Do bílku dej špetku soli a vyšlehej při nejvyšších otáčkách."
         short: "Vyšlehat při max. otáčkách."
-      - id: pusinky
+      - id: hmota1
         inputs: ["snih","moucka"]
-        text: "Přidej polovinu cukru a znovu zašlehej dotuha. Druhou polovinu podle poznámky už jen zamíchej."
-        short: "Přidat 1/2 cukru a zašlehat dotuha. Druhou 1/2 už jen zamíchat."
+        text: "Přidej polovinu cukru a znovu zašlehej dotuha."
+        short: "Přidat 1/2 cukru a zašlehat dotuha."
+      - id: sladky_snih
+        inputs: ["hmota1"]
+        text: "Druhou polovinu cukru už do sněhu jen zamíchej."
+        short: "Zbytek cukru už jen zamíchat."
+        result: "Bílkový sníh"
+  - title: "Pusinky"
+    ingredients: []
+    steps:
+      - id: zdobeni
+        inputs: ["sladky_snih"]
+        text: "Zdobičkou nastříkat na plech vyložený pečicím papírem."
+        short: "Zdobičkou na plech nastříkat pusinky."
       - id: suseni
-        inputs: ["pusinky"]
+        inputs: ["zdobeni"]
         text: "Zpočátku suš na minimu v rozmezí 50-100 °C podle dopisku, potom teplotu zvyš."
-        short: "Sušit na minimu v rozmezí 50-90 °C po dobu 1-3 hod."
+        short: "Sušit na 50-90 °C po dobu 1-3 hod."
         result: "Pusinky"
 notes: []
 transcript: |

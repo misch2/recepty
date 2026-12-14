@@ -10,7 +10,7 @@ ingredients:
   skorice: { "ingredient": "skorice", "measure": "špetka či dvě" }
   hrebicek: { "ingredient": "hrebicek", "measure": "2-3 kousky" }
   kura: { "ingredient": "citronova_kura", "measure": "množství neuvedeno" }
-  kakao: { "ingredient": "kakao", "measure": "množství neuvedeno" }
+  kakao: { "ingredient": "kakao", "amount": 30, "unit": "g" }
   olej: { "name": "olej ve spreji", "measure": "na vystříkání formiček" }
 sections:
   - title: "Těsto"
