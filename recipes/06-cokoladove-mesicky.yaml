@@ -12,7 +12,7 @@ ingredients:
   bilek: { "ingredient": "bilek", "amount": 1, "unit": "ks" }
   cukr2: { "ingredient": "cukr_moucka", "amount": 140, "unit": "g" }
   citron: { "ingredient": "citronova_stava", "amount": 1, "unit": "lzice" }
-  marmelada: { "ingredient": "marmelada", "measure": "na potření" }
+  marmelada: { "ingredient": "marmelada", "amount": 200, "unit": "g" }
 sections:
   - title: "Těsto a pečení"
     ingredients: ["maslo", "cukr", "cokolada", "zloutek", "hladka"]
