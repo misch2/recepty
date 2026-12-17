@@ -38,6 +38,18 @@ sections:
         text: "Peč na nevymazaném a nevysypaném plechu 8 minut při 200 °C. Nech vychladnout."
         short: "Péct na nevymazaném a nevysypaném plechu 8 minut při 200 °C. Nechat vychladnout."
         result: "Upečený plát"
+  - title: "Plát s marmeládou"
+    ingredients: ["marmelada"]
+    steps:
+      - id: stredni_vrstva
+        inputs: ["marmelada"]
+        text: "Vychladlý plát potřeme marmeládou."
+        short: "Potřít marmeládou."
+      - id: plat_s_marmeladou
+        inputs: ["stredni_vrstva"]
+        text: "Nech plát s marmeládou oschnout."
+        short: "Nechat oschnout."
+        result: "Suchý plát s marmeládou"
   - title: "Poleva"
     ingredients: ["bilek", "cukr2", "citron"]
     steps:
@@ -47,12 +59,12 @@ sections:
         short: "Umíchat polevu."
         result: "Poleva"
   - title: "Dokončení"
-    ingredients: ["marmelada"]
+    ingredients: []
     steps:
       - id: hotovo
-        inputs: ["plat", "marmelada", "poleva"]
-        text: "Vychladlý plát potři marmeládou, polij polevou, nech částečně ztuhnout a vykrajuj měsíčky."
-        short: "Vychladlý plát potřít marmeládou, polít polevou, nechat částečně ztuhnout a vykrajovat měsíčky."
+        inputs: ["plat_s_marmeladou", "poleva"]
+        text: "Plát s marmeládou polij polevou, nech částečně ztuhnout a vykrajuj měsíčky."
+        short: "Polít polevou, nechat částečně ztuhnout a vykrajovat měsíčky."
         result: "Čokoládové měsíčky"
 notes:
   - "Poleva podle předlohy ztuhne asi za 2-3 hodiny."

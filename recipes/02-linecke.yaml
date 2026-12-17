@@ -1,6 +1,7 @@
 id: linecke
 title: Linecké
 section: overeno
+yield: "2-3 plechy"
 source: src/PXL_20261206_133515172.MP.jpg
 ingredients:
   hladka: { ingredient: hladka_mouka, amount: 300, unit: g }

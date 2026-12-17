@@ -2,6 +2,7 @@ id: medvedi-tlapky
 title: "Medvědí tlapky"
 section: overeno
 source: src/PXL_20261206_133521265.MP.jpg
+yield: "1 plech"
 ingredients:
   hladka: { "ingredient": "hladka_mouka", "amount": 140, "unit": "g" }
   cukr: { "ingredient": "cukr_moucka", "amount": 120, "unit": "g" }

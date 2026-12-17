@@ -2,7 +2,7 @@ id: vanilkove-rohlicky
 title: "Vanilkové rohlíčky"
 section: overeno
 source: src/PXL_20261206_133515172.MP.jpg
-yield: "4 plechy"
+yield: "1-2 plechy"
 ingredients:
   hladka: { "ingredient": "hladka_mouka", "amount": 210, "unit": "g" }
   maslo: { "ingredient": "maslo", "amount": 200, "unit": "g" }

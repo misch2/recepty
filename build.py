@@ -1,4 +1,5 @@
 import json
+from collections import defaultdict
 from html import escape
 from pathlib import Path
 
@@ -6,6 +7,10 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parent
+
+
+class RecipeValidationError(ValueError):
+    pass
 
 
 def h(value):
@@ -162,13 +167,37 @@ def trn_section(section, ingredients, earlier_results, units):
     )
 
 
+def validate_section_ingredients(recipe, path):
+    ingredients = recipe["ingredients"]
+    references = defaultdict(list)
+    for section_index, section in enumerate(recipe["sections"]):
+        for ingredient_index, key in enumerate(section["ingredients"]):
+            references[key].append(f"„{section['title']}“ (sections[{section_index}].ingredients[{ingredient_index}])")
+
+    errors = []
+    for key in ingredients:
+        if key not in references:
+            errors.append(f"Klíč {key!r} z ingredients chybí v seznamech surovin všech částí.")
+    for key, positions in references.items():
+        where = ", ".join(positions)
+        if key not in ingredients:
+            errors.append(f"Neznámý klíč {key!r} v {where}. V hlavním seznamu ingredients nemá definici.")
+        elif len(positions) > 1:
+            errors.append(f"Klíč {key!r} je uveden vícekrát v {where}.")
+
+    if errors:
+        details = "\n".join(f"  - {error}" for error in errors)
+        raise RecipeValidationError(
+            f"Chyba v {path.relative_to(ROOT).as_posix()} – {recipe['title']}\n"
+            "Každá surovina musí být uvedena právě jednou v seznamu surovin některé části.\n"
+            f"{details}"
+        )
+
+
 def recipe_article(recipe, index, units):
     earlier_results = {}
     sections = recipe["sections"]
     ingredients = recipe["ingredients"]
-    listed = [key for section in sections for key in section["ingredients"]]
-    if len(listed) != len(ingredients) or set(listed) != ingredients.keys():
-        raise ValueError(f"{recipe['title']}: každá surovina musí být uvedena právě v jedné části")
     classic = "".join(classic_section(section, ingredients, units) for section in sections)
     tables = "".join(trn_section(section, ingredients, earlier_results, units) for section in sections)
     notes = "".join(f"<li>{h(note)}</li>" for note in recipe["notes"])
@@ -238,18 +267,21 @@ def recipe_group(title, contents, open_by_default):
 def main():
     definitions = yaml.safe_load((ROOT / "definitions.yaml").read_text(encoding="utf-8"))
     units, unit_ids = load_units(definitions["units"])
-    recipes = [yaml.safe_load(path.read_text(encoding="utf-8")) for path in sorted((ROOT / "recipes").glob("*.yaml"))]
-    if not recipes or len({recipe["id"] for recipe in recipes}) != len(recipes):
+    recipes_by_path = {
+        path: yaml.safe_load(path.read_text(encoding="utf-8")) for path in sorted((ROOT / "recipes").glob("*.yaml"))
+    }
+    if not recipes_by_path or len({recipe["id"] for recipe in recipes_by_path.values()}) != len(recipes_by_path):
         raise ValueError("Receptář potřebuje recepty s jedinečnými ID")
     sections = definitions["recipe_sections"]
     grouped_recipes = {section["id"]: [] for section in sections}
     if not sections or len(grouped_recipes) != len(sections):
         raise ValueError("Receptář potřebuje sekce s jedinečnými ID")
-    for recipe in recipes:
+    for path, recipe in recipes_by_path.items():
         default_section = "ceka-na-overeni" if recipe.get("needs_review") is True else "overeno"
         section_id = recipe.get("section", default_section)
         if not isinstance(section_id, str) or section_id not in grouped_recipes:
             raise ValueError(f"{recipe['id']}: neznámá sekce receptu {section_id!r}")
+        validate_section_ingredients(recipe, path)
         grouped_recipes[section_id].append(recipe)
         recipe["ingredients"] = {
             key: resolve_ingredient(entry, definitions["ingredients"], unit_ids, f"{recipe['id']}/{key}")
@@ -291,4 +323,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except RecipeValidationError as error:
+        raise SystemExit(str(error)) from None
